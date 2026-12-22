@@ -56,6 +56,7 @@ crisis_EOE_mantle_level_2 = {
 			owner = {
 				set_country_flag = EOE_mantle_ambition_level_2
 				set_variable = { which = EOE_mantle_ambition_level value = 2 }
+				EOE_refresh_mantle_galaxy_factions = yes
 				add_event_chain_counter = {
 					event_chain = "EOE_mantle_reclaimer_chain"
 					counter = "EOE_mantle_level_reached"
@@ -95,6 +96,7 @@ crisis_EOE_mantle_level_3 = {
 			owner = {
 				set_country_flag = EOE_mantle_ambition_level_3
 				set_variable = { which = EOE_mantle_ambition_level value = 3 }
+				EOE_refresh_mantle_galaxy_factions = yes
 				EOE_init_mantle_symbiosis_system = yes
 				add_event_chain_counter = {
 					event_chain = "EOE_mantle_reclaimer_chain"
@@ -135,6 +137,7 @@ crisis_EOE_mantle_level_4 = {
 			owner = {
 				set_country_flag = EOE_mantle_ambition_level_4
 				set_variable = { which = EOE_mantle_ambition_level value = 4 }
+				EOE_refresh_mantle_galaxy_factions = yes
 				add_event_chain_counter = {
 					event_chain = "EOE_mantle_reclaimer_chain"
 					counter = "EOE_mantle_level_reached"
@@ -182,6 +185,7 @@ crisis_EOE_mantle_level_5 = {
 					amount = 1
 				}
 				end_event_chain = EOE_mantle_reclaimer_chain
+				EOE_refresh_mantle_galaxy_factions = yes
 				EOE_trigger_mantle_coalition_total_war = yes
 				country_event = { id = EOE_phase3_prog.150 days = 3 }
 			}

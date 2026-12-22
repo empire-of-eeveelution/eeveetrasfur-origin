@@ -25,15 +25,15 @@
  EOE_mantle_resonance_produced_from:0 "$produced_from$£EOE_mantle_resonance£"
 
  # 五阶段野望等级名称与副标题
- crisis_EOE_mantle_level_1:0 "万物衣钵 I：归复初曙"
+ crisis_EOE_mantle_level_1:0 "归复初曙"
  crisis_EOE_mantle_level_1_desc:0 "野望等级 1 · 重燃先祖守护誓约"
- crisis_EOE_mantle_level_2:0 "万物衣钵 II：万灵共济"
+ crisis_EOE_mantle_level_2:0 "万灵共济"
  crisis_EOE_mantle_level_2_desc:0 "野望等级 2 · 硬光工业与迅袭护航"
- crisis_EOE_mantle_level_3:0 "万物衣钵 III：万灵礼赞"
+ crisis_EOE_mantle_level_3:0 "万灵礼赞"
  crisis_EOE_mantle_level_3_desc:0 "野望等级 3 · 共鸣编织与盾世界启筑"
- crisis_EOE_mantle_level_4:0 "万物衣钵 IV：守护者壁垒"
+ crisis_EOE_mantle_level_4:0 "守护壁垒"
  crisis_EOE_mantle_level_4_desc:0 "野望等级 4 · 堡垒威慑与方舟铺架"
- crisis_EOE_mantle_level_5:0 "万物衣钵 V：永恒衣钵"
+ crisis_EOE_mantle_level_5:0 "永恒衣钵"
  crisis_EOE_mantle_level_5_desc:0 "野望等级 5 · 零号方舟起航与终局试炼"
 
  # 六项衣钵目标
@@ -44,14 +44,14 @@
  crisobj_EOE_mantle_purify_world_name:0 "净化受损星球与虚境"
  crisobj_EOE_mantle_purify_world_desc:0 "对殖民地发动「流态净化覆盖」，抚平战火荒废并驱散外来虚境光环。"
  crisobj_EOE_mantle_diplomatic_bonds_name:0 "构筑星海守护盟邦"
- crisobj_EOE_mantle_diplomatic_bonds_desc:0 "与友好文明维持联邦、移民条约、防御协定或自愿庇护关系。"
+ crisobj_EOE_mantle_diplomatic_bonds_desc:0 "每月依据与友好文明维持的联邦、移民条约、防御协定或自愿庇护关系汇聚衣钵共鸣。"
  crisobj_EOE_mantle_defend_galaxy_name:0 "击毁星海威胁舰船"
  crisobj_EOE_mantle_defend_galaxy_desc:0 "迎击并摧毁终局天灾、星海公敌、敌对失落帝国或反衣钵同盟的敌方军舰（按每艘被击毁的敌舰计分）。"
  crisobj_EOE_mantle_ideology_ascend_name:0 "弘扬归复者衣钵"
  crisobj_EOE_mantle_ideology_ascend_desc:0 "在意识形态系统中提升「衣钵」信条阶位或推动星海共同体通过决议。"
 
  # 守护特权预埋名称与描述
- unlocks_EOE_mantle_objectives_tt:0 "开启§H万物衣钵宏图目标§!，并同步对全银河 AI 阵营完成关系快照：友好帝国将愈发拥戴我方，而不友好帝国与除机械失落外的全部原版失落帝国将随衣钵进度步步敌对！"
+ unlocks_EOE_mantle_objectives_tt:0 "开启§H万物衣钵宏图目标§!，并同步对全银河 AI 阵营完成关系快照：友好帝国将愈发拥戴我方，而不友好帝国与固执己见的远古堕落帝国将随衣钵进度步步敌对！"
  menp_EOE_mantle_objectives:0 "衣钵召唤"
  menp_EOE_mantle_objectives_desc:0 "向全银河宣告归复者重启万物衣钵的宏伟誓言，令星海格局彻底分化为拥护庇护与誓死反抗两大阵营。"
  menp_EOE_mantle_harmony_1:0 "归复和解"
@@ -68,9 +68,9 @@
  menp_EOE_mantle_approach_flagship:0 "衣钵临世号旗舰"
  menp_EOE_mantle_approach_flagship_desc:0 "不再是宣教士散布毁灭的战争机器，而是归复者以全新可编程硬光工艺重铸的守护圣舰——以一舰之力撑起守护星海众生的穹顶。"
  menp_EOE_mantle_bulwark:0 "守护者壁垒"
- menp_EOE_mantle_bulwark_desc:0 "为即将降临的失落古神反扑与星海终局灾厄全面武装舰队，大幅提升海军上限、护盾、陆军战力以及对一切失落帝国与终局天灾的毁灭性火力。"
+ menp_EOE_mantle_bulwark_desc:0 "为即将降临的远古宿敌与星海终局灾厄全面武装舰队，大幅提升海军上限、护盾、陆军战力以及对一切失落帝国与终局天灾的毁灭性火力。"
  menp_EOE_mantle_eternal:0 "永恒衣钵荣光"
- menp_EOE_mantle_eternal_desc:0 "归复者文明抵达先祖昔日巅峰，全星海的最终试炼已然打响——唯有击碎一切反衣钵联军与骄傲古神，方能为银河铸就永恒的庇护纪元。"
+ menp_EOE_mantle_eternal_desc:0 "归复者文明抵达先祖昔日巅峰，全星海的最终试炼已然打响——唯有击碎一切反衣钵联军与堕落帝国老顽固，方能为银河铸就永恒的庇护纪元。"
 
  # 双轨反向外交好感修正
  triggered_opinion_EOE_mantle_ambition_ally:0 "万物衣钵：归复敬意"
@@ -81,14 +81,14 @@
  war_goal_wg_EOE_shatter_mantle_hegemony:0 "终结衣钵霸权"
  war_goal_wg_EOE_shatter_mantle_hegemony_desc:0 "绝不容许所谓的「归复者」借衣钵之名重建先行者的银河霸权！反衣钵联盟与古老失落帝国已立下血誓——此战绝不和谈，不死不休。"
  war_goal_wg_EOE_enforce_mantle_peace:0 "捍卫万物衣钵"
- war_goal_wg_EOE_enforce_mantle_peace_desc:0 "面对敌对列强与骄傲古神的联合反扑，唯有以雷霆之势彻底击溃反衣钵联军，方能护佑星海众生迎来真正的永恒和平。"
+ war_goal_wg_EOE_enforce_mantle_peace_desc:0 "面对敌对列强与堕落帝国老顽固的联合反扑，唯有以雷霆之势彻底击溃反衣钵联军，方能护佑星海众生迎来真正的永恒和平。"
  NAME_EOE_mantle_coalition_war:0 "反衣钵同盟终局战争"
- NAME_EOE_mantle_fe_war:0 "失落古神的衣钵讨伐战"
+ NAME_EOE_mantle_fe_war:0 "失落帝国的衣钵讨伐战"
 
- EOE_liquefaction.55.name:0 "众神与列强的反扑：全面战争爆发"
- EOE_liquefaction.55.desc:0 "就在我们的「万物衣钵」野望跨入最终阶段之际，压抑已久的星海风暴终于彻底引爆！\n\n自我们启动野望以来便始终敌视我方的诸星际列强正式抛弃旧怨、结成§R「反衣钵同盟」§!向我方宣战；与此同时，除保持沉默的机械失落看护者之外，银河中所有高傲的§R原版失落帝国§!亦同时撕碎了万年的孤立，各自向我方发起了毁灭性的独立讨伐！\n\n无论反衣钵同盟还是诸位失落古神，皆已立下§R绝无和谈可能、不死不休的全面战争§!死誓。唯有以归复者的无敌舰队粉碎一切挑战者，我们才能真正证明自己配得上「万物守护者」的衣钵！"
+ EOE_liquefaction.55.name:0 "敌人的反扑：全面战争爆发"
+ EOE_liquefaction.55.desc:0 "就在我们的衣钵计划跨入最终阶段之际，我们的敌人也终于抛弃了全部的体面\n\n自我们启动计划以来便始终敌视我方，拒不认同衣钵的星际帝国正式抛弃旧怨、结成§R「反衣钵同盟」§!向我方宣战；与此同时，银河中所有傲慢顽固的§R堕落帝国§!亦同时打破了万年的孤立，各自向我方发起了毁灭性的独立讨伐！\n\n无论反衣钵同盟还是堕落帝国老顽固，皆已立下§R绝无和谈可能、不死不休的全面战争§!死誓。唯有以归复者的无敌舰队粉碎一切挑战者，我们才能真正证明自己配得上「万物守护者」的衣钵！"
  EOE_liquefaction.55.a:0 "§G那就让整个银河见证，谁才是真正的衣钵继承者！§!"
- EOE_liquefaction.55.a.tt:0 "• 启动野望时对我不友好的所有健在 AI 帝国已组成§R反衣钵同盟§!并对我方发动无法和谈的全面战争。\n• 除机械失落帝国以外的§R全部原版失落/觉醒帝国§!亦同时各自独立对我方发动无法和谈（禁止逼降、现状和约与投降）的全面战争！"
+ EOE_liquefaction.55.a.tt:0 "• 启动野望时对我不友好的所有健在 AI 帝国已组成§R反衣钵同盟§!并对我方发动无法和谈的全面战争。\n• 除机械失落帝国以外的§R全部原版失落/觉醒帝国§!亦同时各自独立对我方发动无法和谈的全面战争！"
 
  # 第 3 阶解锁：盾世界巨构本地化
  EOE_shield_world_0:0 "盾世界构造骨架"
@@ -102,7 +102,7 @@
  # 第 5 阶解锁：衣钵临世号（归复者旗舰，帝国限一）本地化
  EOE_mantles_approach_flagship:0 "衣钵临世号"
  EOE_mantles_approach_flagship_plural:0 "衣钵临世号"
- EOE_mantles_approach_flagship_DESC:0 "温和线「万物衣钵」第 5 阶解锁的先行者终极旗舰，帝国仅可拥有一艘。舰体采用具备自我修复能力的可编程硬光复合装甲，兼具双泰坦级固定主炮、重型舰队防空与星系级守护光环。"
+ EOE_mantles_approach_flagship_DESC:0 "「万物衣钵」第 5 阶解锁的先行者终极旗舰，帝国仅可拥有一艘。舰体采用具备自我修复能力的可编程硬光复合装甲，兼具双泰坦级固定主炮、重型舰队防空与星系级守护光环。"
  EOE_MANTLES_APPROACH_CORE_SECTION:0 "衣钵临世号核心舰体"
  EOE_mantle_flagship_requires_citadel:0 "§R需要至少堡垒级（Citadel）恒星基地船坞或巨型船坞方可建造衣钵临世号。§!"
  EOE_MANTLE_FLAGSHIP_REACTOR:0 "滑流真空零点核心"
@@ -138,7 +138,7 @@
  menp_EOE_mantle_ark_awakening:0 "方舟终极启封"
  menp_EOE_mantle_ark_awakening_desc:0 "点燃八瓣铸造核心的跨星系滑流引擎，让永恒方舟拔锚启航——哪怕星海崩塌，方舟仍将为万灵重铸环宇。"
  menp_EOE_mantle_eternal_aegis:0 "永恒生命圣盾"
- menp_EOE_mantle_eternal_aegis_desc:0 "将衣钵硬光屏障升华为近乎不可穿透的永恒圣盾，大幅强化护盾硬化、护盾自愈及对天灾与失落帝国的终极裁决火力。"
+ menp_EOE_mantle_eternal_aegis_desc:0 "将衣钵硬光屏障升华为近乎不可穿透的永恒圣盾，大幅强化护盾硬化、护盾自愈及对天灾与堕落帝国的终极裁决火力。"
 
  # 三种固定硬光造价先行者常备战舰本地化（Lv2~Lv4）
  EOE_forerunner_harrier:0 "迅袭级先行者护卫舰"

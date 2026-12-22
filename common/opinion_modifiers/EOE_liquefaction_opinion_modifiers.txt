@@ -166,6 +166,7 @@ triggered_opinion_EOE_mantle_ambition_ally = {
 		NOT = { is_same_value = from }
 		has_country_flag = EOE_mantle_friendly_at_start@from
 		NOR = {
+			has_country_flag = EOE_mantle_hostile_at_start@from
 			is_rival = from
 			is_hostile = from
 			is_at_war_with = from

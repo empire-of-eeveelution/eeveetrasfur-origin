@@ -133,82 +133,102 @@ EOE_trigger_bio_flood_crisis_final_war = {
 # 温和线「万物衣钵（Mantle Reclaimer）」5 阶星海野望预埋效果（Phase 3 对接）
 # ============================================================================
 
-# 4a. 温和线全图阵营快照（幂等，无论经由飞升天赋还是控制台 activate_crisis_progression 激活 Lv1 都会自动执行）
-#     - 对全图 AI 帝国按当下与玩家的关系分流为「敌对（EOE_mantle_hostile_at_start@prev）」与「友好（EOE_mantle_friendly_at_start@prev）」
-#     - 未建交/中立帝国保持中立，后续若宣敌/开战亦由 triggered_opinion 动态捕获
-#     - 标记除机械失落帝国外的全部原版失落/觉醒帝国并选举盟主与失落先锋
-EOE_snapshot_mantle_galaxy_factions = {
+# 4a-0. 温和线全图阵营动态补标（Lv1 初始快照及每次 Lv2~Lv5 阶段推进时调用）：
+#       - 扫描全图尚未持有敌/非敌标记的 AI 默认帝国（涵盖新起义、前超光速觉醒、释放附庸、新近建交等新出现 AI 帝国）
+#       - 已持有标记的既有 AI 帝国保持原阵营不反复横跳；未打标帝国按当下对玩家的态度与评价二元发放：
+#           * 敌对标记：EOE_mantle_hostile_at_start@prev（触发 triggered_opinion_EOE_mantle_ambition_backlash 并在 Lv5 加入反衣钵同盟）
+#           * 非敌标记：EOE_mantle_friendly_at_start@prev（触发 triggered_opinion_EOE_mantle_ambition_ally 随阶段加好感）
+#       - 同时补充标记未打标的非机械原版失落/觉醒帝国，并在原盟主/失落先锋缺失或灭亡时补选
+EOE_refresh_mantle_galaxy_factions = {
+	save_global_event_target_as = EOE_mantle_ambition_owner
+
+	# 1. 扫描尚未打标的 AI 默认帝国（已建交或灭绝政体），按当下对玩家的态度发放敌或非敌标记（必须用 @prev）
+	every_country = {
+		limit = {
+			is_country_type = default
+			is_ai = yes
+			NOT = { is_same_value = prev }
+			NOR = {
+				has_country_flag = EOE_mantle_hostile_at_start@prev
+				has_country_flag = EOE_mantle_friendly_at_start@prev
+			}
+			OR = {
+				has_communications = prev
+				is_homicidal = yes
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					is_subject = no
+					overlord = { NOT = { is_same_value = prev.prev } }
+				}
+				NOT = { is_in_federation_with = prev }
+				OR = {
+					opinion = { who = prev value < 0 }
+					is_hostile_to = prev
+					is_unfriendly_to = prev
+					is_angry_to = prev
+					is_domineering_to = prev
+					is_belligerent_to = prev
+					is_rival = prev
+					is_hostile = prev
+					is_at_war_with = prev
+					is_homicidal = yes
+				}
+			}
+			set_country_flag = EOE_mantle_hostile_at_start@prev
+		}
+		else = {
+			set_country_flag = EOE_mantle_friendly_at_start@prev
+		}
+	}
+
+	# 2. 补充标记除机械失落帝国以外尚未打标的原版失落/觉醒帝国
+	every_country = {
+		limit = {
+			EOE_is_vanilla_non_machine_fallen_empire = yes
+			NOT = { has_country_flag = EOE_mantle_fe_challenger@prev }
+		}
+		set_country_flag = EOE_mantle_fe_challenger@prev
+	}
+
+	# 3. 若反衣钵联盟盟主尚未选定或已灭亡/失效，则从健在敌对 AI 阵营中补选综合舰队最强者
 	if = {
 		limit = {
-			NOT = { has_country_flag = EOE_mantle_factions_snapshotted }
-		}
-		set_country_flag = EOE_mantle_factions_snapshotted
-		save_global_event_target_as = EOE_mantle_ambition_owner
-
-		# 对全图所有 AI 默认帝国按启动野望当下与玩家的关系打上阵营快照标志（必须用 @prev，不可用 @event_target:）
-		every_country = {
-			limit = {
-				is_country_type = default
-				is_ai = yes
-				NOT = { is_same_value = prev }
-			}
-			if = {
-				limit = {
+			OR = {
+				NOT = { exists = event_target:EOE_mantle_coalition_leader }
+				event_target:EOE_mantle_coalition_leader = {
 					OR = {
-						is_subject = no
-						overlord = { NOT = { is_same_value = prev.prev } }
-					}
-					NOT = { is_in_federation_with = prev }
-					OR = {
-						opinion = { who = prev value < 0 }
-						is_rival = prev
-						is_hostile = prev
-						is_at_war_with = prev
-						is_homicidal = yes
+						NOT = { is_country_type = default }
+						is_ai = no
 					}
 				}
-				set_country_flag = EOE_mantle_hostile_at_start@prev
-			}
-			else_if = {
-				limit = {
-					OR = {
-						opinion = { who = prev value >= 20 }
-						is_in_federation_with = prev
-						AND = {
-							is_subject = yes
-							overlord = { is_same_value = prev.prev }
-						}
-						has_defensive_pact = prev
-						has_non_aggression_pact = prev
-						has_migration_access = prev
-						is_friendly_to = prev
-					}
-				}
-				set_country_flag = EOE_mantle_friendly_at_start@prev
 			}
 		}
-
-		# 标记除机械失落帝国以外的所有原版失落/觉醒帝国
-		every_country = {
-			limit = {
-				EOE_is_vanilla_non_machine_fallen_empire = yes
-			}
-			set_country_flag = EOE_mantle_fe_challenger@prev
-		}
-
-		# 从不友好 AI 阵营中选举综合舰队最强的帝国作为全局目标 EOE_mantle_coalition_leader（反衣钵联盟盟主）
 		ordered_country = {
 			limit = {
 				is_country_type = default
 				is_ai = yes
+				NOT = { is_same_value = prev }
 				has_country_flag = EOE_mantle_hostile_at_start@prev
 			}
 			position = 0
 			order_by = trigger:fleet_power
 			save_global_event_target_as = EOE_mantle_coalition_leader
 		}
+	}
 
-		# 从非机械原版失落/觉醒帝国中选举最强者作为全局目标 EOE_mantle_fe_vanguard（失落领衔挑战者）
+	# 4. 若失落领衔挑战者尚未选定或已灭亡，则从健在非机械原版失落/觉醒帝国中补选最强者
+	if = {
+		limit = {
+			OR = {
+				NOT = { exists = event_target:EOE_mantle_fe_vanguard }
+				event_target:EOE_mantle_fe_vanguard = {
+					EOE_is_vanilla_non_machine_fallen_empire = no
+				}
+			}
+		}
 		ordered_country = {
 			limit = {
 				EOE_is_vanilla_non_machine_fallen_empire = yes
@@ -218,6 +238,17 @@ EOE_snapshot_mantle_galaxy_factions = {
 			order_by = trigger:fleet_power
 			save_global_event_target_as = EOE_mantle_fe_vanguard
 		}
+	}
+}
+
+# 4a. 温和线初次全图阵营快照（幂等，无论经由飞升天赋还是控制台 activate_crisis_progression 激活 Lv1 都会自动执行）
+EOE_snapshot_mantle_galaxy_factions = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = EOE_mantle_factions_snapshotted }
+		}
+		set_country_flag = EOE_mantle_factions_snapshotted
+		EOE_refresh_mantle_galaxy_factions = yes
 	}
 }
 

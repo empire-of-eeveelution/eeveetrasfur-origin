@@ -25,11 +25,12 @@ crisobj_EOE_mantle_purify_world = {
 	}
 }
 
-# 4. 缔结联邦/移民条约/防御协定或拥立附庸（Phase 3 年度脉冲挂接）
+# 4. 每月维持联邦/移民条约/防御协定或自愿附庸（Phase 3 月度脉冲挂接）
 crisobj_EOE_mantle_diplomatic_bonds = {
 	reward = {
-		base = 150
+		base = 15
 	}
+	recurring = yes
 }
 
 # 5. 每击毁 1 艘终局天灾、星海公敌、敌对失落/觉醒帝国或反衣钵联盟军舰（挂载于 on_ship_destroyed_perp）

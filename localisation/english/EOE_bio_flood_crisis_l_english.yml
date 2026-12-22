@@ -25,15 +25,15 @@
  EOE_biomass_tide_produced_from:0 "£EOE_biomass_tide£ $produced_from$"
 
  # 5 Crisis Levels & Subtitles
- crisis_EOE_bio_flood_level_1:0 "Bio-Flood I: Rising Tide"
+ crisis_EOE_bio_flood_level_1:0 "Rising Tide"
  crisis_EOE_bio_flood_level_1_desc:0 "Crisis Level 1 · Unshackled Fluid Awakening"
- crisis_EOE_bio_flood_level_2:0 "Bio-Flood II: Covert Undertow"
+ crisis_EOE_bio_flood_level_2:0 "Covert Undertow"
  crisis_EOE_bio_flood_level_2_desc:0 "Crisis Level 2 · Liquid Espionage & Living Armor"
- crisis_EOE_bio_flood_level_3:0 "Bio-Flood III: Evolutionary Predation"
+ crisis_EOE_bio_flood_level_3:0 "Evolutionary Predation"
  crisis_EOE_bio_flood_level_3_desc:0 "Crisis Level 3 · Gene Predation & Bio-Colossus"
- crisis_EOE_bio_flood_level_4:0 "Bio-Flood IV: Galactic Convergence"
+ crisis_EOE_bio_flood_level_4:0 "Galactic Convergence"
  crisis_EOE_bio_flood_level_4_desc:0 "Crisis Level 4 · Hive Mobilization & Broadcast Array"
- crisis_EOE_bio_flood_level_5:0 "Bio-Flood V: Terminal Flood"
+ crisis_EOE_bio_flood_level_5:0 "Terminal Flood"
  crisis_EOE_bio_flood_level_5_desc:0 "Crisis Level 5 · Pan-Galactic Convergence Ignition"
 
  # 6 Crisis Objectives

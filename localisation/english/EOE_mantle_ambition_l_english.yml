@@ -25,15 +25,15 @@
  EOE_mantle_resonance_produced_from:0 "£EOE_mantle_resonance£ $produced_from$"
 
  # 5 Ambition Levels & Subtitles
- crisis_EOE_mantle_level_1:0 "Mantle I: Dawn of Reclamation"
+ crisis_EOE_mantle_level_1:0 "Dawn of Reclamation"
  crisis_EOE_mantle_level_1_desc:0 "Ambition Level 1 · The Reclaimer Vow Rekindled"
- crisis_EOE_mantle_level_2:0 "Mantle II: Galactic Concord"
+ crisis_EOE_mantle_level_2:0 "Galactic Concord"
  crisis_EOE_mantle_level_2_desc:0 "Ambition Level 2 · Hardlight Industry & Harrier Escorts"
- crisis_EOE_mantle_level_3:0 "Mantle III: Symbiosis of Life"
+ crisis_EOE_mantle_level_3:0 "Symbiosis of Life"
  crisis_EOE_mantle_level_3_desc:0 "Ambition Level 3 · Resonance Weaving & Shield Worlds"
- crisis_EOE_mantle_level_4:0 "Mantle IV: Guardian's Bulwark"
+ crisis_EOE_mantle_level_4:0 "Guardian's Bulwark"
  crisis_EOE_mantle_level_4_desc:0 "Ambition Level 4 · Fortress Deterrence & Ark Blueprints"
- crisis_EOE_mantle_level_5:0 "Mantle V: Eternal Mantle"
+ crisis_EOE_mantle_level_5:0 "Eternal Mantle"
  crisis_EOE_mantle_level_5_desc:0 "Ambition Level 5 · Installation 00 Launch & Final Trial"
 
  # 6 Ambition Objectives
@@ -44,14 +44,14 @@
  crisobj_EOE_mantle_purify_world_name:0 "Purify Worlds & Shroud Auras"
  crisobj_EOE_mantle_purify_world_desc:0 "Enact Fluid Purification Blankets to heal devastation and dispel foreign Psionic Auras."
  crisobj_EOE_mantle_diplomatic_bonds_name:0 "Forge Guardian Bonds"
- crisobj_EOE_mantle_diplomatic_bonds_desc:0 "Maintain federations, migration pacts, defensive pacts, or willing protectorates with friendly powers."
+ crisobj_EOE_mantle_diplomatic_bonds_desc:0 "Gather Mantle Resonance each month for maintaining federations, migration pacts, defensive pacts, or willing protectorates with friendly powers."
  crisobj_EOE_mantle_defend_galaxy_name:0 "Destroy Hostile Warships"
  crisobj_EOE_mantle_defend_galaxy_desc:0 "Engage and destroy enemy warships belonging to endgame crises, declared crises, hostile Fallen Empires, or the Anti-Mantle Coalition (awarded per destroyed warship)."
  crisobj_EOE_mantle_ideology_ascend_name:0 "Exalt the Mantle"
  crisobj_EOE_mantle_ideology_ascend_desc:0 "Elevate the Mantle ideological tenet or pass major resolutions in the Galactic Community."
 
  # Perks Pre-Wiring
- unlocks_EOE_mantle_objectives_tt:0 "Activates §HMantle Ambition Objectives§! and snapshots all AI empires' relations: friendly powers grow devoted, while unfriendly empires and all non-Machine vanilla Fallen Empires escalate toward a final un-peaceable coalition total war!"
+ unlocks_EOE_mantle_objectives_tt:0 "Activates §HMantle Ambition Objectives§! and snapshots all AI empires' relations: friendly powers grow devoted, while unfriendly empires and stubborn ancient Fallen Empires escalate toward a final un-peaceable coalition total war!"
  menp_EOE_mantle_objectives:0 "Call of the Mantle"
  menp_EOE_mantle_objectives_desc:0 "Proclaims our Reclaimer ambition across the galaxy, polarizing the stars between grateful allies and terrified rivals."
  menp_EOE_mantle_harmony_1:0 "Reclaimer Reconciliation"
@@ -68,9 +68,9 @@
  menp_EOE_mantle_approach_flagship:0 "Mantle's Approach Flagship"
  menp_EOE_mantle_approach_flagship_desc:0 "No longer the Didact's instrument of annihilation, but a reborn bastion of programmable hardlight forged by the Reclaimers to shield all galactic life."
  menp_EOE_mantle_bulwark:0 "Guardian's Bulwark"
- menp_EOE_mantle_bulwark_desc:0 "Arms our fleets for the inevitable reckoning against awakened ancients and endgame crises, granting massive naval capacity, shields, army strength, and bonus damage against Fallen Empires and crises."
+ menp_EOE_mantle_bulwark_desc:0 "Arms our fleets for the inevitable reckoning against ancient rivals and endgame crises, granting massive naval capacity, shields, army strength, and bonus damage against Fallen Empires and crises."
  menp_EOE_mantle_eternal:0 "Eternal Mantle Ascendant"
- menp_EOE_mantle_eternal_desc:0 "Our Reclaimer civilization reaches ancestral heights as the ultimate galactic trial begins—defeat the Anti-Mantle Coalition and Fallen Empires to secure an eternal age of guardianship."
+ menp_EOE_mantle_eternal_desc:0 "Our Reclaimer civilization reaches ancestral heights as the ultimate galactic trial begins—defeat the Anti-Mantle Coalition and stubborn Fallen Empires to secure an eternal age of guardianship."
 
  # Polarized Opinion Modifiers
  triggered_opinion_EOE_mantle_ambition_ally:0 "Mantle Ambition: Reclaimer Reverence"
@@ -81,14 +81,14 @@
  war_goal_wg_EOE_shatter_mantle_hegemony:0 "End Mantle Hegemony"
  war_goal_wg_EOE_shatter_mantle_hegemony_desc:0 "Never again shall a self-proclaimed Reclaimer impose Forerunner hegemony upon the stars! The Anti-Mantle Coalition and the Ancient Empires have sworn an un-peaceable war to the bitter end."
  war_goal_wg_EOE_enforce_mantle_peace:0 "Uphold the Mantle"
- war_goal_wg_EOE_enforce_mantle_peace_desc:0 "Stand firm against the coalition of rivals and proud Fallen Empires—only total victory will secure lasting peace under the Mantle."
+ war_goal_wg_EOE_enforce_mantle_peace_desc:0 "Stand firm against the coalition of rivals and stubborn Fallen Empires—only total victory will secure lasting peace under the Mantle."
  NAME_EOE_mantle_coalition_war:0 "War of the Anti-Mantle Coalition"
- NAME_EOE_mantle_fe_war:0 "Fallen Crusade Against the Mantle"
+ NAME_EOE_mantle_fe_war:0 "Fallen Empire Crusade Against the Mantle"
 
- EOE_liquefaction.55.name:0 "Wrath of Ancients & Rivals: Total War Erupts"
- EOE_liquefaction.55.desc:0 "As our 'Mantle of Responsibility' ambition enters its final stage, the storm long gathering across the stars erupts in full fury!\n\nEvery power that distrusted us since our ambition began has cast aside old rivalries to forge the §R'Anti-Mantle Coalition'§! and declare war upon us; simultaneously, every proud §Rvanilla Fallen Empire§! save the silent Machine Caretakers has shattered its millennia-long isolation, each launching its own independent crusade against our Reclaimer claim!\n\nBoth the Coalition and every intervening Fallen Empire have sworn an §Run-peaceable Total War§! with no possibility of truce or surrender. Only by shattering every challenger can we prove ourselves worthy of the Mantle!"
+ EOE_liquefaction.55.name:0 "Enemy Counteroffensive: Total War Erupts"
+ EOE_liquefaction.55.desc:0 "As our Mantle initiative enters its final stage, our enemies have cast aside all pretense.\n\nEvery rival empire that has opposed us and rejected the Mantle since our initiative began has cast aside old rivalries to forge the §R'Anti-Mantle Coalition'§! and declare war upon us; simultaneously, every arrogant, stubborn §RFallen Empire§! across the galaxy has broken its millennia-long isolation, each launching its own independent crusade against us!\n\nBoth the Coalition and those stubborn Fallen Empires have sworn an §Run-peaceable Total War§! with no possibility of truce or surrender. Only by shattering every challenger can we prove ourselves worthy of the Mantle!"
  EOE_liquefaction.55.a:0 "§GLet the galaxy witness who truly bears the Mantle!§!"
- EOE_liquefaction.55.a.tt:0 "• All surviving AI empires that were unfriendly when our ambition began have united into the §RAnti-Mantle Coalition§! and declared an un-peaceable Total War against us.\n• Simultaneously, §Rall non-Machine vanilla Fallen & Awakened Empires§! have each independently declared an §Run-peaceable Total War§! (no surrender, status quo, or demand surrender allowed) against us!"
+ EOE_liquefaction.55.a.tt:0 "• All surviving AI empires that were unfriendly toward us have united into the §RAnti-Mantle Coalition§! and declared an un-peaceable Total War against us.\n• Simultaneously, §Rall non-Machine vanilla Fallen & Awakened Empires§! have each independently declared an §Run-peaceable Total War§! against us!"
 
  # Tier 3 Unlock: Shield World Megastructure
  EOE_shield_world_0:0 "Shield World Structural Scaffold"

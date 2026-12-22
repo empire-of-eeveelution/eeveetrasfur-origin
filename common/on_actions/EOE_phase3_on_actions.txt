@@ -34,7 +34,14 @@ on_operation_finished = {
 	}
 }
 
-# 温和线：年度外交互助盟邦与衣钵信条共鸣结算
+# 温和线：月度外交互助盟邦结算（联邦 / 防御协定 / 移民条约 / 自愿附庸）
+on_monthly_pulse_country = {
+	events = {
+		EOE_phase3_obj.111
+	}
+}
+
+# 温和线：年度衣钵信条共鸣结算
 on_yearly_pulse_country = {
 	events = {
 		EOE_phase3_obj.110

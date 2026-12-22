@@ -25,15 +25,15 @@
  EOE_biomass_tide_produced_from:0 "$produced_from$£EOE_biomass_tide£"
 
  # 五阶段危机等级名称与副标题
- crisis_EOE_bio_flood_level_1:0 "生物洪流 I：初潮涌动"
+ crisis_EOE_bio_flood_level_1:0 "初潮涌动"
  crisis_EOE_bio_flood_level_1_desc:0 "天灾等级 1 · 挣脱枷锁的流态初潮"
- crisis_EOE_bio_flood_level_2:0 "生物洪流 II：暗流渗透"
+ crisis_EOE_bio_flood_level_2:0 "暗流渗透"
  crisis_EOE_bio_flood_level_2_desc:0 "天灾等级 2 · 液态谍网与活体甲壳"
- crisis_EOE_bio_flood_level_3:0 "生物洪流 III：演化猎食"
+ crisis_EOE_bio_flood_level_3:0 "演化猎食"
  crisis_EOE_bio_flood_level_3_desc:0 "天灾等级 3 · 基因吞噬与生态雾弹巨像"
- crisis_EOE_bio_flood_level_4:0 "生物洪流 IV：星海归流"
+ crisis_EOE_bio_flood_level_4:0 "星海归流"
  crisis_EOE_bio_flood_level_4_desc:0 "天灾等级 4 · 巢群总动员与播撒阵列"
- crisis_EOE_bio_flood_level_5:0 "生物洪流 V：终末洪流"
+ crisis_EOE_bio_flood_level_5:0 "终末洪流"
  crisis_EOE_bio_flood_level_5_desc:0 "天灾等级 5 · 泛银河归流终极点火"
 
  # 六项天灾目标
