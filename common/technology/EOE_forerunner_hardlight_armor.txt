@@ -1,0 +1,12 @@
+# Granted by EOE_leader.20 after the advanced-research project, never by a random tech draw.
+tech_EOE_forerunner_hardlight_armor = {
+	area = engineering
+	category = { materials }
+	tier = 5
+	cost = 50000
+	is_rare = yes
+	is_reverse_engineerable = no
+	weight = 0
+	potential = { has_country_flag = beat_didact }
+	ai_weight = { factor = 0 }
+}

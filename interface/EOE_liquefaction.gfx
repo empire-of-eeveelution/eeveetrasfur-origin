@@ -1,0 +1,99 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_fleet_order_button_ground_support_EOE_transfur_aerosol"
+		texturefile = "gfx/interface/fleet_view/fleet_task_ground_support_pox_action.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/fleet_view/fleet_task_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/action_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_fleet_order_button_ground_support_EOE_transfur_aerosol_selected"
+		texturefile = "gfx/interface/fleet_view/fleet_task_ground_support_pox_selected.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/fleet_view/fleet_task_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/action_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_planet_modifier_ground_support_EOE_transfur_aerosol"
+		sprite_sheet_sprite_type = "GFX_planet_view_bombarded"
+		default_frame = 5
+	}
+
+	# 生物洪流灾飞危机货币「流态质能」（EOE_biomass_tide）定制图标 6 件套
+	spriteType = {
+		name = "GFX_resource_EOE_biomass_tide"
+		texturefile = "gfx/interface/icons/resources/EOE_biomass_tide.dds"
+	}
+	spriteType = {
+		name = "GFX_resource_EOE_biomass_tide_grey"
+		texturefile = "gfx/interface/icons/resources/EOE_biomass_tide_grey.dds"
+	}
+	spriteType = {
+		name = "GFX_resource_EOE_biomass_tide_large"
+		texturefile = "gfx/interface/icons/resources/EOE_biomass_tide_large.dds"
+	}
+	spriteType = {
+		name = "GFX_text_resource_EOE_biomass_tide"
+		texturefile = "gfx/interface/icons/resources/EOE_biomass_tide.dds"
+	}
+	spriteType = {
+		name = "GFX_text_resource_EOE_biomass_tide_grey"
+		texturefile = "gfx/interface/icons/resources/EOE_biomass_tide_grey.dds"
+	}
+	spriteType = {
+		name = "GFX_text_EOE_biomass_tide"
+		texturefile = "gfx/interface/icons/resources/EOE_biomass_tide.dds"
+	}
+
+	# 温和线「万物衣钵」野望货币「衣钵共鸣」（EOE_mantle_resonance）定制图标 6 件套
+	spriteType = {
+		name = "GFX_resource_EOE_mantle_resonance"
+		texturefile = "gfx/interface/icons/resources/EOE_mantle_resonance.dds"
+	}
+	spriteType = {
+		name = "GFX_resource_EOE_mantle_resonance_grey"
+		texturefile = "gfx/interface/icons/resources/EOE_mantle_resonance_grey.dds"
+	}
+	spriteType = {
+		name = "GFX_resource_EOE_mantle_resonance_large"
+		texturefile = "gfx/interface/icons/resources/EOE_mantle_resonance_large.dds"
+	}
+	spriteType = {
+		name = "GFX_text_resource_EOE_mantle_resonance"
+		texturefile = "gfx/interface/icons/resources/EOE_mantle_resonance.dds"
+	}
+	spriteType = {
+		name = "GFX_text_resource_EOE_mantle_resonance_grey"
+		texturefile = "gfx/interface/icons/resources/EOE_mantle_resonance_grey.dds"
+	}
+	spriteType = {
+		name = "GFX_text_EOE_mantle_resonance"
+		texturefile = "gfx/interface/icons/resources/EOE_mantle_resonance.dds"
+	}
+}

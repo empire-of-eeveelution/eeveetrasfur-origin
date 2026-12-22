@@ -1,0 +1,116 @@
+# ============================================================================
+# 温和线「万物衣钵」第 5 阶解锁：衣钵临世号（Mantle's Approach）归复者旗舰
+# 帝国限一（见 common/country_limits/ship_of_size_limits/EOE_mantle_ship_limits.txt）
+# 独立于宣教士 BOSS 舰（forerunner_ship），确保双方互不干扰且可自由在舰船设计器中配装
+# ============================================================================
+
+EOE_mantles_approach_flagship = {
+	entity = EOE_mantles_approach_frame_entity
+	graphical_culture = no
+	formation_priority = 50
+	max_speed = 140
+	acceleration = 0.25
+	rotation_speed = 0.18
+	collision_radius = 22.0
+	max_hitpoints = 120000
+
+	modifier = {
+		ship_evasion_add = 15
+		ship_hull_regen_add_perc = 0.05
+		ship_armor_regen_add_perc = 0.05
+		ship_shield_regen_add_perc = 0.05
+	}
+
+	size_multiplier = 100
+	combat_size_multiplier = 100
+	map_counter_icon = ship_counter_128
+	icon = ship_size_military_64
+	icon_frame = 5
+	role_background = "GFX_role_selection_titan"
+	fleet_slot_size = 32
+
+	section_slots = {
+		"mid" = { locator = "part1" }
+	}
+
+	num_target_locators = 8
+	is_space_station = no
+	base_buildtime = 1800
+	can_have_federation_design = no
+	enable_default_design = yes
+	enable_3dview_in_ship_browser = yes
+	combat_disengage_chance = 1.50
+	default_behavior = artillery
+	ship_roles = { artillery carrier }
+	is_space_object = yes
+	components_add_to_cost = yes
+
+	potential_country = {
+		has_crisis_level = crisis_EOE_mantle_level_5
+	}
+
+	potential_construction = {
+		OR = {
+			AND = {
+				is_scope_type = starbase
+				NOT = { has_starbase_size = juggernaut }
+			}
+			AND = {
+				is_scope_type = megastructure
+				OR = {
+					is_megastructure_type = mega_shipyard_3
+					is_megastructure_type = mega_shipyard_restored
+				}
+			}
+		}
+	}
+
+	possible_construction = {
+		if = {
+			limit = { is_scope_type = megastructure }
+			OR = {
+				is_megastructure_type = mega_shipyard_3
+				is_megastructure_type = mega_shipyard_restored
+			}
+		}
+		else = {
+			custom_tooltip = {
+				fail_text = "EOE_mantle_flagship_requires_citadel"
+				has_starbase_size >= starbase_citadel
+			}
+		}
+	}
+
+	class = shipclass_military
+	construction_type = starbase_shipyard
+	is_designable = yes
+
+	required_component_set = "power_core"
+	required_component_set = "ftl_components"
+	required_component_set = "thruster_components"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+	required_component_set = "ship_aura_components"
+
+	resources = {
+		category = ships
+		cost = {
+			alloys = 12000
+		}
+		upkeep = {
+			energy = 60
+			alloys = 30
+		}
+	}
+
+	min_upgrade_cost = {
+		alloys = 50
+	}
+
+	ai_ship_data = {
+		min = 1
+		max = 1
+	}
+
+	available_to_everyone = yes
+}

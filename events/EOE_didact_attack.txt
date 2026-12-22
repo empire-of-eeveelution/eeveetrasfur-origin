@@ -1,0 +1,1120 @@
+namespace = didactevent
+country_event = {		
+	id = didactevent.31
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+	OR = { 
+		has_country_flag = fighting_with_didact
+		}
+	}
+	immediate = {
+		random_list = {
+			5 = {
+				event_target:forerunner_archaeological = {
+					random_owned_pop_group = {
+						kill_single_pop = yes
+					}
+				}
+			}
+			95 = {}
+		}
+		country_event = { id = didactevent.31 days = 30 }
+	}
+}
+country_event = {		#核子的反击计划
+	id = didactevent.32
+	title = "didactevent.32.name"
+	desc = "didactevent.32.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	option = {
+		name = didactevent.32.a
+		custom_tooltip = "Hezi_leave_temporarily"
+		hidden_effect = {
+			country_event = { id = didactevent.33 days = 30 } 
+		}
+	}
+}
+country_event = {
+	id = didactevent.33
+	title = "didactevent.33.name"
+	desc = "didactevent.33.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	option = {
+		name = didactevent.33.a
+		start_situation = {
+			type = situation_crack_the_programmable_hard_light_hull
+		}
+	}
+}
+country_event = {		#宣教士の骚话again
+	id = didactevent.34
+	title = "didactevent.34.name"
+	desc = "didactevent.34.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = Test114_room
+		portrait = Forerunner
+	}
+	immediate = {
+		set_country_flag = EOE_keyship_didact_defeated
+		remove_country_flag = EOE_keyship_explore_active
+		remove_country_flag = EOE_keyship_battle_in_progress
+		remove_country_flag = EOE_keyship_boss_battle_active
+		EOE_return_surviving_keyship_armies_home = yes
+		# 兜底保险：若玩家将本对话窗口搁置跨日，次日也会自动清理并删除内部结算星系
+		country_event = { id = didactevent.72 days = 1 }
+	}
+	option = {
+		name = didactevent.34.a
+		hidden_effect = {
+			# 已退出 on_colony_attackers_lose 回调栈：立即清理全部 flag/变量/event_target 并 remove_system
+			country_event = { id = didactevent.72 }
+		}
+		country_event = { id = didactevent.35 } 
+	}
+}
+country_event = {		#宣教士の骚话again again
+	id = didactevent.35
+	title = "didactevent.35.name"
+	desc = "didactevent.35.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = Test114_room
+		portrait = Forerunner
+	}
+	option = {
+		name = didactevent.35.a
+		country_event = { id = didactevent.36 } 
+	}
+}
+country_event = {		#宣教士の骚话again again again
+	id = didactevent.36
+	title = "didactevent.36.name"
+	desc = "didactevent.36.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = Test114_room
+		portrait = Forerunner
+	}
+	option = {
+		name = didactevent.36.a
+		hidden_effect = {
+			if = {
+				limit = { exists = event_target:Forerunner_keyship }
+				clear_global_event_target = Forerunner_keyship
+			}
+			if = {
+				limit = { exists = event_target:EOE_didact }
+				clear_global_event_target = EOE_didact
+			}
+		}
+		if = {
+			limit = { exists = event_target:Forerunner_Keyship_Fleet }
+			event_target:Forerunner_Keyship_Fleet = {
+				hidden_effect = {
+					clear_global_event_target = Forerunner_Keyship_Fleet
+				}
+				delete_fleet = this
+			}
+		}
+		if = {
+			limit = { exists = event_target:Forerunner_Didact }
+			event_target:Forerunner_Didact = {
+				hidden_effect = {
+					remove_country_flag = Forerunner_Didact
+					clear_global_event_target = Forerunner_Didact
+				}
+				destroy_country = yes
+			}
+		}
+		remove_country_flag = fighting_with_didact
+		set_country_flag = beat_didact
+		hidden_effect = {
+			set_country_flag = EOE_keyship_didact_defeated
+			# 幂等保底：确保内部陆军战斗结算星系及其相关 flag/变量/event_target 已彻底移除
+			country_event = { id = didactevent.72 }
+			country_event = { id = didactevent.37 days = 5 }
+			country_event = { id = forerunner_event.31 days = 50 }
+		}
+	}
+}
+country_event = {		
+	id = didactevent.37
+	title = "didactevent.37.name"
+	desc = "didactevent.37.desc" 
+	is_triggered_only = yes
+	picture = GFX_no_video_feed
+	trigger = {
+	OR = { 
+		has_origin = origin_transfur_eevee
+		}
+	}
+	immediate = {
+		enable_special_project = {
+			name = "Find_our_histroy"
+			location = this
+			owner = root
+		}
+	}
+	option = {
+		name = didactevent.37
+	}
+}
+country_event = {		
+	id = didactevent.38
+	title = "didactevent.38.name"
+	desc = "didactevent.38.desc" 
+	is_triggered_only = yes
+	picture = GFX_no_video_feed
+	trigger = {
+	OR = { 
+		has_origin = origin_transfur_eevee
+		}
+	}
+	option = {
+		name = didactevent.38.a
+	}
+}
+country_event = {		
+	id = didactevent.39
+	title = "didactevent.39.name"
+	desc = "didactevent.39.desc" 
+	is_triggered_only = yes
+	picture = GFX_no_video_feed
+	trigger = {
+	OR = { 
+		has_origin = origin_transfur_eevee
+		}
+	}
+	option = {
+		name = didactevent.39.a
+	}
+}
+country_event = {		
+	id = didactevent.40
+	title = "didactevent.40.name"
+	desc = "didactevent.40.desc" 
+	is_triggered_only = yes
+	picture = GFX_no_video_feed
+	trigger = {
+	OR = { 
+		has_origin = origin_transfur_eevee
+		}
+	}
+	option = {
+		name = didactevent.40.a
+	}
+}
+country_event = {		
+	id = didactevent.41
+	title = "didactevent.41.name"
+	desc = "didactevent.41.desc" 
+	is_triggered_only = yes
+	picture = GFX_eevee_future
+	trigger = {
+	OR = { 
+		has_origin = origin_transfur_eevee
+		}
+	}
+	immediate = {
+		add_modifier = { modifier = our_histroy days = -1 }
+		set_country_flag = EOE_storyline_completed
+	}
+	option = {
+		name = didactevent.41.a
+		custom_tooltip = EOE_mantle_tenet_unlocked_tt
+		hidden_effect = {
+			country_event = { id = EOE_transfur_test.1 }
+			if = {
+				limit = {
+					NOR = {
+						has_country_flag = EOE_transfur_path_mantle
+						has_country_flag = EOE_transfur_path_radical
+						has_country_flag = EOE_transfur_path_event_fired
+					}
+				}
+				set_country_flag = EOE_transfur_path_event_fired
+				country_event = { id = EOE_liquefaction.30 days = 3 }
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 先行者钥匙舰 · 5×5 内部舱室探索与星图外陆军战斗结算事件链 (didactevent.49 ~ .69)
+# ==============================================================================
+
+# 特殊项目 Deploy_the_Nova_Nuke 完成时触发：
+# 1. 在星系地图外极远处（850~950 距离，无航道、未探索、禁止跃迁/虫洞）生成内部战斗结算恒星系与星球
+# 2. 将突入钥匙舰的运输船陆军转移至该结算星球
+# 3. 随机选择一个边缘房间作为初始房间（不触发事件），中央房间 (3-3, #13) 固定为宣教士 BOSS 房间
+# 4. 弹出 5×5 钥匙舰探索终端 UI (didactevent.50)
+ship_event = {
+	id = didactevent.49
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		owner = {
+			save_global_event_target_as = EOE_keyship_boarder
+			save_global_event_target_as = EOE_room_host
+		}
+		if = {
+			limit = {
+				NOT = { exists = event_target:EOE_keyship_interior_planet }
+			}
+			set_spawn_system_batch = begin
+			no_scope = {
+				# 在银河边缘东北角外生成（原版 L-星团方式，不可加 direction = rimwards 否则在 no_scope 下向量为 0 会生成在银心）
+				spawn_system = {
+					min_distance >= 550
+					max_distance <= 560
+					min_orientation_angle = 44
+					max_orientation_angle = 46
+					initializer = "EOE_keyship_interior_system"
+					hyperlane = no
+					is_discovered = no
+				}
+			}
+			set_spawn_system_batch = end
+		}
+		EOE_sever_keyship_interior_system_connections = yes
+		if = {
+			limit = { exists = event_target:EOE_keyship_interior_system }
+			owner = {
+				set_visited = event_target:EOE_keyship_interior_system
+			}
+			event_target:EOE_keyship_interior_system = {
+				set_surveyed = {
+					surveyed = yes
+					surveyor = root.owner
+				}
+				every_system_planet = {
+					set_surveyed = {
+						surveyed = yes
+						surveyor = root.owner
+					}
+				}
+			}
+		}
+		owner = {
+			set_variable = { which = EOE_keyship_boarding_army_count value = 0 }
+			set_variable = { which = EOE_keyship_nova_nuke_army_count value = 0 }
+			set_variable = { which = EOE_transferred_armies_count value = 0 }
+		}
+		# 转移执行特殊项目的突入运输舰队至钥匙舰突入部队池
+		if = {
+			limit = { exists = fleet }
+			fleet = {
+				EOE_transfer_boarding_fleet_to_keyship_planet = yes
+			}
+		}
+		# 若在钥匙舰同位置或结算星系内还有该玩家的其他运输船队，一并突入转移
+		owner = {
+			if = {
+				limit = { exists = event_target:Forerunner_keyship }
+				every_owned_fleet = {
+					limit = {
+						is_ship_class = shipclass_transport
+						exists = orbit
+						orbit = { is_same_value = event_target:Forerunner_keyship }
+					}
+					EOE_transfer_boarding_fleet_to_keyship_planet = yes
+				}
+			}
+			if = {
+				limit = { exists = event_target:EOE_keyship_interior_system }
+				every_owned_fleet = {
+					limit = {
+						is_ship_class = shipclass_transport
+						exists = solar_system
+						solar_system = { is_same_value = event_target:EOE_keyship_interior_system }
+					}
+					EOE_transfer_boarding_fleet_to_keyship_planet = yes
+				}
+			}
+			# 保底：确保至少有 4 支突入陆军记录在突入池中
+			if = {
+				limit = {
+					check_variable = { which = EOE_keyship_boarding_army_count value < 1 }
+					check_variable = { which = EOE_keyship_nova_nuke_army_count value < 1 }
+				}
+				set_variable = { which = EOE_keyship_boarding_army_count value = 4 }
+				set_variable = { which = EOE_transferred_armies_count value = 4 }
+			}
+			# 非战斗期间取消玩家对结算星球的控制权，防止玩家误操作结算星球
+			if = {
+				limit = { exists = event_target:EOE_keyship_interior_planet }
+				event_target:EOE_keyship_interior_planet = {
+					every_planet_army = {
+						remove_army = yes
+					}
+					if = {
+						limit = { has_owner = yes }
+						destroy_colony = yes
+					}
+				}
+			}
+			set_country_flag = EOE_keyship_explore_active
+			remove_country_flag = EOE_keyship_didact_defeated
+			remove_country_flag = EOE_keyship_battle_in_progress
+			remove_country_flag = EOE_keyship_boss_battle_active
+			EOE_room_init_random_edge = yes
+			country_event = { id = didactevent.50 }
+		}
+	}
+}
+
+# 先行者钥匙舰 · 5×5 内部硬光舱室探索终端主窗口
+country_event = {
+	id = didactevent.50
+	title = "didactevent.50.name"
+	desc = "didactevent.50.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	custom_gui = "EOE_room_explore_ui"
+	custom_gui_option = "EOE_room_explore_ui_option"
+
+	picture_event_data = {
+		room = Test114_room
+	}
+
+	immediate = {
+		save_global_event_target_as = EOE_room_host
+		save_global_event_target_as = EOE_keyship_boarder
+		set_country_flag = EOE_keyship_explore_active
+		if = {
+			limit = { NOT = { is_variable_set = EOE_keyship_hardlight_weapon_stacks } }
+			set_variable = { which = EOE_keyship_hardlight_weapon_stacks value = 0 }
+		}
+		if = {
+			limit = { NOT = { is_variable_set = EOE_keyship_boarding_army_count } }
+			set_variable = { which = EOE_keyship_boarding_army_count value = 0 }
+		}
+		if = {
+			limit = { NOT = { is_variable_set = EOE_keyship_nova_nuke_army_count } }
+			set_variable = { which = EOE_keyship_nova_nuke_army_count value = 0 }
+		}
+		EOE_sever_keyship_interior_system_connections = yes
+		if = {
+			limit = { exists = event_target:EOE_keyship_interior_system }
+			set_visited = event_target:EOE_keyship_interior_system
+			event_target:EOE_keyship_interior_system = {
+				set_surveyed = {
+					surveyed = yes
+					surveyor = root
+				}
+				every_system_planet = {
+					set_surveyed = {
+						surveyed = yes
+						surveyor = root
+					}
+				}
+			}
+		}
+		# 非战斗状态下，将结算星球上残留的己方陆军或轨道运输船收入变量池，并立即取消玩家对该星球的控制权
+		if = {
+			limit = {
+				NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+			}
+			EOE_revoke_keyship_planet_control_immediately = yes
+			if = {
+				limit = { exists = event_target:EOE_keyship_interior_system }
+				every_owned_fleet = {
+					limit = {
+						is_ship_class = shipclass_transport
+						exists = solar_system
+						solar_system = { is_same_value = event_target:EOE_keyship_interior_system }
+					}
+					EOE_transfer_boarding_fleet_to_keyship_planet = yes
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { which = EOE_keyship_boarding_army_count value < 1 }
+					check_variable = { which = EOE_keyship_nova_nuke_army_count value < 1 }
+				}
+				if = {
+					limit = {
+						is_variable_set = EOE_transferred_armies_count
+						check_variable = { which = EOE_transferred_armies_count value > 0 }
+					}
+					set_variable = { which = EOE_keyship_boarding_army_count value = EOE_transferred_armies_count }
+				}
+				else = {
+					set_variable = { which = EOE_keyship_boarding_army_count value = 4 }
+				}
+			}
+			if = {
+				limit = { exists = event_target:EOE_keyship_interior_planet }
+				event_target:EOE_keyship_interior_planet = {
+					every_planet_army = {
+						remove_army = yes
+					}
+					if = {
+						limit = { has_owner = yes }
+						destroy_colony = yes
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = EOE_room_grid_initialized }
+			}
+			EOE_room_init_random_edge = yes
+		}
+	}
+
+	option = {
+		name = "didactevent.50.close"
+		default_hide_option = yes
+	}
+}
+
+# 非中央房间初次进入时的随机事件分发器
+country_event = {
+	id = didactevent.60
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			# 40% 概率：发现先行者先进单兵硬光武器库（为突入陆军提供永久/本次突入战力 buff）
+			40 = {
+				country_event = { id = didactevent.61 }
+			}
+			# 45% 概率：遭遇先行者普罗米修斯守军伏击（在结算星球生成守军进行陆军战斗）
+			45 = {
+				country_event = { id = didactevent.62 }
+			}
+			# 15% 概率：发现硬光医疗与护盾充能节点（恢复陆军并小幅增援）
+			15 = {
+				country_event = { id = didactevent.66 }
+			}
+		}
+	}
+}
+
+# 房间事件 1：获得“先行者先进单兵硬光武器”（为参与结算的陆军单位提供战力 Buff 加成）
+country_event = {
+	id = didactevent.61
+	title = "didactevent.61.name"
+	desc = "didactevent.61.desc"
+	picture = GFX_evt_ancient_alien_temple
+	show_sound = event_finding_loot
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { is_variable_set = EOE_keyship_hardlight_weapon_stacks }
+			}
+			set_variable = { which = EOE_keyship_hardlight_weapon_stacks value = 0 }
+		}
+		change_variable = { which = EOE_keyship_hardlight_weapon_stacks value = 1 }
+		if = {
+			limit = { has_modifier = EOE_forerunner_infantry_hardlight_weapon_buff }
+			remove_modifier = EOE_forerunner_infantry_hardlight_weapon_buff
+		}
+		add_modifier = {
+			modifier = EOE_forerunner_infantry_hardlight_weapon_buff
+			multiplier = EOE_keyship_hardlight_weapon_stacks
+			days = -1
+		}
+	}
+
+	option = {
+		name = "didactevent.61.a"
+		custom_tooltip = "didactevent.61.a.tt"
+	}
+
+	# 起源专属彩蛋：液化钻过硬光军械闸门微缝，搜刮封锁内库中的先行者硬光储备与武器蓝图
+	option = {
+		name = "didactevent.61.b_eevee"
+		custom_tooltip = "didactevent.61.b_eevee.tt"
+		trigger = {
+			has_origin = origin_transfur_eevee
+		}
+		add_resource = {
+			sr_EOE_hardlight = 75
+		}
+		add_monthly_resource_mult = {
+			resource = engineering_research
+			value = 8
+			min = 350
+			max = 10000
+		}
+	}
+}
+
+# 房间事件 2：遭遇“先行者普罗米修斯守军”（仅在战斗前取得结算星球控制权并加载双方陆军）
+country_event = {
+	id = didactevent.62
+	title = "didactevent.62.name"
+	desc = "didactevent.62.desc"
+	picture = GFX_evt_ground_combat
+	show_sound = event_ground_battle
+	location = event_target:EOE_keyship_interior_planet
+	is_triggered_only = yes
+
+	immediate = {
+		# 战斗胜利前该房间暂不计为已探索，且锁定房间移动
+		EOE_unmark_current_room_visited = yes
+		set_country_flag = EOE_keyship_battle_in_progress
+		EOE_sever_keyship_interior_system_connections = yes
+		if = {
+			limit = {
+				exists = event_target:EOE_keyship_interior_planet
+				exists = event_target:Forerunner_Didact
+			}
+			# 1. 先取得结算星球控制权并加载己方突入陆军
+			EOE_prepare_keyship_planet_for_battle = yes
+			# 若已经没有己方陆军，直接判定陆军全灭
+			if = {
+				limit = {
+					event_target:EOE_keyship_interior_planet = {
+						NOT = {
+							any_planet_army = {
+								is_owned_by = root
+							}
+						}
+					}
+				}
+				country_event = { id = didactevent.65 }
+			}
+			else = {
+				# 2. 再加载敌方普罗米修斯守军展开地面战（使用 count_planet_army 补齐 4 支，防止 on_ground_combat_started 触发 bixie.8 秒杀第一支）
+				event_target:EOE_keyship_interior_planet = {
+					while = {
+						count = 6
+						limit = {
+							count_planet_army = {
+								limit = { army_type = forerunner_promethean_garrison }
+								count < 4
+							}
+						}
+						create_army = {
+							name = "NAME_Forerunner_Promethean_Garrison"
+							owner = event_target:Forerunner_Didact
+							type = "forerunner_promethean_garrison"
+						}
+					}
+					remove_planet_flag = bravetroop_power_target
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "didactevent.62.a"
+		custom_tooltip = "didactevent.62.a.tt"
+	}
+
+	# 起源专属彩蛋：液化沿通风微缝绕过警卫封锁线，从死角瘫痪一支普罗米修斯守军并拆取硬光核心
+	option = {
+		name = "didactevent.62.b_eevee"
+		custom_tooltip = "didactevent.62.b_eevee.tt"
+		trigger = {
+			has_origin = origin_transfur_eevee
+		}
+		hidden_effect = {
+			if = {
+				limit = { exists = event_target:EOE_keyship_interior_planet }
+				event_target:EOE_keyship_interior_planet = {
+					if = {
+						limit = {
+							count_ground_combat_attacker = {
+								limit = { army_type = forerunner_promethean_garrison }
+								count >= 2
+							}
+						}
+						random_ground_combat_attacker = {
+							limit = { army_type = forerunner_promethean_garrison }
+							remove_army = yes
+						}
+					}
+					else_if = {
+						limit = {
+							count_planet_army = {
+								limit = { army_type = forerunner_promethean_garrison }
+								count >= 2
+							}
+						}
+						random_planet_army = {
+							limit = { army_type = forerunner_promethean_garrison }
+							remove_army = yes
+						}
+					}
+				}
+			}
+		}
+		add_resource = {
+			sr_EOE_hardlight = 45
+		}
+	}
+}
+
+# 中央房间 (3-3, #13) 固定事件：与宣教士 BOSS 展开决战！
+country_event = {
+	id = didactevent.63
+	title = "didactevent.63.name"
+	desc = "didactevent.63.desc"
+	picture = GFX_evt_ground_combat
+	show_sound = event_ground_battle
+	location = event_target:EOE_keyship_interior_planet
+	is_triggered_only = yes
+
+	immediate = {
+		EOE_unmark_current_room_visited = yes
+		set_country_flag = EOE_keyship_battle_in_progress
+		set_country_flag = EOE_keyship_boss_battle_active
+		EOE_sever_keyship_interior_system_connections = yes
+		if = {
+			limit = {
+				exists = event_target:EOE_keyship_interior_planet
+				exists = event_target:Forerunner_Didact
+			}
+			# 1. 先取得结算星球控制权并加载己方突入陆军
+			EOE_prepare_keyship_planet_for_battle = yes
+			if = {
+				limit = {
+					event_target:EOE_keyship_interior_planet = {
+						NOT = {
+							any_planet_army = {
+								is_owned_by = root
+							}
+						}
+					}
+				}
+				country_event = { id = didactevent.65 }
+			}
+			else = {
+				# 2. 先刷满 6 支普罗米修斯守军承受 on_ground_combat_started（防止 bixie.8 开局直接秒杀宣教士 BOSS），再刷入宣教士 BOSS
+				event_target:EOE_keyship_interior_planet = {
+					while = {
+						count = 8
+						limit = {
+							count_planet_army = {
+								limit = { army_type = forerunner_promethean_garrison }
+								count < 6
+							}
+						}
+						create_army = {
+							name = "NAME_Forerunner_Promethean_Garrison"
+							owner = event_target:Forerunner_Didact
+							type = "forerunner_promethean_garrison"
+						}
+					}
+					while = {
+						count = 2
+						limit = {
+							NOT = {
+								any_planet_army = {
+									army_type = forerunner_didact_boss_army
+								}
+							}
+						}
+						create_army = {
+							name = "NAME_Forerunner_Didact_Boss_Army"
+							owner = event_target:Forerunner_Didact
+							type = "forerunner_didact_boss_army"
+						}
+					}
+					remove_planet_flag = bravetroop_power_target
+					root = { country_event = { id = didactevent.73 days = 30 } }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "didactevent.63.a"
+		custom_tooltip = "didactevent.63.a.tt"
+	}
+}
+
+# 普通舱室陆军战斗胜利结算：对应房间设置为已探索，解锁房间移动，并立即取消玩家对结算星球的控制权
+country_event = {
+	id = didactevent.64
+	title = "didactevent.64.name"
+	desc = "didactevent.64.desc"
+	picture = GFX_evt_victorious_army
+	show_sound = event_ground_battle
+	location = event_target:Forerunner_keyship
+	is_triggered_only = yes
+
+	immediate = {
+		remove_country_flag = EOE_keyship_battle_in_progress
+		EOE_mark_current_room_visited = yes
+		EOE_revoke_keyship_planet_control_immediately = yes
+	}
+
+	after = {
+		hidden_effect = {
+			if = {
+				limit = { exists = event_target:EOE_keyship_interior_planet }
+				event_target:EOE_keyship_interior_planet = {
+					every_planet_army = {
+						remove_army = yes
+					}
+					if = {
+						limit = { has_owner = yes }
+						destroy_colony = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "didactevent.64.a"
+		custom_tooltip = "didactevent.64.a.tt"
+	}
+}
+
+# 舱室陆军战斗失败结算（包含普通房间与宣教士中央房间）：
+# 判定登陆钥匙舰的陆军全灭，立即取消玩家对结算星球的控制权，可编程硬光重构随机化重置房间，并重新提供突入钥匙舰特殊项目
+country_event = {
+	id = didactevent.65
+	title = "didactevent.65.name"
+	desc = "didactevent.65.desc"
+	picture = GFX_evt_ground_combat
+	show_sound = event_ground_battle
+	location = event_target:Forerunner_keyship
+	is_triggered_only = yes
+
+	immediate = {
+		remove_country_flag = EOE_keyship_battle_in_progress
+		remove_country_flag = EOE_keyship_boss_battle_active
+		remove_country_flag = EOE_keyship_explore_active
+		EOE_revoke_keyship_planet_control_immediately = yes
+		set_variable = { which = EOE_keyship_boarding_army_count value = 0 }
+		set_variable = { which = EOE_keyship_nova_nuke_army_count value = 0 }
+		set_variable = { which = EOE_transferred_armies_count value = 0 }
+		# 模拟可编程硬光材料随时变形重构内部舱室：完全清空并随机化重置初始边缘房间
+		EOE_room_init_random_edge = yes
+		# 重新提供突入钥匙舰的特殊项目
+		if = {
+			limit = { exists = event_target:Forerunner_keyship }
+			enable_special_project = {
+				name = "Deploy_the_Nova_Nuke"
+				location = event_target:Forerunner_keyship
+				owner = root
+			}
+		}
+	}
+
+	after = {
+		hidden_effect = {
+			if = {
+				limit = { exists = event_target:EOE_keyship_interior_planet }
+				event_target:EOE_keyship_interior_planet = {
+					every_planet_army = {
+						remove_army = yes
+					}
+					if = {
+						limit = { has_owner = yes }
+						destroy_colony = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "didactevent.65.a"
+		custom_tooltip = "didactevent.65.a.tt"
+	}
+}
+
+# 房间事件 3：硬光修复矩阵与护盾谐振腔（恢复并补充 1 支突击陆军）
+country_event = {
+	id = didactevent.66
+	title = "didactevent.66.name"
+	desc = "didactevent.66.desc"
+	picture = GFX_evt_synth_sabotage
+	show_sound = event_scanner
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { is_variable_set = EOE_keyship_boarding_army_count } }
+			set_variable = { which = EOE_keyship_boarding_army_count value = 0 }
+		}
+		change_variable = { which = EOE_keyship_boarding_army_count value = 1 }
+	}
+
+	option = {
+		name = "didactevent.66.a"
+		add_monthly_resource_mult = {
+			resource = physics_research
+			value = 12
+			min = 500
+			max = 15000
+		}
+		custom_tooltip = "didactevent.66.a.tt"
+	}
+
+	# 起源专属彩蛋：顺着狭窄冷却微管液化渗入谐振核心密室，额外汲取硬光精华与前沿物理/生物共振数据
+	option = {
+		name = "didactevent.66.b_eevee"
+		custom_tooltip = "didactevent.66.b_eevee.tt"
+		trigger = {
+			has_origin = origin_transfur_eevee
+		}
+		add_resource = {
+			sr_EOE_hardlight = 60
+		}
+		add_monthly_resource_mult = {
+			resource = physics_research
+			value = 16
+			min = 750
+			max = 20000
+		}
+		add_monthly_resource_mult = {
+			resource = society_research
+			value = 8
+			min = 350
+			max = 10000
+		}
+	}
+}
+
+# on_colony_attackers_lose 钩子：
+# 结算星球上的进攻方（先行者普罗米修斯守军 / 宣教士 BOSS）战败 -> 玩家防守突入部队获胜！
+# 立即回收幸存陆军计数并取消玩家对结算星球的控制权
+# This = Attacker country (Forerunner_Didact)
+# From = Colony owner (EOE_keyship_boarder)
+# FromFrom = Planet (EOE_keyship_interior_planet)
+country_event = {
+	id = didactevent.67
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = fromfrom
+		fromfrom = {
+			has_planet_flag = EOE_keyship_interior_planet
+		}
+		exists = event_target:EOE_keyship_boarder
+	}
+
+	immediate = {
+		event_target:EOE_keyship_boarder = {
+			if = {
+				limit = { has_country_flag = EOE_keyship_boss_battle_active }
+				set_country_flag = EOE_keyship_didact_defeated
+				EOE_revoke_keyship_planet_control_immediately = yes
+				remove_country_flag = EOE_keyship_boss_battle_active
+				remove_country_flag = EOE_keyship_battle_in_progress
+				remove_country_flag = EOE_keyship_explore_active
+				EOE_mark_current_room_visited = yes
+				# 击败中央房间的宣教士 BOSS，触发宣教士战败事件链 (didactevent.34)
+				country_event = { id = didactevent.34 }
+			}
+			else = {
+				EOE_revoke_keyship_planet_control_immediately = yes
+				# 击败普通房间的普罗米修斯守军，将该房间标记为已探索
+				country_event = { id = didactevent.64 }
+			}
+		}
+	}
+}
+
+# on_colony_attackers_win 钩子：
+# 结算星球上的进攻方（先行者普罗米修斯守军 / 宣教士 BOSS）获胜 -> 玩家突入钥匙舰的陆军全灭！
+# This = Attacker country (Forerunner_Didact)
+# From = Colony owner (EOE_keyship_boarder)
+# FromFrom = Planet (EOE_keyship_interior_planet)
+country_event = {
+	id = didactevent.68
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = fromfrom
+		fromfrom = {
+			has_planet_flag = EOE_keyship_interior_planet
+		}
+		exists = event_target:EOE_keyship_boarder
+	}
+
+	immediate = {
+		event_target:EOE_keyship_boarder = {
+			country_event = { id = didactevent.65 }
+		}
+	}
+}
+
+# on_entering_system_first_time / on_entering_system_fleet 钩子：
+# 若有任何外部事件生成了连接至结算星系的超空间航道或虫洞，立即切断！
+ship_event = {
+	id = didactevent.69
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:EOE_keyship_interior_system
+	}
+
+	immediate = {
+		EOE_sever_keyship_interior_system_connections = yes
+	}
+}
+
+# 战后次日清理事件：当战斗结束且玩家不再处于地面战状态时，彻底清空结算星球上的残留陆军并注销殖民地，确保玩家无法操控该星球
+planet_event = {
+	id = didactevent.70
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_planet_flag = EOE_keyship_interior_planet
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				exists = event_target:EOE_keyship_boarder
+				event_target:EOE_keyship_boarder = {
+					NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+				}
+			}
+			every_planet_army = {
+				remove_army = yes
+			}
+			if = {
+				limit = { has_owner = yes }
+				destroy_colony = yes
+			}
+		}
+	}
+}
+
+# 中央房间 30 日防秒杀守护事件：防止 bixie.8 的 30 天周期脉冲在普罗米修斯卫队尚存时将宣教士 BOSS 直接 remove_army
+planet_event = {
+	id = didactevent.71
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_planet_flag = EOE_keyship_interior_planet
+	}
+
+	immediate = {
+		remove_planet_flag = bravetroop_power_target
+		if = {
+			limit = {
+				exists = event_target:EOE_keyship_boarder
+				exists = event_target:Forerunner_Didact
+				event_target:EOE_keyship_boarder = {
+					has_country_flag = EOE_keyship_boss_battle_active
+					has_country_flag = EOE_keyship_battle_in_progress
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+				any_planet_army = {
+					is_owned_by = event_target:Forerunner_Didact
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_planet_army = {
+							army_type = forerunner_didact_boss_army
+						}
+					}
+				}
+				create_army = {
+					name = "NAME_Forerunner_Didact_Boss_Army"
+					owner = event_target:Forerunner_Didact
+					type = "forerunner_didact_boss_army"
+				}
+			}
+		}
+	}
+}
+
+# 击败宣教士后的安全收尾事件：
+# 作为独立叶子 country_event 执行（不向下游事件传递任何局部 event_target），
+# 在彻底移除全部 flag、变量、全局 event_target、星球殖民地、舰队、航道及虚拟国后立即 remove_system
+country_event = {
+	id = didactevent.72
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			exists = event_target:EOE_keyship_interior_system
+			exists = event_target:EOE_keyship_interior_planet
+			exists = event_target:EOE_keyship_interior_owner
+			exists = event_target:EOE_keyship_boarder
+			exists = event_target:EOE_boarding_general
+			has_country_flag = EOE_keyship_explore_active
+			has_country_flag = EOE_keyship_battle_in_progress
+			has_country_flag = EOE_keyship_boss_battle_active
+			is_variable_set = EOE_keyship_boarding_army_count
+			is_variable_set = EOE_keyship_nova_nuke_army_count
+			is_variable_set = EOE_transferred_armies_count
+			is_variable_set = EOE_keyship_hardlight_weapon_stacks
+			any_country = { is_country_type = EOE_KEYSHIP_INTERIOR }
+			any_system = { has_star_flag = EOE_keyship_interior_system }
+		}
+	}
+
+	immediate = {
+		EOE_cleanup_and_remove_keyship_interior_system = yes
+	}
+}
+
+# 中央房间 30 日防秒杀守护事件（国家作用域版，避免在待删除的结算星球上挂载延迟 planet_event）
+country_event = {
+	id = didactevent.73
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = EOE_keyship_boss_battle_active
+		has_country_flag = EOE_keyship_battle_in_progress
+		NOT = { has_country_flag = EOE_keyship_didact_defeated }
+		exists = event_target:EOE_keyship_interior_planet
+		exists = event_target:Forerunner_Didact
+	}
+
+	immediate = {
+		event_target:EOE_keyship_interior_planet = {
+			remove_planet_flag = bravetroop_power_target
+			if = {
+				limit = {
+					any_planet_army = {
+						is_owned_by = event_target:Forerunner_Didact
+					}
+					NOT = {
+						any_planet_army = {
+							army_type = forerunner_didact_boss_army
+						}
+					}
+				}
+				create_army = {
+					name = "NAME_Forerunner_Didact_Boss_Army"
+					owner = event_target:Forerunner_Didact
+					type = "forerunner_didact_boss_army"
+				}
+			}
+		}
+	}
+}

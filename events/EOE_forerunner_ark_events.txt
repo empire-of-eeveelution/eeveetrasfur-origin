@@ -1,0 +1,322 @@
+# ============================================================================
+# 先行者方舟（Installation 00）移动殖民地全生命周期与三层不朽克隆事件链
+# ============================================================================
+
+namespace = EOE_ark
+
+# 1. 方舟第 5 阶段启封弹窗通知
+country_event = {
+	id = EOE_ark.1
+	title = EOE_ark.1.name
+	desc = EOE_ark.1.desc
+	picture = GFX_evt_ringworld
+	show_sound = event_mega_structure_other_empire_build_complete
+	is_triggered_only = yes
+
+	option = {
+		name = EOE_ark.1.a
+		custom_tooltip = EOE_ark.1.a.tt
+	}
+}
+
+# 2. 第一层防护（on_ship_disabled）：战斗瘫痪瞬间满状态量子自愈，绝不失效
+ship_event = {
+	id = EOE_ark.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ship_size = EOE_forerunner_ark
+	}
+
+	immediate = {
+		set_disabled = no
+		repair_percentage = 1.0
+		repair_armor_percentage = 1.0
+		repair_shield_percentage = 1.0
+	}
+}
+
+# 3. 第二层防护 A（on_ship_destroyed_victim）：被任何脚本/超武/战斗毁船命中时原地活体克隆
+# This = Owner, FromFrom = Destroyed Ship
+country_event = {
+	id = EOE_ark.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = EOE_forerunner_ark_active
+		exists = fromfrom
+		fromfrom = { is_ship_size = EOE_forerunner_ark }
+	}
+
+	immediate = {
+		fromfrom = {
+			save_event_target_as = EOE_ark_dying_ship
+			if = {
+				limit = { exists = colony }
+				colony = { save_event_target_as = EOE_ark_dying_colony }
+			}
+		}
+		EOE_clone_forerunner_ark_from_live = yes
+	}
+}
+
+# 4. 第二层防护 B（on_fleet_destroyed_victim）：整支舰队被摧毁时原地活体克隆
+# This = Owner, FromFrom = Destroyed Fleet
+country_event = {
+	id = EOE_ark.11
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = EOE_forerunner_ark_active
+		exists = fromfrom
+		fromfrom = {
+			any_owned_ship = { is_ship_size = EOE_forerunner_ark }
+		}
+	}
+
+	immediate = {
+		fromfrom = {
+			random_owned_ship = {
+				limit = { is_ship_size = EOE_forerunner_ark }
+				save_event_target_as = EOE_ark_dying_ship
+				if = {
+					limit = { exists = colony }
+					colony = { save_event_target_as = EOE_ark_dying_colony }
+				}
+			}
+		}
+		EOE_clone_forerunner_ark_from_live = yes
+	}
+}
+
+# 5. 第二层防护 C（on_ship_disbanded）：被强制解散单船时原地活体克隆
+# This = Owner, From = Disbanded Ship
+country_event = {
+	id = EOE_ark.12
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = EOE_forerunner_ark_active
+		exists = from
+		from = { is_ship_size = EOE_forerunner_ark }
+	}
+
+	immediate = {
+		from = {
+			save_event_target_as = EOE_ark_dying_ship
+			if = {
+				limit = { exists = colony }
+				colony = { save_event_target_as = EOE_ark_dying_colony }
+			}
+		}
+		EOE_clone_forerunner_ark_from_live = yes
+	}
+}
+
+# 6. 第二层防护 D（on_fleet_disbanded）：被强制解散整支舰队时原地活体克隆
+# This = Owner, From = Disbanded Fleet
+country_event = {
+	id = EOE_ark.13
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = EOE_forerunner_ark_active
+		exists = from
+		from = {
+			any_owned_ship = { is_ship_size = EOE_forerunner_ark }
+		}
+	}
+
+	immediate = {
+		from = {
+			random_owned_ship = {
+				limit = { is_ship_size = EOE_forerunner_ark }
+				save_event_target_as = EOE_ark_dying_ship
+				if = {
+					limit = { exists = colony }
+					colony = { save_event_target_as = EOE_ark_dying_colony }
+				}
+			}
+		}
+		EOE_clone_forerunner_ark_from_live = yes
+	}
+}
+
+# 7. 第二层防护 E（on_colony_destroyed / on_colony_zero_pops / on_colony_ownerless）：
+# 使用 4.6 原生 carrier_event（同时支持行星与游牧移动殖民地舰船）
+# 任何直接清除殖民地或将人口清零的代码命中方舟殖民地时原地活体克隆
+carrier_event = {
+	id = EOE_ark.14
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			is_planet_class = pc_EOE_forerunner_ark
+			has_planet_flag = EOE_forerunner_ark_colony_flag
+		}
+		exists = owner
+		owner = { has_country_flag = EOE_forerunner_ark_active }
+	}
+
+	immediate = {
+		if = {
+			limit = { exists = colony }
+			colony = { save_event_target_as = EOE_ark_dying_colony }
+		}
+		else = {
+			save_event_target_as = EOE_ark_dying_colony
+		}
+		if = {
+			limit = { exists = ship }
+			ship = { save_event_target_as = EOE_ark_dying_ship }
+		}
+		owner = {
+			EOE_clone_forerunner_ark_from_live = yes
+		}
+	}
+}
+
+# 8. 实时锚点与阴影快照同步（舰队进入星系 / 停靠轨道）
+fleet_event = {
+	id = EOE_ark.15
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = owner
+		owner = { has_country_flag = EOE_forerunner_ark_active }
+		any_owned_ship = { is_ship_size = EOE_forerunner_ark }
+	}
+
+	immediate = {
+		owner = {
+			EOE_snapshot_forerunner_ark_state = yes
+		}
+	}
+}
+
+# 9. 实时阴影快照同步（方舟殖民地建筑或区划完工时，使用 4.6 carrier_event）
+carrier_event = {
+	id = EOE_ark.16
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			is_planet_class = pc_EOE_forerunner_ark
+			has_planet_flag = EOE_forerunner_ark_colony_flag
+		}
+		exists = owner
+		owner = { has_country_flag = EOE_forerunner_ark_active }
+	}
+
+	immediate = {
+		owner = {
+			EOE_snapshot_forerunner_ark_state = yes
+		}
+	}
+}
+
+# 10. 第三层防护：2 天周期轻量反静默删除看门狗（专门拦截 delete_ship / delete_fleet / 无回调删船代码！）
+country_event = {
+	id = EOE_ark.20
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = EOE_forerunner_ark_active
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					NOT = { any_owned_ship = { is_ship_size = EOE_forerunner_ark } }
+					NOT = { any_owned_colony = { is_planet_class = pc_EOE_forerunner_ark } }
+				}
+			}
+			# 若只剩空壳船（殖民地被静默抹除）则清理空壳再按阴影快照原样克隆
+			every_owned_ship = {
+				limit = { is_ship_size = EOE_forerunner_ark }
+				save_event_target_as = EOE_ark_orphan_husk
+			}
+			EOE_respawn_forerunner_ark_from_snapshot = yes
+			if = {
+				limit = {
+					exists = event_target:EOE_ark_orphan_husk
+					NOT = { event_target:EOE_ark_orphan_husk = { is_same_value = event_target:EOE_forerunner_ark_ship@prev } }
+				}
+				delete_ship = event_target:EOE_ark_orphan_husk
+			}
+		}
+		else = {
+			# 正常存活时同步精确空间锚点坐标与满状态护盾/船体，防止持续耗血或脱节；同时兜底校验铸环锁定状态防止异常卡死
+			random_owned_ship = {
+				limit = { is_ship_size = EOE_forerunner_ark }
+				if = {
+					limit = { is_disabled = yes }
+					set_disabled = no
+					repair_percentage = 1.0
+					repair_armor_percentage = 1.0
+					repair_shield_percentage = 1.0
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = EOE_ark_forging_in_progress }
+					any_owned_fleet = { has_fleet_flag = EOE_ark_forging_locked }
+				}
+				EOE_unlock_forerunner_ark_fleet = yes
+			}
+			EOE_sync_forerunner_ark_anchor = yes
+		}
+		# 递归保持 2 天极速监控（全银河仅 1 个拥有方舟的国家执行，开销趋近于零）
+		country_event = { id = EOE_ark.20 days = 2 }
+	}
+}
+
+# 11. 第三层月度保底同步（防止极端读档中断递归链，同时刷新完整区划/建筑/人口阴影快照）
+country_event = {
+	id = EOE_ark.21
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = EOE_forerunner_ark_active
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					NOT = { any_owned_ship = { is_ship_size = EOE_forerunner_ark } }
+					NOT = { any_owned_colony = { is_planet_class = pc_EOE_forerunner_ark } }
+				}
+			}
+			EOE_respawn_forerunner_ark_from_snapshot = yes
+		}
+		else = {
+			EOE_snapshot_forerunner_ark_state = yes
+		}
+	}
+}
+
+# 12. 方舟铸环完成通知
+country_event = {
+	id = EOE_ark.30
+	title = EOE_ark.30.name
+	desc = EOE_ark.30.desc
+	picture = GFX_evt_ringworld
+	show_sound = event_mega_structure_other_empire_build_complete
+	is_triggered_only = yes
+
+	option = {
+		name = EOE_ark.30.a
+	}
+}

@@ -1,0 +1,37 @@
+﻿l_simp_chinese:
+ EOE_pokemon_carrier:0 "宝可梦舰队母舰"
+ EOE_pokemon_carrier_plural:0 "宝可梦舰队母舰"
+ EOE_pokemon_carrier_cap:0 "宝可梦舰队母舰"
+ SHIP_GRAPHICS_EOE_POKEMON_CARRIER_DESC:0 "专为搭载与调度灵能生物战斗单位而构建的巨型三体航空母舰。其两侧宽阔的飞行甲板与舰背生态栖息舱能够同时收容并投放多支宝可梦舰载机编队。"
+ EOE_POKEMON_CARRIER_SECTION:0 "宝可梦母舰机库核心"
+
+ EOE_SC_MEW_SET:0 "梦幻舰载机"
+ EOE_SC_MEW_SET_DESC:0 "以构造体梦幻为蓝本编组的舰载机中队（每机库 4 只），按照平衡配装方针搭载满级宝可梦组件，兼具高闪避、灵能穿透火力与点防御拦截能力。\n§Y仅可装配于宝可梦舰队母舰。§!"
+ EOE_SC_MEW:0 "梦幻舰载机"
+ EOE_SC_MEW_DESC:0 "$EOE_SC_MEW_SET_DESC$"
+
+ EOE_SC_LATIAS_SET:0 "拉帝亚斯舰载机"
+ EOE_SC_LATIAS_SET_DESC:0 "以构造体拉帝亚斯为蓝本编组的远程火力舰载机编队（每机库 2 只），按照平衡配装方针搭载满级宝可梦组件，擅长以龙星群与灵能炮火进行远距离精准打击。\n§Y仅可装配于宝可梦舰队母舰。§!"
+ EOE_SC_LATIAS:0 "拉帝亚斯舰载机"
+ EOE_SC_LATIAS_DESC:0 "$EOE_SC_LATIAS_SET_DESC$"
+
+ EOE_SC_RESHIRAM_SET:0 "莱希拉姆舰载机"
+ EOE_SC_RESHIRAM_SET_DESC:0 "以构造体莱希拉姆为蓝本部署的重型决战舰载单位（每机库 1 只），按照平衡配装方针搭载满级宝可梦组件，拥有巨兽级双防与毁灭性的青焰主炮火力。\n§Y仅可装配于宝可梦舰队母舰。§!"
+ EOE_SC_RESHIRAM:0 "莱希拉姆舰载机"
+ EOE_SC_RESHIRAM_DESC:0 "$EOE_SC_RESHIRAM_SET_DESC$"
+
+ EOE_SC_MINIOR_SET:0 "小陨星舰载机"
+ EOE_SC_MINIOR_SET_DESC:0 "以变异小陨星为蓝本编组的突击爆破舰载机中队（每机库 4 只），按照平衡配装方针搭载满级宝可梦组件，以极高航速突防敌阵并对大型舰船释放无视护盾的大爆炸重击。\n§Y仅可装配于宝可梦舰队母舰。§!"
+ EOE_SC_MINIOR:0 "小陨星舰载机"
+ EOE_SC_MINIOR_DESC:0 "$EOE_SC_MINIOR_SET_DESC$"
+
+ EOE_CARRIER_BIO_REACTOR:0 "母舰级灵能生化反应堆"
+ EOE_CARRIER_BIO_REACTOR_DESC:0 "为宝可梦舰队母舰与全部机库维生系统提供充沛能源的巨型灵能生化反应堆。"
+ EOE_CARRIER_THRUSTER:0 "母舰级灵能矢量推进器"
+ EOE_CARRIER_THRUSTER_DESC:0 "驱动巨型三体母舰机动并协调舰载机起降姿态的复合推进阵列。"
+ EOE_CARRIER_COMPUTER:0 "宝可梦母舰指挥核心"
+ EOE_CARRIER_COMPUTER_DESC:0 "通过灵能同步网络统一调度所有宝可梦舰载机编队，显著扩展交战距离并提升火力协调效率。"
+ EOE_CARRIER_JUMP_DRIVE:0 "母舰级灵能跃迁引擎"
+ EOE_CARRIER_JUMP_DRIVE_DESC:0 "让整艘宝可梦舰队母舰连同其生态栖息舱内的全部舰载机瞬时跨越星海。"
+ EOE_CARRIER_COMMAND_AURA:0 "宝可梦编队灵能共鸣"
+ EOE_CARRIER_COMMAND_AURA_DESC:0 "母舰向整个星系内的友方舰载机广播灵能增幅信号，全面强化宝可梦舰载机的火力、射速与飞行速度。"

@@ -1,0 +1,715 @@
+namespace = EOE_liquefaction
+
+# ============================================================================
+# 液化同化扩展 · Phase 1 运行时事件
+# 1. EOE_liquefaction.1 / .2  ：领袖「流态应急重组」保命（on_leader_death）
+# 2. EOE_liquefaction.10 / .11：新生重塑诊所 · 年度自愿同化与高级科研点脉冲
+# 3. EOE_liquefaction.20 / .21：前世记忆回响 · 年度随机风味事件
+# ============================================================================
+
+# 1. 领袖「流态应急重组」：每名拥有 trait_transfur_eevee 的在职伊布领袖可触发一次免死重塑
+# 挂载于 on_leader_death_notify（仅响应会提示玩家的正式领袖死亡，避开开局/脚本静默清理 kill_leader）
+# This = Country, From = Dying Leader
+country_event = {
+	id = EOE_liquefaction.1
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+		has_origin = origin_transfur_eevee
+		days_passed > 1
+		exists = from
+		any_owned_leader = {
+			is_same_value = root.from
+		}
+		from = {
+			species = { has_trait = trait_transfur_eevee }
+			NOR = {
+				has_leader_flag = EOE_leader_hezi
+				has_leader_flag = EOE_liquefy_saved
+				has_trait = leader_trait_EOE_liquefied_reborn
+				has_leader_flag = leader_got_a_second_chance
+				has_leader_flag = leader_death_events_blocked
+				leader_class = envoy
+			}
+			is_pool_leader = no
+		}
+	}
+
+	immediate = {
+		from = {
+			set_leader_flag = leader_death_events_blocked
+			set_leader_flag = EOE_liquefy_saved
+		}
+		if = {
+			limit = {
+				has_resource = { type = food amount >= 100 }
+			}
+			add_resource = { food = -100 }
+		}
+		clone_leader = {
+			target = from
+			effect = {
+				set_leader_flag = EOE_liquefy_saved
+				add_trait = {
+					trait = leader_trait_EOE_liquefied_reborn
+					show_message = no
+				}
+				set_years_served = from
+				restore_leader_location = yes
+				save_event_target_as = EOE_liquefy_reborn_leader
+			}
+		}
+		country_event = { id = EOE_liquefaction.2 }
+	}
+}
+
+# 领袖「流态应急重组」简报弹窗
+country_event = {
+	id = EOE_liquefaction.2
+	title = "EOE_liquefaction.2.name"
+	desc = "EOE_liquefaction.2.desc"
+	picture = GFX_evt_genetic_modification
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_liquefaction.2.a"
+		custom_tooltip = "EOE_liquefaction.2.a.tt"
+	}
+}
+
+# 2. 新生重塑诊所 · 年度和平自愿同化脉冲（挂载于 on_yearly_pulse_country）
+country_event = {
+	id = EOE_liquefaction.10
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+		has_origin = origin_transfur_eevee
+		has_country_flag = research_EOE_liquefaction_clinic
+		has_policy_flag = EOE_assimilation_neural_anchored
+		any_owned_colony = {
+			has_active_building = building_EOE_liquefaction_clinic
+		}
+		any_country = {
+			is_country_type = default
+			NOT = { is_same_value = root }
+			is_organic_species = yes
+			has_communications = root
+			NOT = { is_at_war_with = root }
+			OR = {
+				has_migration_access = root
+				root = { has_policy_flag = refugees_allowed }
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { which = EOE_clinic_active_count value = 0 }
+		every_owned_colony = {
+			limit = {
+				has_active_building = building_EOE_liquefaction_clinic
+			}
+			root = {
+				if = {
+					limit = {
+						check_variable = { which = EOE_clinic_active_count value < 5 }
+					}
+					change_variable = { which = EOE_clinic_active_count value = 1 }
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				check_variable = { which = EOE_clinic_active_count value >= 1 }
+			}
+			owner_main_species = {
+				save_event_target_as = EOE_clinic_main_species
+			}
+
+			# 首座随机激活诊所接收自愿重塑移民
+			random_owned_colony = {
+				limit = {
+					has_active_building = building_EOE_liquefaction_clinic
+				}
+				save_event_target_as = EOE_clinic_first_planet
+				create_pop_group = {
+					species = event_target:EOE_clinic_main_species
+					size = 50
+				}
+			}
+
+			# 若激活诊所 >= 3 座，额外再向另一座诊所殖民地引入一批自愿同化者
+			if = {
+				limit = {
+					check_variable = { which = EOE_clinic_active_count value >= 3 }
+				}
+				random_owned_colony = {
+					limit = {
+						has_active_building = building_EOE_liquefaction_clinic
+						NOT = { is_same_value = event_target:EOE_clinic_first_planet }
+					}
+					create_pop_group = {
+						species = event_target:EOE_clinic_main_species
+						size = 50
+					}
+				}
+			}
+
+			# 每座激活诊所（上限5座）为核子高级科研系统折算 +15 高级研究点与 +40 社会学研究
+			set_variable = { which = EOE_clinic_adv_gain value = EOE_clinic_active_count }
+			multiply_variable = { which = EOE_clinic_adv_gain value = 15 }
+			change_variable = { which = adv_research_point value = EOE_clinic_adv_gain }
+
+			add_resource = {
+				society_research = 40
+				mult = EOE_clinic_active_count
+			}
+
+			complete_crisis_objective = crisobj_EOE_mantle_voluntary_rebirth
+			EOE_add_mantle_symbiosis_progress = { AMOUNT = 40 }
+
+			if = {
+				limit = {
+					NOT = { has_country_flag = EOE_liquefaction_clinic_first_wave }
+				}
+				set_country_flag = EOE_liquefaction_clinic_first_wave
+				country_event = { id = EOE_liquefaction.11 }
+			}
+		}
+
+		clear_variable = EOE_clinic_active_count
+		clear_variable = EOE_clinic_adv_gain
+	}
+}
+
+# 新生重塑诊所 · 首批自愿同化者抵达纪念事件（仅触发一次）
+country_event = {
+	id = EOE_liquefaction.11
+	title = "EOE_liquefaction.11.name"
+	desc = "EOE_liquefaction.11.desc"
+	picture = GFX_evt_society_research
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_liquefaction.11.a"
+		custom_tooltip = "EOE_liquefaction.11.a.tt"
+	}
+}
+
+# 3. 前世记忆回响 · 年度触发判定（挂载于 on_yearly_pulse_country）
+country_event = {
+	id = EOE_liquefaction.20
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+		has_origin = origin_transfur_eevee
+		has_country_flag = research_EOE_memory_anchoring
+		has_policy_flag = EOE_assimilation_neural_anchored
+		NOT = { has_country_flag = EOE_memory_echo_cooldown }
+		any_country = {
+			is_country_type = default
+			NOT = { is_same_value = root }
+			has_communications = root
+		}
+	}
+
+	immediate = {
+		random_list = {
+			85 = { }
+			15 = {
+				set_timed_country_flag = {
+					flag = EOE_memory_echo_cooldown
+					years = 5
+				}
+				country_event = { id = EOE_liquefaction.21 days = 15 random = 60 }
+			}
+		}
+	}
+}
+
+# 前世记忆回响 · 风味抉择事件
+country_event = {
+	id = EOE_liquefaction.21
+	title = "EOE_liquefaction.21.name"
+	desc = "EOE_liquefaction.21.desc"
+	picture = GFX_evt_society_research
+	is_triggered_only = yes
+
+	immediate = {
+		complete_crisis_objective = crisobj_EOE_mantle_memory_echo
+		EOE_add_mantle_symbiosis_progress = { AMOUNT = 60 }
+	}
+
+	option = {
+		name = "EOE_liquefaction.21.a"
+		custom_tooltip = "EOE_liquefaction.21.a.tt"
+		hidden_effect = {
+			change_variable = { which = adv_research_point value = 120 }
+		}
+	}
+
+	option = {
+		name = "EOE_liquefaction.21.b"
+		add_modifier = {
+			modifier = EOE_memory_echo_inspiration
+			years = 10
+		}
+	}
+
+	option = {
+		name = "EOE_liquefaction.21.c"
+		add_modifier = {
+			modifier = EOE_memory_echo_harmony
+			years = 10
+		}
+	}
+}
+
+# ============================================================================
+# 液化同化扩展 · Phase 2 核心事件
+# 4. EOE_liquefaction.29 / .30：中后期互斥路线抉择（温和·衣钵救赎 vs 激进·生物洪流）
+# 5. EOE_liquefaction.40      ：激进线 B1 流态渗入先锋战地同化增殖（on_army_killed_in_combat）
+# 6. EOE_liquefaction.45      ：激进线 B1 气溶胶同化播撒轨道转化与内应渗透（on_planet_bombarded）
+# ============================================================================
+
+# 4a. 老存档兜底检测：已完成起源主线真相但尚未选择液化同化路线时，补发路线抉择事件
+country_event = {
+	id = EOE_liquefaction.29
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+		has_origin = origin_transfur_eevee
+		OR = {
+			has_country_flag = EOE_storyline_completed
+			has_modifier = our_histroy
+		}
+		NOR = {
+			has_country_flag = EOE_transfur_path_mantle
+			has_country_flag = EOE_transfur_path_radical
+			has_country_flag = EOE_transfur_path_event_fired
+		}
+	}
+
+	immediate = {
+		set_country_flag = EOE_transfur_path_event_fired
+		country_event = { id = EOE_liquefaction.30 }
+	}
+}
+
+# 4b. 中后期互斥路线抉择：温和·衣钵救赎线 vs 激进·生物洪流线（不可逆）
+country_event = {
+	id = EOE_liquefaction.30
+	title = "EOE_liquefaction.30.name"
+	desc = "EOE_liquefaction.30.desc"
+	picture = GFX_evt_genetic_modification
+	is_triggered_only = yes
+
+	trigger = {
+		has_origin = origin_transfur_eevee
+		NOR = {
+			has_country_flag = EOE_transfur_path_mantle
+			has_country_flag = EOE_transfur_path_radical
+		}
+	}
+
+	# 路线 A：温和·衣钵救赎线（保留衣钵信条 + 解锁 A3 虚境隔绝胶质膜）
+	option = {
+		name = "EOE_liquefaction.30.a"
+		custom_tooltip = "EOE_liquefaction.30.a.tt"
+		hidden_effect = {
+			set_country_flag = EOE_transfur_path_mantle
+			country_event = { id = EOE_liquefaction.31 }
+		}
+	}
+
+	# 路线 B：激进·生物洪流线（永久禁用意识形态「衣钵」信条 + 锁定无损记忆锚定 + 解锁 B1 流态渗透作战学说）
+	option = {
+		name = "EOE_liquefaction.30.b"
+		custom_tooltip = "EOE_liquefaction.30.b.tt"
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_liquefaction.30.b.mantle_conflict_tt
+				NOT = { has_active_tenet = tenet_EOE_mantle_of_responsibility }
+			}
+		}
+		hidden_effect = {
+			set_country_flag = EOE_transfur_path_radical
+			set_policy = {
+				policy = EOE_assimilation_neural_policy
+				option = EOE_assimilation_neural_flood
+				cooldown = no
+			}
+			country_event = { id = EOE_liquefaction.32 }
+		}
+	}
+}
+
+# 4b-1. 温和线野望入口说明事件（选择衣钵救赎路线后立即弹出）
+country_event = {
+	id = EOE_liquefaction.31
+	title = "EOE_liquefaction.31.name"
+	desc = "EOE_liquefaction.31.desc"
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_liquefaction.31.a"
+		custom_tooltip = "EOE_liquefaction.31.a.tt"
+	}
+}
+
+# 4b-2. 激进线天灾野望入口说明事件（选择生物洪流路线后立即弹出）
+country_event = {
+	id = EOE_liquefaction.32
+	title = "EOE_liquefaction.32.name"
+	desc = "EOE_liquefaction.32.desc"
+	picture = GFX_evt_crisis_declared
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_liquefaction.32.a"
+		custom_tooltip = "EOE_liquefaction.32.a.tt"
+	}
+}
+
+# 4c. 温和线 A3 · 虚境光环月度抑制脉冲与飞地信任度联动（挂载于 on_monthly_pulse_country）
+# 仅在政策「虚境光环抑制协议」开启时生效：
+# 1. 非灵飞国家持续保有 has_encountered_psionic_auras，可提前向灵督购买虚境封印科技（tech_psionic_suppression）
+# 2. 每月增加灵督飞地信任度（+1）、减少虚境导师飞地信任度（-1）
+# 3. 压制本国境内所有外来虚境光环，并在「虚境胶质抑光阵列」覆盖范围内强力削弱与驱散
+country_event = {
+	id = EOE_liquefaction.35
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+		has_origin = origin_transfur_eevee
+		has_country_flag = research_EOE_shroud_insulation
+		has_policy_flag = EOE_shroud_suppression_enabled
+	}
+
+	immediate = {
+		# 非灵飞国家保持提前向灵督购买虚境封印科技（tech_psionic_suppression）的资格
+		if = {
+			limit = {
+				NOR = {
+					has_psionic_ascension = yes
+					is_psionic = yes
+				}
+				NOT = { has_country_flag = has_encountered_psionic_auras }
+			}
+			set_country_flag = has_encountered_psionic_auras
+		}
+
+		# 持续增加灵督飞地信任度（+1/月，上限 100）
+		if = {
+			limit = {
+				exists = event_target:mindwarden_enclave_country
+				has_communications = event_target:mindwarden_enclave_country
+				NOT = { is_hostile = event_target:mindwarden_enclave_country }
+				event_target:mindwarden_enclave_country = {
+					trust = { who = root value < 100 }
+				}
+			}
+			event_target:mindwarden_enclave_country = {
+				add_trust = {
+					who = root
+					amount = 1
+				}
+			}
+		}
+
+		# 持续减少虚境导师飞地信任度（-1/月，下限 0）
+		if = {
+			limit = {
+				exists = event_target:shroudwalker_enclave_country
+				has_communications = event_target:shroudwalker_enclave_country
+				event_target:shroudwalker_enclave_country = {
+					trust = { who = root value > 0 }
+				}
+			}
+			event_target:shroudwalker_enclave_country = {
+				add_trust = {
+					who = root
+					amount = -1
+				}
+			}
+		}
+
+		every_system_within_border = {
+			limit = {
+				has_psionic_aura = yes
+				OR = {
+					NOT = { exists = aura_owner }
+					aura_owner = { NOT = { is_same_value = root } }
+				}
+			}
+			# 基础全境生物胶质防线压制
+			add_aura_intensity = -30
+
+			# 星系内若有激活的「新生重塑诊所」，协同加强胶质绝缘压制
+			if = {
+				limit = {
+					any_system_planet_colony = {
+						exists = owner
+						owner = { is_same_value = root }
+						has_active_building = building_EOE_liquefaction_clinic
+					}
+				}
+				add_aura_intensity = -45
+			}
+
+			# 本星系或任意 1 跳邻接己方星系建有「虚境胶质抑光阵列」（含恒星基地与轨道环）时，强力压制并驱散低强度外来光环
+			if = {
+				limit = {
+					OR = {
+						count_starbase_buildings = {
+							type = EOE_shroud_insulation_dampener
+							count >= 1
+						}
+						any_neighbor_system = {
+							exists = owner
+							owner = { is_same_value = root }
+							count_starbase_buildings = {
+								type = EOE_shroud_insulation_dampener
+								count >= 1
+							}
+						}
+					}
+				}
+				add_aura_intensity = -150
+				if = {
+					limit = {
+						NOT = { has_psionic_aura = end_aura }
+						is_aura_intensity_level <= 1
+					}
+					destroy_psionic_aura = yes
+				}
+			}
+		}
+	}
+}
+
+# 5. 流态渗入先锋 · 战地同化增殖（挂载于 on_army_killed_in_combat）
+# This = 阵亡陆军的拥有者（敌方）, From = 阵亡的敌方陆军, FromFrom = 击杀方（我方）, FromFromFrom = 交战殖民地
+country_event = {
+	id = EOE_liquefaction.40
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+		exists = from
+		exists = fromfrom
+		exists = fromfromfrom
+		fromfrom = {
+			has_origin = origin_transfur_eevee
+			has_country_flag = research_EOE_fluid_warfare
+			NOT = { is_same_value = root }
+		}
+		exists = from.species
+		from = {
+			species = {
+				is_organic_species = yes
+			}
+		}
+		fromfromfrom = {
+			OR = {
+				AND = {
+					any_ground_combat_attacker = {
+						exists = owner
+						owner = { is_same_value = root.fromfrom }
+						army_type = EOE_fluid_infiltrator_army
+					}
+					NOT = {
+						count_ground_combat_attacker = { count >= 30 }
+					}
+				}
+				AND = {
+					any_ground_combat_defender = {
+						exists = owner
+						owner = { is_same_value = root.fromfrom }
+						army_type = EOE_fluid_infiltrator_army
+					}
+					NOT = {
+						count_ground_combat_defender = { count >= 30 }
+					}
+				}
+			}
+		}
+	}
+
+	immediate = {
+		random_list = {
+			55 = { }
+			45 = {
+				fromfrom = {
+					owner_main_species = {
+						save_event_target_as = EOE_infiltrator_species
+					}
+					complete_crisis_objective = crisobj_EOE_field_assimilation
+					EOE_add_fluid_predation_progress = { AMOUNT = 25 }
+				}
+				fromfromfrom = {
+					create_army = {
+						name = NAME_EOE_fluid_infiltrator_army
+						owner = root.fromfrom
+						type = EOE_fluid_infiltrator_army
+						species = event_target:EOE_infiltrator_species
+					}
+				}
+			}
+		}
+	}
+}
+
+# 6. 气溶胶同化播撒 · 轨道转化与内应渗透（挂载于 on_planet_bombarded）
+# This/Root = 被轰炸的星球, From = 轰炸方国家
+planet_event = {
+	id = EOE_liquefaction.45
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+		exists = owner
+		exists = from
+		owner = {
+			NOT = { is_same_value = root.from }
+		}
+		from = {
+			has_origin = origin_transfur_eevee
+			has_country_flag = EOE_transfur_path_radical
+			has_country_flag = research_EOE_fluid_warfare
+		}
+		has_orbital_bombardment_stance = EOE_transfur_aerosol
+		NOT = { has_planet_flag = EOE_aerosol_tick_cd }
+		any_owned_pop_group = {
+			species = {
+				is_organic_species = yes
+			}
+			NOT = { is_same_species = root.from }
+		}
+	}
+
+	immediate = {
+		set_timed_planet_flag = {
+			flag = EOE_aerosol_tick_cd
+			days = 30
+		}
+		from = {
+			owner_main_species = {
+				save_event_target_as = EOE_aerosol_species
+			}
+			complete_crisis_objective = crisobj_EOE_assimilate_pops
+			EOE_add_fluid_predation_progress = { AMOUNT = 15 }
+		}
+
+		# 将目标星球上一小批敌方有机人口就地转化为我方伊布人口
+		random_owned_pop_group = {
+			limit = {
+				species = {
+					is_organic_species = yes
+				}
+				NOT = { is_same_species = event_target:EOE_aerosol_species }
+			}
+			if = {
+				limit = {
+					pop_group_size > 25
+				}
+				root = {
+					kill_pop_group = {
+						pop_group = prev
+						amount = 25
+					}
+					create_pop_group = {
+						species = event_target:EOE_aerosol_species
+						size = 25
+					}
+				}
+			}
+			else = {
+				change_species = event_target:EOE_aerosol_species
+			}
+		}
+
+		# 累积轨道气溶胶渗透度：每满 4 轮（约 4 个月），在地表刷出 2 支流态渗入先锋内应部队
+		change_variable = { which = EOE_aerosol_infiltration value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = EOE_aerosol_infiltration value >= 4 }
+			}
+			set_variable = { which = EOE_aerosol_infiltration value = 0 }
+			if = {
+				limit = {
+					NOT = {
+						count_ground_combat_attacker = { count >= 12 }
+					}
+				}
+				create_army = {
+					name = NAME_EOE_fluid_infiltrator_army
+					owner = root.from
+					type = EOE_fluid_infiltrator_army
+					species = event_target:EOE_aerosol_species
+				}
+				create_army = {
+					name = NAME_EOE_fluid_infiltrator_army
+					owner = root.from
+					type = EOE_fluid_infiltrator_army
+					species = event_target:EOE_aerosol_species
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# Phase 3 预埋接口：激进线专属「生物洪流」灾飞路线终末阶段同步与宣告
+# ============================================================================
+
+# 7a. 月度轻量状态同步：当 Phase 3 专属灾飞进入第 5 阶（EOE_bio_flood_crisis_level_5）时自动触发终末天灾总决战
+country_event = {
+	id = EOE_liquefaction.49
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+		EOE_is_bio_flood_crisis_active = yes
+		has_country_flag = EOE_bio_flood_crisis_level_5
+		NOT = { has_country_flag = EOE_bio_flood_crisis_final_proclaimed }
+	}
+
+	immediate = {
+		EOE_trigger_bio_flood_crisis_final_war = yes
+	}
+}
+
+# 7b. 激进线 Phase 3 专属灾飞第 5 阶终末宣告：生物洪流化作银河终末天灾
+country_event = {
+	id = EOE_liquefaction.50
+	title = "EOE_liquefaction.50.name"
+	desc = "EOE_liquefaction.50.desc"
+	picture = GFX_evt_genetic_modification
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_liquefaction.50.a"
+		custom_tooltip = "EOE_liquefaction.50.a.tt"
+	}
+}
+
+# 8. 温和线 Phase 3「万物衣钵」Lv5 终局宣告：反衣钵联盟携手非机械原版失落帝国发动无法和谈全面战争
+country_event = {
+	id = EOE_liquefaction.55
+	title = "EOE_liquefaction.55.name"
+	desc = "EOE_liquefaction.55.desc"
+	picture = GFX_evt_society_research
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_liquefaction.55.a"
+		custom_tooltip = "EOE_liquefaction.55.a.tt"
+	}
+}

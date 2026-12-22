@@ -1,0 +1,45 @@
+spriteTypes = {
+	# Strategic Resource: Hardlight
+	spriteType = {
+		name = "GFX_resource_sr_EOE_hardlight"
+		texturefile = "gfx/interface/icons/resources/sr_EOE_hardlight.dds"
+	}
+	spriteType = {
+		name = "GFX_resource_sr_EOE_hardlight_grey"
+		texturefile = "gfx/interface/icons/resources/sr_EOE_hardlight_grey.dds"
+	}
+	spriteType = {
+		name = "GFX_resource_sr_EOE_hardlight_large"
+		texturefile = "gfx/interface/icons/resources/sr_EOE_hardlight_large.dds"
+	}
+	spriteType = {
+		name = "GFX_text_resource_sr_EOE_hardlight"
+		texturefile = "gfx/interface/icons/resources/sr_EOE_hardlight.dds"
+	}
+	spriteType = {
+		name = "GFX_text_resource_sr_EOE_hardlight_grey"
+		texturefile = "gfx/interface/icons/resources/sr_EOE_hardlight_grey.dds"
+	}
+	spriteType = {
+		name = "GFX_text_sr_EOE_hardlight"
+		texturefile = "gfx/interface/icons/resources/sr_EOE_hardlight.dds"
+	}
+
+	# Technologies: Hardlight & Redrawn Forerunner 3-Piece Set
+	spriteType = {
+		name = "GFX_tech_EOE_forerunner_hardlight"
+		texturefile = "gfx/interface/icons/technologies/tech_EOE_forerunner_hardlight.dds"
+	}
+	spriteType = {
+		name = "GFX_tech_forerunner_hardlight_cannon"
+		texturefile = "gfx/interface/icons/technologies/tech_forerunner_hardlight_cannon.dds"
+	}
+	spriteType = {
+		name = "GFX_tech_forerunner_computer"
+		texturefile = "gfx/interface/icons/technologies/tech_forerunner_computer.dds"
+	}
+	spriteType = {
+		name = "GFX_tech_research_forerunner_thruster"
+		texturefile = "gfx/interface/icons/technologies/tech_research_forerunner_thruster.dds"
+	}
+}

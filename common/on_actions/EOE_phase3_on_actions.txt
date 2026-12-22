@@ -1,0 +1,70 @@
+# ============================================================================
+# 液化同化扩展 · Phase 3 双轨 12 项野望目标自动计分 on_actions 追加挂载
+# 严格遵循 Stellaris 4.6 独立追加规范（绝不覆盖原版或其他 on_actions 文件）
+# ============================================================================
+
+# 激进线：攻占敌方有机殖民地（Colony 作用域，与 on_colony_attackers_win 共用 30 日冷却防重）
+on_colony_conquer = {
+	events = {
+		EOE_phase3_obj.10
+	}
+}
+
+# 激进线：地面进攻取胜占领有机殖民地（Country 作用域，与 on_colony_conquer 共用 30 日冷却防重）
+on_colony_attackers_win = {
+	events = {
+		EOE_phase3_obj.11
+	}
+}
+
+# 双轨舰船完工计分：
+#   - EOE_phase3_obj.20 ：激进线培育太空战斗生物 / 生物舰 / 主战主力舰
+#   - EOE_phase3_obj.120：温和线建造先行者三型常备战舰 / 衣钵临世号旗舰 / 方舟
+on_ship_built = {
+	events = {
+		EOE_phase3_obj.20
+		EOE_phase3_obj.120
+	}
+}
+
+# 激进线：谍报行动完成自动计分（Espionage Operation 作用域）
+on_operation_finished = {
+	events = {
+		EOE_phase3_obj.30
+	}
+}
+
+# 温和线：年度外交互助盟邦与衣钵信条共鸣结算
+on_yearly_pulse_country = {
+	events = {
+		EOE_phase3_obj.110
+	}
+}
+
+# 温和线：每击毁 1 艘终局天灾 / 玩家天灾 / 星海公敌 / 失落或觉醒帝国 / 反衣钵联盟军舰（+7 衣钵共鸣）
+on_ship_destroyed_perp = {
+	events = {
+		EOE_phase3_obj.130
+	}
+}
+
+# 温和线：建成盾世界 / 先行者方舟初始阶段
+on_megastructure_built = {
+	events = {
+		EOE_phase3_obj.140
+	}
+}
+
+# 温和线：升级盾世界 / 先行者方舟各阶段
+on_megastructure_upgraded = {
+	events = {
+		EOE_phase3_obj.140
+	}
+}
+
+# 温和线：推动并支持星海共同体通过决议
+on_resolution_passed = {
+	events = {
+		EOE_phase3_obj.150
+	}
+}

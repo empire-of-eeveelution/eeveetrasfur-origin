@@ -1,0 +1,17 @@
+namespace = EOE_transfur_test
+
+country_event = {
+	id = EOE_transfur_test.1
+	title = EOE_transfur_test.1.name
+	desc = EOE_transfur_test.1.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	custom_gui = "EOE_big_event_ui"
+	custom_gui_option = "EOE_big_event_ui_option"
+	force_open = yes
+	show_sound = event_big_event_histroy
+
+	option = {
+		name = EOE_transfur_test.1.a
+	}
+}

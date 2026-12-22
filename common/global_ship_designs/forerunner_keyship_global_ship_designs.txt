@@ -1,0 +1,46 @@
+ship_design = {
+	name = "NAME_forerunner_keyship"
+	ship_size = forerunner_ship
+	section = {
+		template = "SHIP_FORERUNNER_SECTION"
+		slot = "forerunner"
+
+		component = {
+			slot = "FORERUNNER_LARGE_GUN_01"
+			template = "FORERUNNER_HARDLIGHT_CANNON_TITAN"	
+		}
+		component = {
+			slot = "FORERUNNER_LARGE_GUN_02"
+			template = "FORERUNNER_HARDLIGHT_CANNON_TITAN"	
+		}
+		component = {
+			slot = "FORERUNNER_LARGE_GUN_03"
+			template = "FORERUNNER_HARDLIGHT_CANNON_TITAN"	
+		}
+		component = {
+			slot = "FORERUNNER_LARGE_GUN_04"
+			template = "FORERUNNER_HARDLIGHT_CANNON_TITAN"	
+		}
+		component = {
+			slot = "FORERUNNER_LARGE_GUN_05"
+			template = "FORERUNNER_HARDLIGHT_CANNON_TITAN"	
+		}
+		component = {
+			slot = "FORERUNNER_LARGE_GUN_06"
+			template = "FORERUNNER_HARDLIGHT_CANNON_TITAN"	
+		}
+		component = {
+			slot = "FORERUNNER_LARGE_GUN_07"
+			template = "FORERUNNER_HARDLIGHT_CANNON_TITAN"	
+		}
+		component = {
+			slot = "FORERUNNER_LARGE_GUN_08"
+			template = "FORERUNNER_HARDLIGHT_CANNON_TITAN"	
+		}
+	}
+	required_component="SENSOR_4"
+	required_component="JUMP_DRIVE_1"
+	required_component="FORERUNNER_COMBAT_COMPUTER"
+	required_component="TITAN_DARK_MATTER_REACTOR"
+	required_component="FORERUNNER_SHIP_THRUSTER"
+}

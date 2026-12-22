@@ -1,0 +1,126 @@
+# ============================================================================
+# 液化同化扩展 · Phase 3 双轨终局预埋判定（集中声明）
+# 1. 温和线：选「衣钵」信条减轻「伊布同化者」外交惩罚（随衣钵阶位递减，Phase 3 终极可彻底化解）
+# 2. 激进线：为 Phase 3 专属玩家灾飞路线（EOE_bio_flood_path）提供开启前置、状态与危机等级接口
+# ============================================================================
+
+# --- 温和线接口 ---
+
+# 温和线：在意识形态系统中采纳了「衣钵」信条，触发对「伊布同化者」外交惩罚的减轻
+EOE_has_mantle_assimilator_reassurance = {
+	has_origin = origin_transfur_eevee
+	has_civic = civic_eeveelutions_assimilator
+	has_country_flag = EOE_transfur_path_mantle
+	has_active_tenet = tenet_EOE_mantle_of_responsibility
+}
+
+# 温和线 Phase 3 终极预埋：彻底消除「伊布同化者」的外交疑虑
+EOE_has_mantle_harmony_complete = {
+	EOE_has_mantle_assimilator_reassurance = yes
+	has_country_flag = EOE_mantle_transfur_harmony_complete
+}
+
+# 温和线 Phase 3 野望「万物衣钵」开启前提（供 Phase 3 专属飞升天赋 ap_EOE_mantle_reclaimer 调用）
+EOE_can_start_mantle_reclaimer_ambition = {
+	has_origin = origin_transfur_eevee
+	has_country_flag = EOE_transfur_path_mantle
+	has_country_flag = research_EOE_shroud_insulation
+	has_active_tenet = tenet_EOE_mantle_of_responsibility
+	is_player_crisis = no
+	NOT = { has_country_flag = EOE_mantle_ambition_active }
+}
+
+# 已正式踏入温和线 Phase 3「万物衣钵」5 阶星海野望路线
+EOE_is_mantle_ambition_active = {
+	has_origin = origin_transfur_eevee
+	has_country_flag = EOE_transfur_path_mantle
+	has_country_flag = EOE_mantle_ambition_active
+}
+
+# 已踏入温和线 Lv3（万灵礼赞）：激活对标演化猎手的「共鸣基因编织」循环进化体系
+EOE_has_mantle_symbiosis_active = {
+	EOE_is_mantle_ambition_active = yes
+	OR = {
+		has_crisis_level = crisis_EOE_mantle_level_3
+		has_country_flag = EOE_mantle_ambition_level_3
+		has_country_flag = EOE_mantle_symbiosis_unlocked
+	}
+}
+
+# 精确判定：除机械失落帝国以外的所有原版失落/觉醒帝国（唯物/唯心/排外/亲外/蜂巢）
+EOE_is_vanilla_non_machine_fallen_empire = {
+	OR = {
+		is_fallen_empire_materialist = yes
+		is_fallen_empire_spiritualist = yes
+		is_fallen_empire_xenophobe = yes
+		is_fallen_empire_xenophile = yes
+		is_fallen_empire_hive = yes
+	}
+	NOT = { is_fallen_empire_machine = yes }
+}
+
+# --- 激进线 · 专属灾飞路线预埋接口（Phase 3 将在此接入 crisis_path / crisis_levels / 专属飞升） ---
+
+# 已具备激进线专属灾飞路线的剧情与科技前提（选激进线 + 完成 B1 流态渗透作战学说）
+EOE_has_bio_flood_crisis_eligible = {
+	has_origin = origin_transfur_eevee
+	has_country_flag = EOE_transfur_path_radical
+	OR = {
+		has_country_flag = EOE_bio_flood_crisis_eligible
+		has_country_flag = research_EOE_fluid_warfare
+	}
+}
+
+# 满足开启专属灾飞路线的全部 4.6 原生 Player Crisis 条件（供 Phase 3 专属灾飞飞升天赋/入口调用）
+EOE_can_start_bio_flood_crisis = {
+	EOE_has_bio_flood_crisis_eligible = yes
+	is_player_crisis = no
+	is_subject = no
+	is_galactic_custodian = no
+	is_galactic_emperor = no
+}
+
+# 已正式踏入 Phase 3 专属「生物洪流」灾飞路线
+EOE_is_bio_flood_crisis_active = {
+	has_origin = origin_transfur_eevee
+	has_country_flag = EOE_transfur_path_radical
+	has_country_flag = EOE_bio_flood_crisis_active
+}
+
+# 已踏入生物洪流 Lv3（演化猎食）：解锁类演化猎手「流态基因吞噬」无限自适应进化机制（Phase 3 预埋）
+EOE_has_fluid_predation_active = {
+	EOE_is_bio_flood_crisis_active = yes
+	OR = {
+		has_crisis_level = crisis_EOE_bio_flood_level_3
+		has_country_flag = EOE_bio_flood_crisis_level_3
+		has_country_flag = EOE_fluid_predation_unlocked
+	}
+}
+
+# 专属灾飞已抵达终末第 5 阶（或被星海议会正式宣布为天灾），触发全银河全面战争遏制
+EOE_is_bio_flood_crisis_total_war = {
+	EOE_is_bio_flood_crisis_active = yes
+	OR = {
+		has_crisis_level = crisis_EOE_bio_flood_level_5
+		has_country_flag = EOE_bio_flood_crisis_level_5
+		has_been_declared_crisis = yes
+	}
+}
+
+# 激进线灾飞前奏 Stage 1（Phase 2 刚选激进线、尚未完成 B1、尚未激活灾飞）
+EOE_is_radical_pre_crisis_stage_1 = {
+	has_origin = origin_transfur_eevee
+	has_country_flag = EOE_transfur_path_radical
+	NOR = {
+		has_country_flag = research_EOE_fluid_warfare
+		has_country_flag = EOE_bio_flood_crisis_active
+	}
+}
+
+# 激进线灾飞前奏 Stage 2（Phase 2 已完成 B1、已获专属灾飞资格、尚未激活灾飞）
+EOE_is_radical_pre_crisis_stage_2 = {
+	has_origin = origin_transfur_eevee
+	has_country_flag = EOE_transfur_path_radical
+	has_country_flag = research_EOE_fluid_warfare
+	NOT = { has_country_flag = EOE_bio_flood_crisis_active }
+}

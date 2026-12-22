@@ -1,0 +1,44 @@
+# 更新工程学月产出折算变量（供自动化建筑效率优化局势使用）
+# Scope: country
+EOE_update_eng_research_produce_var = {
+	set_variable = {
+		which = eng_research_produce
+		value = 0
+	}
+	set_variable = {
+		which = eng_research_produce_magnification
+		value = 0
+	}
+	export_resource_income_to_variable = {
+		resource = engineering_research
+		variable = eng_research_produce
+	}
+	get_galaxy_setup_value = {
+		which = eng_research_produce_magnification
+		setting = tech_costs_scale
+	}
+	if = {
+		limit = {
+			check_variable = {
+				which = eng_research_produce_magnification
+				value > 0
+			}
+		}
+		divide_variable = {
+			which = eng_research_produce
+			value = eng_research_produce_magnification
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				which = eng_research_produce
+				value < 0
+			}
+		}
+		set_variable = {
+			which = eng_research_produce
+			value = 0
+		}
+	}
+}

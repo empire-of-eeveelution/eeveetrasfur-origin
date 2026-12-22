@@ -1,0 +1,4209 @@
+# 5x5 Room Exploration Button Effects
+# In button_effects, FROM is always the player country.
+
+EOE_room_status_display_effect = {
+	potential = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+	}
+	allow = {
+		hidden_trigger = { always = yes }
+	}
+	effect = { }
+}
+
+# Room 01 (1,1) - Orthogonal neighbors: [6, 2]
+EOE_room_btn_01_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_1 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 6 }
+						check_variable = { which = EOE_room_current value = 2 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 6 }
+						check_variable = { which = EOE_room_current value = 2 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 1 ROW = 1 COL = 1 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_01_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_1
+				NOT = { check_variable = { which = EOE_room_current value = 1 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 6 }
+						check_variable = { which = EOE_room_current value = 2 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 6 }
+						check_variable = { which = EOE_room_current value = 2 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 1 ROW = 1 COL = 1 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_01_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 1 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 02 (1,2) - Orthogonal neighbors: [7, 1, 3]
+EOE_room_btn_02_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_2 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 7 }
+						check_variable = { which = EOE_room_current value = 1 }
+						check_variable = { which = EOE_room_current value = 3 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 7 }
+						check_variable = { which = EOE_room_current value = 1 }
+						check_variable = { which = EOE_room_current value = 3 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 2 ROW = 1 COL = 2 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_02_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_2
+				NOT = { check_variable = { which = EOE_room_current value = 2 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 7 }
+						check_variable = { which = EOE_room_current value = 1 }
+						check_variable = { which = EOE_room_current value = 3 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 7 }
+						check_variable = { which = EOE_room_current value = 1 }
+						check_variable = { which = EOE_room_current value = 3 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 2 ROW = 1 COL = 2 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_02_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 2 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 03 (1,3) - Orthogonal neighbors: [8, 2, 4]
+EOE_room_btn_03_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_3 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 8 }
+						check_variable = { which = EOE_room_current value = 2 }
+						check_variable = { which = EOE_room_current value = 4 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 8 }
+						check_variable = { which = EOE_room_current value = 2 }
+						check_variable = { which = EOE_room_current value = 4 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 3 ROW = 1 COL = 3 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_03_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_3
+				NOT = { check_variable = { which = EOE_room_current value = 3 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 8 }
+						check_variable = { which = EOE_room_current value = 2 }
+						check_variable = { which = EOE_room_current value = 4 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 8 }
+						check_variable = { which = EOE_room_current value = 2 }
+						check_variable = { which = EOE_room_current value = 4 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 3 ROW = 1 COL = 3 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_03_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 3 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 04 (1,4) - Orthogonal neighbors: [9, 3, 5]
+EOE_room_btn_04_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_4 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 9 }
+						check_variable = { which = EOE_room_current value = 3 }
+						check_variable = { which = EOE_room_current value = 5 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 9 }
+						check_variable = { which = EOE_room_current value = 3 }
+						check_variable = { which = EOE_room_current value = 5 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 4 ROW = 1 COL = 4 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_04_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_4
+				NOT = { check_variable = { which = EOE_room_current value = 4 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 9 }
+						check_variable = { which = EOE_room_current value = 3 }
+						check_variable = { which = EOE_room_current value = 5 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 9 }
+						check_variable = { which = EOE_room_current value = 3 }
+						check_variable = { which = EOE_room_current value = 5 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 4 ROW = 1 COL = 4 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_04_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 4 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 05 (1,5) - Orthogonal neighbors: [10, 4]
+EOE_room_btn_05_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_5 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 10 }
+						check_variable = { which = EOE_room_current value = 4 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 10 }
+						check_variable = { which = EOE_room_current value = 4 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 5 ROW = 1 COL = 5 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_05_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_5
+				NOT = { check_variable = { which = EOE_room_current value = 5 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 10 }
+						check_variable = { which = EOE_room_current value = 4 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 10 }
+						check_variable = { which = EOE_room_current value = 4 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 5 ROW = 1 COL = 5 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_05_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 5 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 06 (2,1) - Orthogonal neighbors: [11, 1, 7]
+EOE_room_btn_06_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_6 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 11 }
+						check_variable = { which = EOE_room_current value = 1 }
+						check_variable = { which = EOE_room_current value = 7 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 11 }
+						check_variable = { which = EOE_room_current value = 1 }
+						check_variable = { which = EOE_room_current value = 7 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 6 ROW = 2 COL = 1 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_06_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_6
+				NOT = { check_variable = { which = EOE_room_current value = 6 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 11 }
+						check_variable = { which = EOE_room_current value = 1 }
+						check_variable = { which = EOE_room_current value = 7 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 11 }
+						check_variable = { which = EOE_room_current value = 1 }
+						check_variable = { which = EOE_room_current value = 7 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 6 ROW = 2 COL = 1 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_06_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 6 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 07 (2,2) - Orthogonal neighbors: [12, 2, 6, 8]
+EOE_room_btn_07_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_7 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 12 }
+						check_variable = { which = EOE_room_current value = 2 }
+						check_variable = { which = EOE_room_current value = 6 }
+						check_variable = { which = EOE_room_current value = 8 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 12 }
+						check_variable = { which = EOE_room_current value = 2 }
+						check_variable = { which = EOE_room_current value = 6 }
+						check_variable = { which = EOE_room_current value = 8 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 7 ROW = 2 COL = 2 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_07_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_7
+				NOT = { check_variable = { which = EOE_room_current value = 7 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 12 }
+						check_variable = { which = EOE_room_current value = 2 }
+						check_variable = { which = EOE_room_current value = 6 }
+						check_variable = { which = EOE_room_current value = 8 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 12 }
+						check_variable = { which = EOE_room_current value = 2 }
+						check_variable = { which = EOE_room_current value = 6 }
+						check_variable = { which = EOE_room_current value = 8 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 7 ROW = 2 COL = 2 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_07_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 7 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 08 (2,3) - Orthogonal neighbors: [13, 3, 7, 9]
+EOE_room_btn_08_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_8 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 13 }
+						check_variable = { which = EOE_room_current value = 3 }
+						check_variable = { which = EOE_room_current value = 7 }
+						check_variable = { which = EOE_room_current value = 9 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 13 }
+						check_variable = { which = EOE_room_current value = 3 }
+						check_variable = { which = EOE_room_current value = 7 }
+						check_variable = { which = EOE_room_current value = 9 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 8 ROW = 2 COL = 3 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_08_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_8
+				NOT = { check_variable = { which = EOE_room_current value = 8 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 13 }
+						check_variable = { which = EOE_room_current value = 3 }
+						check_variable = { which = EOE_room_current value = 7 }
+						check_variable = { which = EOE_room_current value = 9 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 13 }
+						check_variable = { which = EOE_room_current value = 3 }
+						check_variable = { which = EOE_room_current value = 7 }
+						check_variable = { which = EOE_room_current value = 9 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 8 ROW = 2 COL = 3 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_08_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 8 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 09 (2,4) - Orthogonal neighbors: [14, 4, 8, 10]
+EOE_room_btn_09_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_9 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 14 }
+						check_variable = { which = EOE_room_current value = 4 }
+						check_variable = { which = EOE_room_current value = 8 }
+						check_variable = { which = EOE_room_current value = 10 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 14 }
+						check_variable = { which = EOE_room_current value = 4 }
+						check_variable = { which = EOE_room_current value = 8 }
+						check_variable = { which = EOE_room_current value = 10 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 9 ROW = 2 COL = 4 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_09_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_9
+				NOT = { check_variable = { which = EOE_room_current value = 9 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 14 }
+						check_variable = { which = EOE_room_current value = 4 }
+						check_variable = { which = EOE_room_current value = 8 }
+						check_variable = { which = EOE_room_current value = 10 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 14 }
+						check_variable = { which = EOE_room_current value = 4 }
+						check_variable = { which = EOE_room_current value = 8 }
+						check_variable = { which = EOE_room_current value = 10 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 9 ROW = 2 COL = 4 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_09_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 9 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 10 (2,5) - Orthogonal neighbors: [15, 5, 9]
+EOE_room_btn_10_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_10 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 15 }
+						check_variable = { which = EOE_room_current value = 5 }
+						check_variable = { which = EOE_room_current value = 9 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 15 }
+						check_variable = { which = EOE_room_current value = 5 }
+						check_variable = { which = EOE_room_current value = 9 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 10 ROW = 2 COL = 5 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_10_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_10
+				NOT = { check_variable = { which = EOE_room_current value = 10 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 15 }
+						check_variable = { which = EOE_room_current value = 5 }
+						check_variable = { which = EOE_room_current value = 9 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 15 }
+						check_variable = { which = EOE_room_current value = 5 }
+						check_variable = { which = EOE_room_current value = 9 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 10 ROW = 2 COL = 5 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_10_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 10 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 11 (3,1) - Orthogonal neighbors: [16, 6, 12]
+EOE_room_btn_11_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_11 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 16 }
+						check_variable = { which = EOE_room_current value = 6 }
+						check_variable = { which = EOE_room_current value = 12 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 16 }
+						check_variable = { which = EOE_room_current value = 6 }
+						check_variable = { which = EOE_room_current value = 12 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 11 ROW = 3 COL = 1 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_11_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_11
+				NOT = { check_variable = { which = EOE_room_current value = 11 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 16 }
+						check_variable = { which = EOE_room_current value = 6 }
+						check_variable = { which = EOE_room_current value = 12 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 16 }
+						check_variable = { which = EOE_room_current value = 6 }
+						check_variable = { which = EOE_room_current value = 12 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 11 ROW = 3 COL = 1 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_11_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 11 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 12 (3,2) - Orthogonal neighbors: [17, 7, 11, 13]
+EOE_room_btn_12_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_12 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 17 }
+						check_variable = { which = EOE_room_current value = 7 }
+						check_variable = { which = EOE_room_current value = 11 }
+						check_variable = { which = EOE_room_current value = 13 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 17 }
+						check_variable = { which = EOE_room_current value = 7 }
+						check_variable = { which = EOE_room_current value = 11 }
+						check_variable = { which = EOE_room_current value = 13 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 12 ROW = 3 COL = 2 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_12_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_12
+				NOT = { check_variable = { which = EOE_room_current value = 12 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 17 }
+						check_variable = { which = EOE_room_current value = 7 }
+						check_variable = { which = EOE_room_current value = 11 }
+						check_variable = { which = EOE_room_current value = 13 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 17 }
+						check_variable = { which = EOE_room_current value = 7 }
+						check_variable = { which = EOE_room_current value = 11 }
+						check_variable = { which = EOE_room_current value = 13 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 12 ROW = 3 COL = 2 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_12_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 12 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 13 (3,3) - Orthogonal neighbors: [18, 8, 12, 14]
+EOE_room_btn_13_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_13 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 18 }
+						check_variable = { which = EOE_room_current value = 8 }
+						check_variable = { which = EOE_room_current value = 12 }
+						check_variable = { which = EOE_room_current value = 14 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 18 }
+						check_variable = { which = EOE_room_current value = 8 }
+						check_variable = { which = EOE_room_current value = 12 }
+						check_variable = { which = EOE_room_current value = 14 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 13 ROW = 3 COL = 3 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_13_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_13
+				NOT = { check_variable = { which = EOE_room_current value = 13 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 18 }
+						check_variable = { which = EOE_room_current value = 8 }
+						check_variable = { which = EOE_room_current value = 12 }
+						check_variable = { which = EOE_room_current value = 14 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 18 }
+						check_variable = { which = EOE_room_current value = 8 }
+						check_variable = { which = EOE_room_current value = 12 }
+						check_variable = { which = EOE_room_current value = 14 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 13 ROW = 3 COL = 3 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_13_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 13 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 14 (3,4) - Orthogonal neighbors: [19, 9, 13, 15]
+EOE_room_btn_14_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_14 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 19 }
+						check_variable = { which = EOE_room_current value = 9 }
+						check_variable = { which = EOE_room_current value = 13 }
+						check_variable = { which = EOE_room_current value = 15 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 19 }
+						check_variable = { which = EOE_room_current value = 9 }
+						check_variable = { which = EOE_room_current value = 13 }
+						check_variable = { which = EOE_room_current value = 15 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 14 ROW = 3 COL = 4 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_14_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_14
+				NOT = { check_variable = { which = EOE_room_current value = 14 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 19 }
+						check_variable = { which = EOE_room_current value = 9 }
+						check_variable = { which = EOE_room_current value = 13 }
+						check_variable = { which = EOE_room_current value = 15 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 19 }
+						check_variable = { which = EOE_room_current value = 9 }
+						check_variable = { which = EOE_room_current value = 13 }
+						check_variable = { which = EOE_room_current value = 15 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 14 ROW = 3 COL = 4 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_14_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 14 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 15 (3,5) - Orthogonal neighbors: [20, 10, 14]
+EOE_room_btn_15_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_15 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 20 }
+						check_variable = { which = EOE_room_current value = 10 }
+						check_variable = { which = EOE_room_current value = 14 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 20 }
+						check_variable = { which = EOE_room_current value = 10 }
+						check_variable = { which = EOE_room_current value = 14 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 15 ROW = 3 COL = 5 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_15_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_15
+				NOT = { check_variable = { which = EOE_room_current value = 15 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 20 }
+						check_variable = { which = EOE_room_current value = 10 }
+						check_variable = { which = EOE_room_current value = 14 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 20 }
+						check_variable = { which = EOE_room_current value = 10 }
+						check_variable = { which = EOE_room_current value = 14 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 15 ROW = 3 COL = 5 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_15_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 15 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 16 (4,1) - Orthogonal neighbors: [21, 11, 17]
+EOE_room_btn_16_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_16 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 21 }
+						check_variable = { which = EOE_room_current value = 11 }
+						check_variable = { which = EOE_room_current value = 17 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 21 }
+						check_variable = { which = EOE_room_current value = 11 }
+						check_variable = { which = EOE_room_current value = 17 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 16 ROW = 4 COL = 1 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_16_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_16
+				NOT = { check_variable = { which = EOE_room_current value = 16 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 21 }
+						check_variable = { which = EOE_room_current value = 11 }
+						check_variable = { which = EOE_room_current value = 17 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 21 }
+						check_variable = { which = EOE_room_current value = 11 }
+						check_variable = { which = EOE_room_current value = 17 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 16 ROW = 4 COL = 1 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_16_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 16 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 17 (4,2) - Orthogonal neighbors: [22, 12, 16, 18]
+EOE_room_btn_17_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_17 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 22 }
+						check_variable = { which = EOE_room_current value = 12 }
+						check_variable = { which = EOE_room_current value = 16 }
+						check_variable = { which = EOE_room_current value = 18 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 22 }
+						check_variable = { which = EOE_room_current value = 12 }
+						check_variable = { which = EOE_room_current value = 16 }
+						check_variable = { which = EOE_room_current value = 18 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 17 ROW = 4 COL = 2 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_17_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_17
+				NOT = { check_variable = { which = EOE_room_current value = 17 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 22 }
+						check_variable = { which = EOE_room_current value = 12 }
+						check_variable = { which = EOE_room_current value = 16 }
+						check_variable = { which = EOE_room_current value = 18 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 22 }
+						check_variable = { which = EOE_room_current value = 12 }
+						check_variable = { which = EOE_room_current value = 16 }
+						check_variable = { which = EOE_room_current value = 18 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 17 ROW = 4 COL = 2 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_17_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 17 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 18 (4,3) - Orthogonal neighbors: [23, 13, 17, 19]
+EOE_room_btn_18_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_18 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 23 }
+						check_variable = { which = EOE_room_current value = 13 }
+						check_variable = { which = EOE_room_current value = 17 }
+						check_variable = { which = EOE_room_current value = 19 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 23 }
+						check_variable = { which = EOE_room_current value = 13 }
+						check_variable = { which = EOE_room_current value = 17 }
+						check_variable = { which = EOE_room_current value = 19 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 18 ROW = 4 COL = 3 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_18_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_18
+				NOT = { check_variable = { which = EOE_room_current value = 18 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 23 }
+						check_variable = { which = EOE_room_current value = 13 }
+						check_variable = { which = EOE_room_current value = 17 }
+						check_variable = { which = EOE_room_current value = 19 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 23 }
+						check_variable = { which = EOE_room_current value = 13 }
+						check_variable = { which = EOE_room_current value = 17 }
+						check_variable = { which = EOE_room_current value = 19 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 18 ROW = 4 COL = 3 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_18_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 18 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 19 (4,4) - Orthogonal neighbors: [24, 14, 18, 20]
+EOE_room_btn_19_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_19 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 24 }
+						check_variable = { which = EOE_room_current value = 14 }
+						check_variable = { which = EOE_room_current value = 18 }
+						check_variable = { which = EOE_room_current value = 20 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 24 }
+						check_variable = { which = EOE_room_current value = 14 }
+						check_variable = { which = EOE_room_current value = 18 }
+						check_variable = { which = EOE_room_current value = 20 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 19 ROW = 4 COL = 4 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_19_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_19
+				NOT = { check_variable = { which = EOE_room_current value = 19 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 24 }
+						check_variable = { which = EOE_room_current value = 14 }
+						check_variable = { which = EOE_room_current value = 18 }
+						check_variable = { which = EOE_room_current value = 20 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 24 }
+						check_variable = { which = EOE_room_current value = 14 }
+						check_variable = { which = EOE_room_current value = 18 }
+						check_variable = { which = EOE_room_current value = 20 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 19 ROW = 4 COL = 4 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_19_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 19 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 20 (4,5) - Orthogonal neighbors: [25, 15, 19]
+EOE_room_btn_20_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_20 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 25 }
+						check_variable = { which = EOE_room_current value = 15 }
+						check_variable = { which = EOE_room_current value = 19 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 25 }
+						check_variable = { which = EOE_room_current value = 15 }
+						check_variable = { which = EOE_room_current value = 19 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 20 ROW = 4 COL = 5 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_20_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_20
+				NOT = { check_variable = { which = EOE_room_current value = 20 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 25 }
+						check_variable = { which = EOE_room_current value = 15 }
+						check_variable = { which = EOE_room_current value = 19 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 25 }
+						check_variable = { which = EOE_room_current value = 15 }
+						check_variable = { which = EOE_room_current value = 19 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 20 ROW = 4 COL = 5 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_20_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 20 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 21 (5,1) - Orthogonal neighbors: [16, 22]
+EOE_room_btn_21_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_21 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 16 }
+						check_variable = { which = EOE_room_current value = 22 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 16 }
+						check_variable = { which = EOE_room_current value = 22 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 21 ROW = 5 COL = 1 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_21_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_21
+				NOT = { check_variable = { which = EOE_room_current value = 21 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 16 }
+						check_variable = { which = EOE_room_current value = 22 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 16 }
+						check_variable = { which = EOE_room_current value = 22 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 21 ROW = 5 COL = 1 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_21_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 21 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 22 (5,2) - Orthogonal neighbors: [17, 21, 23]
+EOE_room_btn_22_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_22 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 17 }
+						check_variable = { which = EOE_room_current value = 21 }
+						check_variable = { which = EOE_room_current value = 23 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 17 }
+						check_variable = { which = EOE_room_current value = 21 }
+						check_variable = { which = EOE_room_current value = 23 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 22 ROW = 5 COL = 2 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_22_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_22
+				NOT = { check_variable = { which = EOE_room_current value = 22 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 17 }
+						check_variable = { which = EOE_room_current value = 21 }
+						check_variable = { which = EOE_room_current value = 23 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 17 }
+						check_variable = { which = EOE_room_current value = 21 }
+						check_variable = { which = EOE_room_current value = 23 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 22 ROW = 5 COL = 2 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_22_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 22 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 23 (5,3) - Orthogonal neighbors: [18, 22, 24]
+EOE_room_btn_23_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_23 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 18 }
+						check_variable = { which = EOE_room_current value = 22 }
+						check_variable = { which = EOE_room_current value = 24 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 18 }
+						check_variable = { which = EOE_room_current value = 22 }
+						check_variable = { which = EOE_room_current value = 24 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 23 ROW = 5 COL = 3 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_23_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_23
+				NOT = { check_variable = { which = EOE_room_current value = 23 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 18 }
+						check_variable = { which = EOE_room_current value = 22 }
+						check_variable = { which = EOE_room_current value = 24 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 18 }
+						check_variable = { which = EOE_room_current value = 22 }
+						check_variable = { which = EOE_room_current value = 24 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 23 ROW = 5 COL = 3 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_23_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 23 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 24 (5,4) - Orthogonal neighbors: [19, 23, 25]
+EOE_room_btn_24_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_24 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 19 }
+						check_variable = { which = EOE_room_current value = 23 }
+						check_variable = { which = EOE_room_current value = 25 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 19 }
+						check_variable = { which = EOE_room_current value = 23 }
+						check_variable = { which = EOE_room_current value = 25 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 24 ROW = 5 COL = 4 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_24_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_24
+				NOT = { check_variable = { which = EOE_room_current value = 24 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 19 }
+						check_variable = { which = EOE_room_current value = 23 }
+						check_variable = { which = EOE_room_current value = 25 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 19 }
+						check_variable = { which = EOE_room_current value = 23 }
+						check_variable = { which = EOE_room_current value = 25 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 24 ROW = 5 COL = 4 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_24_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 24 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}
+
+# Room 25 (5,5) - Orthogonal neighbors: [20, 24]
+EOE_room_btn_25_unvisited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				NOT = { has_country_flag = EOE_room_visited_25 }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 20 }
+						check_variable = { which = EOE_room_current value = 24 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 20 }
+						check_variable = { which = EOE_room_current value = 24 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 25 ROW = 5 COL = 5 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_25_visited_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				has_country_flag = EOE_room_visited_25
+				NOT = { check_variable = { which = EOE_room_current value = 25 } }
+			}
+		}
+	}
+	allow = {
+		hidden_trigger = {
+			from = { is_scope_type = country }
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_BATTLE_IN_PROGRESS
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = EOE_ROOM_NEED_ADJACENT
+			hidden_trigger = {
+				from = {
+					OR = {
+						has_country_flag = EOE_keyship_didact_defeated
+						check_variable = { which = EOE_room_current value = 20 }
+						check_variable = { which = EOE_room_current value = 24 }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						from = {
+							is_scope_type = country
+							NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							NOT = { has_country_flag = EOE_keyship_battle_in_progress }
+							OR = {
+						check_variable = { which = EOE_room_current value = 20 }
+						check_variable = { which = EOE_room_current value = 24 }
+							}
+						}
+					}
+				}
+				from = {
+					EOE_room_try_enter = { ID = 25 ROW = 5 COL = 5 }
+				}
+			}
+		}
+	}
+}
+
+EOE_room_btn_25_current_effect = {
+	potential = {
+		hidden_trigger = {
+			from = {
+				is_scope_type = country
+				check_variable = { which = EOE_room_current value = 25 }
+			}
+		}
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_ROOM_FAIL_DIDACT_DEFEATED
+			hidden_trigger = {
+				from = {
+					is_scope_type = country
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+		}
+	}
+	effect = { }
+}

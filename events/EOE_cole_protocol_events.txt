@@ -1,0 +1,82 @@
+namespace = EOE_cole_protocol
+
+country_event = {
+	id = EOE_cole_protocol.1
+	title = "EOE_cole_protocol.1.name"
+	desc = "EOE_cole_protocol.1.desc"
+	picture = GFX_evt_nuclear_explosion
+	show_sound = event_structural_collapse
+	location = event_target:EOE_cole_source_planet
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_cole_protocol.1.a"
+	}
+}
+
+# Sync Cole Protocol state immediately when any owned planet is occupied
+planet_event = {
+	id = EOE_cole_protocol.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { exists = from }
+			from = {
+				if = {
+					limit = { has_origin = origin_transfur_eevee }
+					EOE_refresh_cole_protocol_state = yes
+				}
+			}
+		}
+	}
+}
+
+# Sync Cole Protocol state immediately when an occupied planet returns to owner control
+planet_event = {
+	id = EOE_cole_protocol.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { exists = from }
+			from = {
+				if = {
+					limit = { has_origin = origin_transfur_eevee }
+					EOE_refresh_cole_protocol_state = yes
+				}
+			}
+		}
+	}
+}
+
+# Sync Cole Protocol state on policy change and monthly empire pulse
+country_event = {
+	id = EOE_cole_protocol.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_origin = origin_transfur_eevee
+	}
+
+	immediate = {
+		EOE_refresh_cole_protocol_state = yes
+	}
+}
+
+# Sync Cole Protocol state for all origin empires after a war ends
+country_event = {
+	id = EOE_cole_protocol.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_playable_country = {
+			limit = { has_origin = origin_transfur_eevee }
+			EOE_refresh_cole_protocol_state = yes
+		}
+	}
+}

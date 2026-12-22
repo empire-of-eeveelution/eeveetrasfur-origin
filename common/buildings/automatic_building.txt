@@ -1,0 +1,1112 @@
+# 自动化发电站
+building_automated_power_base = {
+	base_buildtime = 360
+	can_build = yes
+	can_demolish = yes
+	planet_limit = 1
+	category = resource
+	building_sets = {
+		generator
+		fallen_empire
+		fallen_empire_generator
+	}
+	potential = {
+		exists = owner
+		OR = {
+			owner = {
+				is_fallen_empire = yes
+			}
+			owner = {
+				has_country_flag = get_forerunner_automation_buildings_tech
+			}
+		}
+	}
+	upgrades = {
+		building_class_4_singularity
+	}
+
+	inline_script = {
+		script = jobs/technicians_add
+		AMOUNT = @fe_jobs
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = { has_technology = tech_power_plant_2 }
+		}
+		job_technician_automated_workforce_mult = 0.25
+		job_technician_drone_automated_workforce_mult = 0.25
+		technician_jobs_bonus_workforce_mult = 0.25
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = { has_technology = tech_power_plant_3 }
+		}
+		job_technician_automated_workforce_mult = 0.25
+		job_technician_drone_automated_workforce_mult = 0.25
+		technician_jobs_bonus_workforce_mult = 0.25
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = { has_technology = tech_power_plant_4 }
+		}
+		job_technician_automated_workforce_mult = 0.25
+		job_technician_drone_automated_workforce_mult = 0.25
+		technician_jobs_bonus_workforce_mult = 0.25
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			has_building = building_energy_grid
+			NOT = { has_building = building_energy_nexus }
+		}
+		job_technician_automated_workforce_mult = 0.15
+		job_technician_drone_automated_workforce_mult = 0.15
+		technician_jobs_bonus_workforce_mult = 0.15
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			has_building = building_energy_nexus
+		}
+		job_technician_automated_workforce_mult = 0.25
+		job_technician_drone_automated_workforce_mult = 0.25
+		technician_jobs_bonus_workforce_mult = 0.25
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = {
+				OR = {
+					has_technology = tech_psionic_theory
+				}
+			}
+		}
+		job_technician_automated_workforce_mult = 0.25
+		job_technician_drone_automated_workforce_mult = 0.25
+		technician_jobs_bonus_workforce_mult = 0.25
+	}
+
+	resources = {
+		category = planet_jobs
+		cost = {
+			minerals = 600
+		}
+
+		# 按科技和特定建筑增加产出
+		produces = {
+			energy = 15
+		}
+		upkeep = {
+			minerals = 4
+		}
+		produces = {
+			trigger = {
+				owner = { has_technology = tech_power_plant_2 }
+			}
+			energy = 10
+		}
+		upkeep = {
+			trigger = {
+				owner = { has_technology = tech_power_plant_2 }
+			}
+			minerals = 3
+		}
+		produces = {
+			trigger = {
+				owner = { has_technology = tech_power_plant_3 }
+			}
+			energy = 10
+		}
+		upkeep = {
+			trigger = {
+				owner = { has_technology = tech_power_plant_3 }
+			}
+			minerals = 3
+		}
+		produces = {
+			trigger = {
+				owner = { has_technology = tech_power_plant_4 }
+			}
+			energy = 10
+		}
+		upkeep = {
+			trigger = {
+				owner = { has_technology = tech_power_plant_4 }
+			}
+			minerals = 3
+		}
+		produces = {
+			trigger = {
+				has_building = building_energy_grid
+			}
+			energy = 10
+		}
+		upkeep = {
+			trigger = {
+				has_building = building_energy_grid
+			}
+			minerals = 3
+		}
+		produces = {
+			trigger = {
+				has_building = building_energy_nexus
+			}
+			energy = 20
+		}
+		upkeep = {
+			trigger = {
+				has_building = building_energy_nexus
+			}
+			minerals = 6
+		}
+		produces = {
+			trigger = {
+				owner = {
+					OR = {
+						has_technology = tech_psionic_theory
+					}
+				}
+			}
+			energy = 15
+		}
+		upkeep = {
+			trigger = {
+				owner = {
+					OR = {
+						has_technology = tech_psionic_theory
+					}
+				}
+			}
+			minerals = 4
+		}
+	}
+}
+#灵能抽取器
+building_toxifier_generator_base = {
+	base_buildtime = 360
+	can_build = yes
+	can_demolish = yes
+	category = resource
+	building_sets = {
+		generator
+	}
+	potential = {
+		exists = owner
+		OR = {
+			owner = {
+				is_fallen_empire = yes
+			}
+			owner = {
+				has_country_flag = research_toxifier_generator
+			}
+		}
+	}
+	planet_modifier = {
+		habitability_ceil_add = -0.20
+	}
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_country_flag = research_EOE_shroud_insulation
+			}
+		}
+		habitability_ceil_add = 0.10
+	}
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = 600
+		}
+		produces = {
+			energy = 200
+		}
+		upkeep = {
+		}
+		
+	}
+}
+#灵能环境填充器
+building_pollution_pump_base = {
+	base_buildtime = 360
+	can_build = yes
+	can_demolish = yes
+	category = resource
+	building_sets = {
+		urban
+	}
+	potential = {
+		exists = owner
+		OR = {
+			owner = {
+				is_fallen_empire = yes
+			}
+			owner = {
+				has_country_flag = research_toxifier_generator
+			}
+		}
+	}
+	allow = {
+		
+	}
+	planet_modifier = {
+		habitability_ceil_add = 0.20
+	}
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = 600
+		}
+		produces = {
+		}
+		upkeep = {
+			energy = 150
+		}
+		
+	}
+}
+# 莫霍矿井
+building_automated_mineral_base = {
+	base_buildtime = 360
+	can_build = yes
+	can_demolish = yes
+	planet_limit = 1
+	category = resource
+	building_sets = {
+		mining
+		fallen_empire
+		fallen_empire_mining
+	}
+	potential = {
+		exists = owner
+		OR = {
+			owner = {
+				is_fallen_empire = yes
+			}
+			owner = {
+				has_country_flag = get_forerunner_automation_buildings_tech
+			}
+		}
+	}
+	upgrades = {
+		building_dimensional_fabricator
+	}
+	inline_script = {
+		script = jobs/miners_add
+		AMOUNT = @fe_jobs
+	}
+	triggered_planet_modifier = {
+		potential = { owner = { has_technology = tech_mining_1 } }
+		miner_jobs_bonus_workforce_mult = 0.25
+		job_miner_automated_workforce_mult = 0.25
+		job_mining_drone_automated_workforce_mult = 0.25
+	}
+	triggered_planet_modifier = {
+		potential = { owner = { has_technology = tech_mining_2 } }
+		miner_jobs_bonus_workforce_mult = 0.25
+		job_miner_automated_workforce_mult = 0.25
+		job_mining_drone_automated_workforce_mult = 0.25
+	}
+	triggered_planet_modifier = {
+		potential = { owner = { has_technology = tech_mining_3 } }
+		miner_jobs_bonus_workforce_mult = 0.25
+		job_miner_automated_workforce_mult = 0.25
+		job_mining_drone_automated_workforce_mult = 0.25
+	}
+	triggered_planet_modifier = {
+		potential = {
+			has_building = building_mineral_purification_plant
+			NOT = { has_building = building_mineral_purification_hub }
+		}
+		miner_jobs_bonus_workforce_mult = 0.15
+		job_miner_automated_workforce_mult = 0.15
+		job_mining_drone_automated_workforce_mult = 0.15
+	}
+	triggered_planet_modifier = {
+		potential = { has_building = building_mineral_purification_hub }
+		miner_jobs_bonus_workforce_mult = 0.25
+		job_miner_automated_workforce_mult = 0.25
+		job_mining_drone_automated_workforce_mult = 0.25
+	}
+	triggered_planet_modifier = {
+		potential = { owner = { OR = { has_technology = tech_psionic_theory } } }
+		miner_jobs_bonus_workforce_mult = 0.25
+		job_miner_automated_workforce_mult = 0.25
+		job_mining_drone_automated_workforce_mult = 0.25
+	}
+	resources = {
+		category = planet_jobs
+		cost = {
+			minerals = 600
+		}
+
+		# 非自由市场
+		produces = {
+			trigger = {
+				
+			}
+			minerals = 15
+		}
+		upkeep = {
+			trigger = {
+				
+			}
+			energy = 4
+		}
+		produces = {
+			trigger = {
+				
+				owner = { has_technology = tech_mining_1 }
+			}
+			minerals = 10
+		}
+		upkeep = {
+			trigger = {
+				
+				owner = { has_technology = tech_mining_1 }
+			}
+			energy = 3
+		}
+		produces = {
+			trigger = {
+				
+				owner = { has_technology = tech_mining_2 }
+			}
+			minerals = 10
+		}
+		upkeep = {
+			trigger = {
+				
+				owner = { has_technology = tech_mining_2 }
+			}
+			energy = 3
+		}
+		produces = {
+			trigger = {
+				
+				owner = { has_technology = tech_mining_3 }
+			}
+			minerals = 10
+		}
+		upkeep = {
+			trigger = {
+				
+				owner = { has_technology = tech_mining_3 }
+			}
+			energy = 3
+		}
+		produces = {
+			trigger = {
+				
+				has_building = building_mineral_purification_plant
+			}
+			minerals = 10
+		}
+		upkeep = {
+			trigger = {
+				
+				has_building = building_mineral_purification_plant
+			}
+			energy = 3
+		}
+		produces = {
+			trigger = {
+				
+				has_building = building_mineral_purification_hub
+			}
+			minerals = 20
+		}
+		upkeep = {
+			trigger = {
+				
+				has_building = building_mineral_purification_hub
+			}
+			energy = 6
+		}
+		produces = {
+			trigger = {
+				
+				owner = {
+					OR = {
+						has_technology = tech_psionic_theory
+					}
+				}
+			}
+			minerals = 15
+		}
+		upkeep = {
+			trigger = {
+				
+				owner = {
+					OR = {
+						has_technology = tech_psionic_theory
+					}
+				}
+			}
+			energy = 4
+		}
+		produces = {
+			trigger = {
+				exists = owner
+				owner = {
+					OR = {
+						is_fallen_empire = yes
+						has_technology = tech_mine_rare_crystals
+					}
+				}
+			}
+			rare_crystals = 2
+		}
+		produces = {
+			trigger = {
+				exists = owner
+				owner = {
+					OR = {
+						is_fallen_empire = yes
+						has_technology = tech_mine_exotic_gases
+					}
+				}
+			}
+			exotic_gases = 2
+		}
+		produces = {
+			trigger = {
+				exists = owner
+				owner = {
+					OR = {
+						is_fallen_empire = yes
+						has_technology = tech_mine_volatile_motes
+					}
+				}
+			}
+			volatile_motes = 2
+		}
+		produces = {
+			trigger = {
+				exists = owner
+				owner = {
+					OR = {
+						is_fallen_empire = yes
+						has_technology = tech_mine_zro
+					}
+				}
+			}
+			sr_zro = 2
+		}
+	}
+}
+# 有机物合成中心
+building_automated_food_base = {
+	base_buildtime = 360
+	can_build = yes
+	can_demolish = yes
+	planet_limit = 1
+	category = resource
+	building_sets = {
+		farming
+		fallen_empire
+		fallen_empire_farming
+	}
+	potential = {
+		exists = owner
+		OR = {
+			owner = {
+				is_fallen_empire = yes
+			}
+			owner = {
+				has_country_flag = get_forerunner_automation_buildings_tech
+			}
+		}
+	}
+	upgrades = {
+		building_nourishment_center
+	}
+	inline_script = {
+		script = jobs/farmers_add
+		AMOUNT = @fe_jobs
+	}
+	triggered_planet_modifier = {
+		potential = { owner = { has_technology = tech_eco_simulation } }
+		farmer_jobs_bonus_workforce_mult = 0.25
+		job_farmer_automated_workforce_mult = 0.25
+		job_agri_drone_automated_workforce_mult = 0.25
+	}
+	triggered_planet_modifier = {
+		potential = { owner = { has_technology = tech_gene_crops } }
+		farmer_jobs_bonus_workforce_mult = 0.25
+		job_farmer_automated_workforce_mult = 0.25
+		job_agri_drone_automated_workforce_mult = 0.25
+	}
+	triggered_planet_modifier = {
+		potential = { owner = { has_technology = tech_nano_vitality_crops } }
+		farmer_jobs_bonus_workforce_mult = 0.25
+		job_farmer_automated_workforce_mult = 0.25
+		job_agri_drone_automated_workforce_mult = 0.25
+	}
+	triggered_planet_modifier = {
+		potential = {
+			has_building = building_food_processing_facility
+			NOT = { has_building = building_food_processing_center }
+		}
+		farmer_jobs_bonus_workforce_mult = 0.15
+		job_farmer_automated_workforce_mult = 0.15
+		job_agri_drone_automated_workforce_mult = 0.15
+	}
+	triggered_planet_modifier = {
+		potential = { has_building = building_food_processing_center }
+		farmer_jobs_bonus_workforce_mult = 0.25
+		job_farmer_automated_workforce_mult = 0.25
+		job_agri_drone_automated_workforce_mult = 0.25
+	}
+	triggered_planet_modifier = {
+		potential = { owner = { has_technology = tech_psionic_theory } }
+		farmer_jobs_bonus_workforce_mult = 0.25
+		job_farmer_automated_workforce_mult = 0.25
+		job_agri_drone_automated_workforce_mult = 0.25
+	}
+	resources = {
+		category = planet_jobs
+		cost = {
+			minerals = @b2_minerals
+		}
+
+		# 非自由市场
+		produces = {
+			trigger = {
+				
+			}
+			food = 15
+		}
+		upkeep = {
+			trigger = {
+				
+			}
+			energy = 4
+		}
+		produces = {
+			trigger = {
+				
+				owner = { has_technology = tech_eco_simulation }
+			}
+			food = 10
+		}
+		upkeep = {
+			trigger = {
+				
+				owner = { has_technology = tech_eco_simulation }
+			}
+			energy = 3
+		}
+		produces = {
+			trigger = {
+				
+				owner = { has_technology = tech_gene_crops }
+			}
+			food = 10
+		}
+		upkeep = {
+			trigger = {
+				
+				owner = { has_technology = tech_gene_crops }
+			}
+			energy = 3
+		}
+		produces = {
+			trigger = {
+				
+				owner = { has_technology = tech_nano_vitality_crops }
+			}
+			food = 10
+		}
+		upkeep = {
+			trigger = {
+				
+				owner = { has_technology = tech_nano_vitality_crops }
+			}
+			energy = 3
+		}
+		produces = {
+			trigger = {
+				
+				has_building = building_food_processing_facility
+			}
+			food = 10
+		}
+		upkeep = {
+			trigger = {
+				
+				has_building = building_food_processing_facility
+			}
+			energy = 3
+		}
+		produces = {
+			trigger = {
+				
+				has_building = building_food_processing_center
+			}
+			food = 20
+		}
+		upkeep = {
+			trigger = {
+				
+				has_building = building_food_processing_center
+			}
+			energy = 6
+		}
+		produces = {
+			trigger = {
+				
+				owner = {
+					OR = {
+						has_technology = tech_psionic_theory
+					}
+				}
+			}
+			food = 15
+		}
+		upkeep = {
+			trigger = {
+				
+				owner = {
+					OR = {
+						has_technology = tech_psionic_theory
+					}
+				}
+			}
+			energy = 4
+		}
+	}
+}
+# 自动化冶炼厂
+building_automated_alloys_base = {
+	base_buildtime = 360
+	can_build = yes
+	can_demolish = yes
+	planet_limit = 1
+	category = manufacturing
+	building_sets = {
+		industrial
+		foundry
+		fallen_empire
+	}
+	potential = {
+		exists = owner
+		OR = {
+			owner = {
+				is_fallen_empire = yes
+			}
+			owner = {
+				has_country_flag = get_forerunner_automation_buildings_tech
+			}
+		}
+	}
+	upgrades = {
+		building_nano_forge
+	}
+	inline_script = {
+		script = jobs/foundry_add
+		AMOUNT = @fe_jobs
+	}
+	triggered_planet_modifier = {
+		potential = { owner = { has_technology = tech_alloys_1 } }
+		foundry_jobs_bonus_workforce_mult = 0.25
+		job_foundry_automated_workforce_mult = 0.25
+		job_alloy_drone_automated_workforce_mult = 0.25
+	}
+	triggered_planet_modifier = {
+		potential = { owner = { has_technology = tech_alloys_2 } }
+		foundry_jobs_bonus_workforce_mult = 0.25
+		job_foundry_automated_workforce_mult = 0.25
+		job_alloy_drone_automated_workforce_mult = 0.25
+	}
+	triggered_planet_modifier = {
+		potential = {
+			has_building = building_foundry_1
+			NOT = { has_building = building_foundry_2 }
+			NOT = { has_building = building_foundry_3 }
+		}
+		foundry_jobs_bonus_workforce_mult = 0.1
+		job_foundry_automated_workforce_mult = 0.1
+		job_alloy_drone_automated_workforce_mult = 0.1
+	}
+	triggered_planet_modifier = {
+		potential = {
+			has_building = building_foundry_2
+			NOT = { has_building = building_foundry_3 }
+		}
+		foundry_jobs_bonus_workforce_mult = 0.25
+		job_foundry_automated_workforce_mult = 0.25
+		job_alloy_drone_automated_workforce_mult = 0.25
+	}
+	triggered_planet_modifier = {
+		potential = { has_building = building_foundry_3 }
+		foundry_jobs_bonus_workforce_mult = 0.5
+		job_foundry_automated_workforce_mult = 0.5
+		job_alloy_drone_automated_workforce_mult = 0.5
+	}
+	triggered_planet_modifier = {
+		potential = { owner = { has_technology = tech_psionic_theory } }
+		foundry_jobs_bonus_workforce_mult = 0.25
+		job_foundry_automated_workforce_mult = 0.25
+		job_alloy_drone_automated_workforce_mult = 0.25
+	}
+	resources = {
+		category = planet_jobs
+		cost = {
+			minerals = 600
+		}
+		produces = {
+			alloys = 3
+		}
+		upkeep = {
+			trigger = {
+				
+				owner = { is_catalytic_empire = no }
+			}
+			minerals = 3
+			energy = 3
+		}
+		upkeep = {
+			trigger = {
+				
+				owner = { is_catalytic_empire = yes }
+			}
+			food = 4
+			energy = 3
+		}
+		produces = {
+			trigger = {
+				
+				owner = { has_technology = tech_alloys_1 }
+			}
+			alloys = 4
+		}
+		upkeep = {
+			trigger = {
+				
+				owner = {
+					is_catalytic_empire = no
+					has_technology = tech_alloys_1
+				}
+			}
+			minerals = 3
+			energy = 3
+		}
+		upkeep = {
+			trigger = {
+				
+				owner = {
+					is_catalytic_empire = yes
+					has_technology = tech_alloys_1
+				}
+			}
+			food  = 4
+			energy = 3
+		}
+		produces = {
+			trigger = {
+				
+				owner = { has_technology = tech_alloys_2 }
+			}
+			alloys = 5
+		}
+		upkeep = {
+			trigger = {
+				
+				owner = {
+					is_catalytic_empire = no
+					has_technology = tech_alloys_2
+				}
+			}
+			minerals = 3
+			energy = 3
+		}
+		upkeep = {
+			trigger = {
+				
+				owner = {
+					is_catalytic_empire = yes
+					has_technology = tech_alloys_2
+				}
+			}
+			food = 4
+			energy = 3
+		}
+		produces = {
+			trigger = {
+
+				has_building = building_foundry_1
+			}
+			alloys = 4
+		}
+		upkeep = {
+			trigger = {
+
+				has_building = building_foundry_1
+				owner = { is_catalytic_empire = no }
+			}
+			minerals = 3
+			energy = 3
+		}
+		upkeep = {
+			trigger = {
+
+				has_building = building_foundry_1
+				owner = { is_catalytic_empire = yes }
+			}
+			food  = 4
+			energy = 3
+		}
+		produces = {
+			trigger = {
+				
+				has_building = building_foundry_2
+			}
+			alloys = 4
+		}
+		upkeep = {
+			trigger = {
+				
+				has_building = building_foundry_2
+				owner = { is_catalytic_empire = no }
+			}
+			minerals = 3
+			energy = 3
+		}
+		upkeep = {
+			trigger = {
+				
+				has_building = building_foundry_2
+				owner = { is_catalytic_empire = yes }
+			}
+			food  = 4
+			energy = 3
+		}
+		produces = {
+			trigger = {
+				
+				has_building = building_foundry_3
+			}
+			alloys = 10
+		}
+		upkeep = {
+			trigger = {
+				
+				has_building = building_foundry_3
+				owner = { is_catalytic_empire = no  }
+			}
+			minerals = 6
+			energy = 6
+		}
+		upkeep = {
+			trigger = {
+				
+				has_building = building_foundry_3
+				owner = { is_catalytic_empire = yes }
+			}
+			food = 8
+			energy = 6
+		}
+		produces = {
+			trigger = {
+				
+				owner = {
+					OR = {
+						has_technology = tech_psionic_theory
+					}
+				}
+			}
+			alloys = 8
+		}
+		upkeep = {
+			trigger = {
+				
+				owner = {
+					is_catalytic_empire = no
+					OR = {
+						has_technology = tech_psionic_theory
+					}
+				}
+			}
+			minerals = 4
+		}
+		upkeep = {
+			trigger = {
+				
+				owner = {
+					is_catalytic_empire = yes
+					OR = {
+						has_technology = tech_psionic_theory
+					}
+				}
+			}
+			food = 6
+		}
+	}
+}
+# 自动化工坊
+building_automated_consumer_goods_base = {
+	base_buildtime = 360
+	can_build = yes
+	can_demolish = yes
+	planet_limit = 1
+	category = manufacturing
+	building_sets = {
+		industrial
+		factory
+		fallen_empire
+	}
+	potential = {
+		exists = owner
+		OR = {
+			owner = {
+				is_gestalt = no
+				is_fallen_empire = yes
+			}
+			owner = {
+				has_country_flag = get_forerunner_automation_buildings_tech
+			}
+		}
+	}
+	inline_script = {
+		script = jobs/factory_add
+		AMOUNT = @fe_jobs
+	}
+	triggered_planet_modifier = {
+		potential = { owner = { has_technology = tech_luxuries_1 } }
+		artisan_jobs_bonus_workforce_mult = 0.25
+		job_artisan_automated_workforce_mult = 0.25
+		job_artisan_drone_automated_workforce_mult = 0.25
+	}
+	triggered_planet_modifier = {
+		potential = { owner = { has_technology = tech_luxuries_2 } }
+		artisan_jobs_bonus_workforce_mult = 0.25
+		job_artisan_automated_workforce_mult = 0.25
+		job_artisan_drone_automated_workforce_mult = 0.25
+	}
+	triggered_planet_modifier = {
+		potential = {
+			has_building = building_factory_1
+			NOT = { has_building = building_factory_2 }
+			NOT = { has_building = building_factory_3 }
+		}
+		artisan_jobs_bonus_workforce_mult = 0.1
+		job_artisan_automated_workforce_mult = 0.1
+		job_artisan_drone_automated_workforce_mult = 0.1
+	}
+	triggered_planet_modifier = {
+		potential = {
+			has_building = building_factory_2
+			NOT = { has_building = building_factory_3 }
+		}
+		artisan_jobs_bonus_workforce_mult = 0.25
+		job_artisan_automated_workforce_mult = 0.25
+		job_artisan_drone_automated_workforce_mult = 0.25
+	}
+	triggered_planet_modifier = {
+		potential = { has_building = building_factory_3 }
+		artisan_jobs_bonus_workforce_mult = 0.5
+		job_artisan_automated_workforce_mult = 0.5
+		job_artisan_drone_automated_workforce_mult = 0.5
+	}
+	triggered_planet_modifier = {
+		potential = { owner = { has_technology = tech_psionic_theory } }
+		artisan_jobs_bonus_workforce_mult = 0.25
+		job_artisan_automated_workforce_mult = 0.25
+		job_artisan_drone_automated_workforce_mult = 0.25
+	}
+	resources = {
+		category = planet_jobs
+		cost = {
+			minerals = 600
+		}
+
+		# 非自由市场
+		produces = {
+			trigger = {
+			}
+			consumer_goods = 5
+		}
+		upkeep = {
+			trigger = {
+			}
+			minerals = 3
+			energy = 3
+		}
+		produces = {
+			trigger = {
+				owner = { has_technology = tech_luxuries_1 }
+			}
+			consumer_goods = 5
+		}
+		upkeep = {
+			trigger = {
+				owner = { has_technology = tech_luxuries_1 }
+			}
+			minerals = 3
+			energy = 3
+		}
+		produces = {
+			trigger = {
+				owner = { has_technology = tech_luxuries_2 }
+			}
+			consumer_goods = 5
+		}
+		upkeep = {
+			trigger = {
+				owner = { has_technology = tech_luxuries_2 }
+			}
+			minerals = 3
+			energy = 3
+		}
+		produces = {
+			trigger = {
+				has_building = building_factory_2
+			}
+			consumer_goods = 5
+		}
+		upkeep = {
+			trigger = {
+				has_building = building_factory_2
+			}
+			minerals = 3
+			energy = 3
+		}
+		produces = {
+			trigger = {
+				has_building = building_factory_3
+			}
+			consumer_goods = 10
+		}
+		upkeep = {
+			trigger = {
+				has_building = building_factory_3
+			}
+			minerals = 6
+			energy = 6
+		}
+		produces = {
+			trigger = {
+				owner = {
+					OR = {
+						has_technology = tech_psionic_theory
+					}
+				}
+			}
+			consumer_goods = 10
+		}
+		upkeep = {
+			trigger = {
+				owner = {
+					OR = {
+						has_technology = tech_psionic_theory
+					}
+				}
+			}
+			minerals = 3
+		}
+	}
+}

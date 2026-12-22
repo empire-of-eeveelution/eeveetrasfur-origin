@@ -1,0 +1,9 @@
+﻿l_english:
+ ui_faction_header:0 "Lost History"
+ EOE_transfur_test.1.name:0 "$ui_faction_header$"
+ EOE_transfur_test.1.desc:0 " "
+ ui_faction_text1:0 "So we move lost through,"
+ ui_faction_text2:0 "The gray no man's land."
+ ui_faction_text3:0 "Maybe none of us will return"
+ ui_faction_text4:0 "Back in homeland."
+ EOE_transfur_test.1.a:0 "Greatness is a curse, built upon the dead."

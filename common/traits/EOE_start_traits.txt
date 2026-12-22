@@ -1,0 +1,27 @@
+trait_transfur_eevee = {
+	cost = 0
+	icon = "gfx/interface/icons/traits/trait_EOE_Inheritors.png"
+
+	opposites = { trait_nonadaptive trait_EOE_Inheritors }
+	improves_leaders = yes
+	initial = yes
+	randomized = no
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+	allowed_archetypes = { BIOLOGICAL }
+	species_class = { Eeveelutions }
+
+	modifier = {
+		pop_environment_tolerance = 0.15
+		army_health = 0.25
+		army_disengage_chance_mult = 0.35
+	}
+	custom_tooltip_with_modifiers = trait_transfur_eevee_effect_tt
+}

@@ -1,0 +1,657 @@
+namespace = forerunner_event
+country_event = {		#开启同化伊布事件链
+	id = forerunner_event.1
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+	OR = { 
+		has_origin = origin_transfur_eevee
+		}
+	}
+	immediate = {
+		country_event = { id = forerunner_event.2 days = 180 }
+	}
+}
+country_event = {		#母星盾世界暗面
+	id = forerunner_event.2
+	title = forerunner_event.2.name
+	desc = forerunner_event.2.desc
+	picture = GFX_evt_archaeological_dig
+	location = from
+	is_triggered_only = yes
+	trigger = {
+	OR = { 
+		has_origin = origin_transfur_eevee
+		}
+	}
+	immediate = {
+		random_planet_within_border = {
+			limit = {
+				is_planet_class = pc_halo_shield_world
+			}
+		save_global_event_target_as = forerunner_archaeological
+		}
+	}
+	option = {
+			name = forerunner_event.2.a
+			event_target:forerunner_archaeological = {
+				create_archaeological_site = forerunner_shieldworld_core
+			}
+		}
+}
+fleet_event = {
+		id = forerunner_event.10
+		title = "forerunner_event.10.name"
+		desc = "forerunner_event.10.desc"
+		picture = GFX_inner_forerunner_shield_world
+		show_sound = event_door_opening
+		
+		archaeology = yes
+	
+		is_triggered_only = yes
+		
+		immediate = {
+			from = { set_site_progress_locked = yes }
+		}
+	
+		after = { 
+			from = { set_site_progress_locked = no } 
+		}
+		
+		option = {
+			name = forerunner_event.10.a
+			small_artifact_reward = yes
+		}
+	}
+fleet_event = {
+		id = forerunner_event.11
+		title = "forerunner_event.11.name"
+		desc = "forerunner_event.11.desc"
+		picture = GFX_forerunner_sentine_base
+		show_sound = event_door_opening
+		
+		archaeology = yes
+	
+		is_triggered_only = yes
+		
+		immediate = {
+			from = { set_site_progress_locked = yes }
+		}
+	
+		after = { 
+			from = { set_site_progress_locked = no } 
+		}
+		
+		option = {
+			name = forerunner_event.11.a
+			small_artifact_reward = yes
+		}
+	}
+fleet_event = {
+		id = forerunner_event.12
+		title = "forerunner_event.12.name"
+		desc = "forerunner_event.12.desc"
+		picture = GFX_evt_EOE_acient_facilities
+		show_sound = event_door_opening
+		
+		archaeology = yes
+	
+		is_triggered_only = yes
+		
+		immediate = {
+			from = { set_site_progress_locked = yes }
+		}
+	
+		after = { 
+			from = { set_site_progress_locked = no } 
+		}
+		
+		option = {
+			name = forerunner_event.12.a
+			small_artifact_reward = yes
+		}
+	}
+fleet_event = {
+		id = forerunner_event.14
+		title = "forerunner_event.14.name"
+		desc = "forerunner_event.14.desc"
+		picture = GFX_forerunner_hub
+		show_sound = event_door_opening
+		
+		archaeology = yes
+	
+		is_triggered_only = yes
+		
+		immediate = {
+			from = { set_site_progress_locked = yes }
+		}
+	
+		after = { 
+			from = { set_site_progress_locked = no } 
+			this.owner = { country_event = { id = forerunner_event.15 days = 1800 } }
+		}
+		
+		option = {
+			name = forerunner_event.14.a
+			small_artifact_reward = yes
+			hidden_effect = {
+				ROOT.OWNER = {
+					set_country_flag = get_forerunner_automation_buildings_tech
+				}
+			}
+		}
+	}
+country_event = {		#被生态毁灭的星球
+	id = forerunner_event.15
+	title = forerunner_event.15.name
+	desc = forerunner_event.15.desc
+	picture = GFX_evt_archaeological_dig
+	location = from
+	is_triggered_only = yes
+	trigger = {
+	OR = { 
+		has_origin = origin_transfur_eevee
+		}
+	}
+	immediate = {
+			random_planet_within_border = {
+				limit = {
+					is_planet_class = pc_barren
+				}
+				save_event_target_as = forerunner_archaeological_barren
+		}
+		}
+	option = {
+			name = forerunner_event.15.a
+			event_target:forerunner_archaeological_barren = {
+				create_archaeological_site = forerunner_genetic_laboratory
+			}
+		}
+}
+fleet_event = {
+		id = forerunner_event.16
+		title = "forerunner_event.16.name"
+		desc = "forerunner_event.16.desc"
+		picture = GFX_evt_EOE_reactor
+		show_sound = event_door_opening
+		
+		archaeology = yes
+	
+		is_triggered_only = yes
+		
+		immediate = {
+			from = { set_site_progress_locked = yes }
+		}
+	
+		after = { 
+			from = { set_site_progress_locked = no } 
+		}
+		
+		option = {
+			name = forerunner_event.16.a
+			small_artifact_reward = yes
+		}
+	}
+fleet_event = {
+		id = forerunner_event.17
+		title = "forerunner_event.17.name"
+		desc = "forerunner_event.17.desc"
+		picture = GFX_inner_forerunner_shield_world
+		show_sound = event_door_opening
+		
+		archaeology = yes
+	
+		is_triggered_only = yes
+		
+		immediate = {
+			from = { set_site_progress_locked = yes }
+		}
+	
+		after = { 
+			from = { set_site_progress_locked = no } 
+		}
+		
+		option = {
+			name = forerunner_event.17.a
+			small_artifact_reward = yes
+		}
+	}
+fleet_event = {
+		id = forerunner_event.18
+		title = "forerunner_event.18.name"
+		desc = "forerunner_event.18.desc"
+		picture = GFX_evt_EOE_Dimension_Ark_2
+		show_sound = event_door_opening
+		
+		archaeology = yes
+	
+		is_triggered_only = yes
+		
+		immediate = {
+			from = { set_site_progress_locked = yes }
+		}
+	
+		after = { 
+			from = { set_site_progress_locked = no } 
+			this.owner = { country_event = { id = EOE_leader.1 } }
+			this.owner = { country_event = { id = forerunner_event.114 days = 1799 } }
+		}
+		
+		option = {
+			name = forerunner_event.18.a
+			small_artifact_reward = yes
+		}
+	}
+country_event = {		
+	id = forerunner_event.114
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+	OR = { 
+		has_origin = origin_transfur_eevee
+		}
+	}
+	immediate = {
+		random_planet_within_border = {
+				limit = {
+					OR = {
+						is_planet_class = pc_barren
+						is_planet_class = pc_barren_cold
+						is_planet_class = pc_frozen 
+						is_planet_class = pc_toxic     
+						is_planet_class = pc_molten
+						is_planet_class = pc_gas_giant
+					}
+				}
+				save_global_event_target_as = forerunner_archaeological_neural_network_lab
+		}
+		event_target:forerunner_archaeological_neural_network_lab = {
+			create_archaeological_site = forerunner_neural_network_lab
+		}
+		country_event = { id = forerunner_event.115 days = 1 }
+	}
+}
+country_event = {		
+	id = forerunner_event.115
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+	OR = { 
+		has_origin = origin_transfur_eevee
+		}
+	}
+	immediate = {
+		event_target:forerunner_archaeological_neural_network_lab = {
+			create_archaeological_site = forerunner_neural_network_lab
+		}
+		country_event = { id = forerunner_event.19 }
+	}
+}
+country_event = {		#神经网络研究中心
+	id = forerunner_event.19
+	title = forerunner_event.19.name
+	desc = forerunner_event.19.desc
+	diplomatic = yes
+	is_triggered_only = yes
+	trigger = {
+	OR = { 
+		has_origin = origin_transfur_eevee
+		}
+	}
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOE081
+	}
+	option = {
+			name = forerunner_event.19.a
+		}
+}
+fleet_event = {			#进入实验室
+		id = forerunner_event.20
+		title = "forerunner_event.20.name"
+		desc = "forerunner_event.20.desc"
+		picture = GFX_forerunner_neural_network_lab
+		show_sound = event_door_opening
+		
+		archaeology = yes
+	
+		is_triggered_only = yes
+		
+		immediate = {
+			from = { set_site_progress_locked = yes }
+		}
+	
+		after = { 
+			from = { set_site_progress_locked = no } 
+		}
+		
+		option = {
+			name = forerunner_event.20.a
+			small_artifact_reward = yes
+		}
+	}
+fleet_event = {			#初步解密结果
+		id = forerunner_event.21
+		title = "forerunner_event.21.name"
+		desc = "forerunner_event.21.desc"
+		picture = GFX_forerunner_recombine
+		show_sound = event_door_opening
+		
+		archaeology = yes
+	
+		is_triggered_only = yes
+		
+		immediate = {
+			from = { set_site_progress_locked = yes }
+		}
+	
+		after = { 
+			from = { set_site_progress_locked = no } 
+		}
+		
+		option = {
+			name = forerunner_event.21.a
+			small_artifact_reward = yes
+		}
+	}
+fleet_event = {			#神经图谱扫描仪
+		id = forerunner_event.22
+		title = "forerunner_event.22.name"
+		desc = "forerunner_event.22.desc"
+		picture = GFX_forerunner_scanner
+		show_sound = event_door_opening
+		
+		archaeology = yes
+	
+		is_triggered_only = yes
+		
+		immediate = {
+			from = { set_site_progress_locked = yes }
+		}
+	
+		after = { 
+			from = { set_site_progress_locked = no } 
+			this.owner = { country_event = { id = forerunner_event.23 } }	#Elena的想法
+		}
+		
+		option = {
+			name = forerunner_event.22.a
+			small_artifact_reward = yes
+		}
+	}
+country_event = {		#Elena的灵感
+	id = forerunner_event.23
+	title = "forerunner_event.23.name"
+	desc = "forerunner_event.23.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOE081
+	}
+	option = {
+		name = forerunner_event.23.a
+		country_event = { id = EOE_leader.4 days = 180 } 
+	}
+}
+country_event = {		#隐藏的先行者星系
+	id = forerunner_event.24
+	title = forerunner_event.24.name
+	desc = forerunner_event.24.desc
+	picture = GFX_evt_archaeological_dig
+	location = from
+	is_triggered_only = yes
+	trigger = {
+	OR = { 
+		has_origin = origin_transfur_eevee
+		}
+	}
+	immediate = {
+		remove_country_flag = EOE_adv_busy
+		remove_country_flag = EOE_adv_busy_locate
+		random_system_within_border = {
+			save_event_target_as = forerunner_hidden_mark
+		}
+	}
+	option = {
+			name = forerunner_event.24.a
+			event_target:forerunner_hidden_mark = {
+				spawn_system = {
+				min_distance = 10
+				max_distance = 30
+				max_jumps = 1
+				initializer = "forerunner_ringworld_system"
+			}
+			}
+		}
+}
+fleet_event = {			#
+		id = forerunner_event.25
+		title = "forerunner_event.25.name"
+		desc = "forerunner_event.25.desc"
+		picture = GFX_forerunner_requiem
+		show_sound = event_door_opening
+		
+		archaeology = yes
+	
+		is_triggered_only = yes
+		
+		immediate = {
+			from = { set_site_progress_locked = yes }
+		}
+	
+		after = { 
+			from = { set_site_progress_locked = no } 
+		}
+		
+		option = {
+			name = forerunner_event.25.a
+			small_artifact_reward = yes
+		}
+	}
+fleet_event = {			#
+		id = forerunner_event.26
+		title = "forerunner_event.26.name"
+		desc = "forerunner_event.26.desc"
+		picture = GFX_no_video_feed
+		show_sound = event_door_opening
+		
+		archaeology = yes
+	
+		is_triggered_only = yes
+		
+		immediate = {
+			from = { set_site_progress_locked = yes }
+		}
+	
+		after = { 
+			from = { set_site_progress_locked = no } 
+		}
+		
+		option = {
+			name = forerunner_event.26.a
+			small_artifact_reward = yes
+		}
+	}
+fleet_event = {			#
+		id = forerunner_event.27
+		title = "forerunner_event.27.name"
+		desc = "forerunner_event.27.desc"
+		picture = GFX_no_video_feed
+		show_sound = event_door_opening
+		
+		archaeology = yes
+	
+		is_triggered_only = yes
+		
+		immediate = {
+			from = { set_site_progress_locked = yes }
+		}
+	
+		after = { 
+			from = { set_site_progress_locked = no } 
+			this.owner = { country_event = { id = forerunner_event.28 } }
+		}
+		
+		option = {
+			name = forerunner_event.27.a
+			small_artifact_reward = yes
+		}
+	}
+country_event = {		#Elena的警告
+	id = forerunner_event.28
+	title = "forerunner_event.28.name"
+	desc = "forerunner_event.28.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOE081
+	}
+	option = {
+		name = forerunner_event.28.a
+		country_event = { id = forerunner_event.29 } 
+	}
+}
+country_event = {		#宣教士の骚话
+	id = forerunner_event.29
+	title = "forerunner_event.29.name"
+	desc = "forerunner_event.29.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = Test114_room
+		portrait = Forerunner
+	}
+	option = {
+		name = forerunner_event.29.a
+		country_event = { id = forerunner_event.30 days = 5 } 
+	}
+}
+country_event = {		#宣教士攻击母星
+	id = forerunner_event.30
+	title = forerunner_event.30.name
+	desc = forerunner_event.30.desc
+	picture = GFX_didact_attack
+	location = from
+	is_triggered_only = yes
+	trigger = {
+	OR = { 
+		has_origin = origin_transfur_eevee
+		}
+	}
+	immediate = {
+		create_country = {
+			name = "Forerunner_Didact"
+			type = EOE_Forerunner
+			flag = {
+					icon = {
+						category = forerunner
+						file = "didact.dds"
+					}
+					background = {
+						category = "backgrounds"
+						file = "v.dds"
+					}
+					colors = {
+						"blue"
+						"blue"
+						"null"
+						"null"
+					}
+				}
+            effect = {
+                set_country_flag = Forerunner_Didact
+                save_global_event_target_as = Forerunner_Didact
+            }
+		}
+		establish_communications_no_message = event_target:Forerunner_Didact
+		create_species = {
+		name = "NAME_Forerunner"
+		class = Othermons
+		portrait = Forerunner
+		traits = {
+			trait = trait_pc_nuked_preference
+			}
+		}
+		event_target:Forerunner_Didact = {
+			create_leader = {
+				name = Forerunner_Didact_leader
+				species = last_created_species
+				gender = male
+				class = admiral
+				skill = 50
+				set_age = 103514
+				traits = {
+					trait = trait_ruler_military_pioneer
+					trait = trait_didact
+				}
+			}
+		}
+		last_created_leader = {
+				set_gender = male
+				change_leader_portrait = Forerunner
+				save_global_event_target_as = EOE_didact
+			}
+		event_target:forerunner_archaeological = {
+			random_owned_pop_group = {
+				kill_pop_group = {
+					pop_group = this
+					amount = 1
+				}
+			}
+			create_fleet = {
+			name = "NAME_Forerunner_Keyship_Fleet"
+			effect = {
+				set_owner = event_target:Forerunner_Didact
+
+				create_ship = { name = "NAME_Forerunner_keyship" design = "NAME_forerunner_keyship" prefix = no }
+
+				set_location = { target = prev distance = 10 angle = random }
+				set_fleet_stance = aggressive
+				set_aggro_range_measure_from = self
+				set_aggro_range = 500
+				assign_leader = last_created_leader
+				set_fleet_flag = Didact_keyship
+				save_global_event_target_as = Forerunner_Keyship_Fleet
+			}
+			settings = { 
+				can_upgrade = no 
+				uses_naval_capacity = no
+				can_change_leader = no
+				can_change_composition = no
+				can_disband = no
+				spawn_debris = no
+				ai_ignore_strength = yes
+			}
+		}
+	}
+		last_created_ship = {
+			set_disabled = yes
+			save_global_event_target_as = Forerunner_keyship
+		}
+		set_country_flag = fighting_with_didact
+		country_event = { id = didactevent.31 days = 30 }
+	}
+	option = {
+		name = forerunner_event.30.a
+		country_event = { id = didactevent.32 days = 5}
+	}
+}
+country_event = {		#hezi提醒逆向研究
+	id = forerunner_event.31
+	title = "forerunner_event.31.name"
+	desc = "forerunner_event.31.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	option = {
+		name = forerunner_event.31.a
+		set_country_flag = can_research_forerunner_hardlight_cannon
+		set_country_flag = can_research_forerunner_computer
+		set_country_flag = can_research_forerunner_thruster
+	}
+}

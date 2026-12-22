@@ -1,0 +1,428 @@
+namespace = EOE_phase3_prog
+
+# ============================================================================
+# 液化同化扩展 · Phase 3 双轨 5 阶开启仪式与阶段突破叙事事件链
+#
+# 一、激进线「生物洪流（Bio-Flood）」：
+#   - EOE_phase3_prog.10 ：Lv1 开启仪式（启动事件链 + 派发 SP1）
+#   - EOE_phase3_prog.15 ：SP1 完工（Lv2 突破条件就绪）
+#   - EOE_phase3_prog.20 ：Lv2 升阶叙事（派发 SP2）
+#   - EOE_phase3_prog.25 ：SP2 完工（Lv3 突破条件就绪）
+#   - EOE_phase3_prog.30 ：Lv3 升阶叙事（流态基因吞噬解锁 + 派发 SP3）
+#   - EOE_phase3_prog.35 ：SP3 完工（Lv4 突破条件就绪）
+#   - EOE_phase3_prog.40 ：Lv4 升阶叙事（星海归流阵列筹备 + 派发 SP4）
+#   - EOE_phase3_prog.45 ：SP4 完工（Lv5 终末临界就绪）
+#   （Lv5 终末宣告由 EOE_trigger_bio_flood_crisis_final_war -> EOE_liquefaction.50 承接）
+#
+# 二、温和线「万物衣钵（Mantle Reclaimer）」：
+#   - EOE_phase3_prog.110：Lv1 开启仪式（启动事件链 + 派发 SP1）
+#   - EOE_phase3_prog.115：SP1 完工（Lv2 突破条件就绪）
+#   - EOE_phase3_prog.120：Lv2 升阶叙事（迅袭级解锁 + 派发 SP2）
+#   - EOE_phase3_prog.125：SP2 完工（Lv3 突破条件就绪）
+#   - EOE_phase3_prog.130：Lv3 升阶叙事（共鸣基因编织 + 盾世界 + 旅居者级 + 派发 SP3）
+#   - EOE_phase3_prog.135：SP3 完工（Lv4 突破条件就绪）
+#   - EOE_phase3_prog.140：Lv4 升阶叙事（堡垒级 + 方舟阶段 1~4 + 派发 SP4）
+#   - EOE_phase3_prog.145：SP4 完工（Lv5 永恒衣钵就绪）
+#   - EOE_phase3_prog.150：Lv5 永恒衣钵加冕叙事（方舟终极启封 + 衣钵临世号旗舰）
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# 一、激进线「生物洪流」Lv1 → Lv5 突破链
+# ----------------------------------------------------------------------------
+
+# Lv1 开启仪式：初潮涌动
+country_event = {
+	id = EOE_phase3_prog.10
+	title = "EOE_phase3_prog.10.name"
+	desc = "EOE_phase3_prog.10.desc"
+	picture = GFX_evt_genetic_modification
+	show_sound = event_announcement
+	event_chain = EOE_bio_flood_chain
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = EOE_bio_flood_prog_1_fired }
+	}
+
+	immediate = {
+		set_country_flag = EOE_bio_flood_prog_1_fired
+		begin_event_chain = {
+			event_chain = EOE_bio_flood_chain
+			target = root
+		}
+		add_event_chain_counter = {
+			event_chain = "EOE_bio_flood_chain"
+			counter = "EOE_bio_flood_level_reached"
+			amount = 1
+		}
+	}
+
+	option = {
+		name = "EOE_phase3_prog.10.a"
+		custom_tooltip = "EOE_phase3_prog.10.a.tt"
+		enable_special_project = {
+			name = "EOE_BIO_FLOOD_SP_1"
+			owner = root
+		}
+	}
+}
+
+# SP1 完成：暗流渗透编码就绪
+country_event = {
+	id = EOE_phase3_prog.15
+	title = "EOE_phase3_prog.15.name"
+	desc = "EOE_phase3_prog.15.desc"
+	picture = GFX_evt_genetic_modification
+	show_sound = event_announcement
+	event_chain = EOE_bio_flood_chain
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_phase3_prog.15.a"
+		custom_tooltip = "can_advance_crisis_progression"
+	}
+}
+
+# Lv2 升阶：暗流渗透
+country_event = {
+	id = EOE_phase3_prog.20
+	title = "EOE_phase3_prog.20.name"
+	desc = "EOE_phase3_prog.20.desc"
+	picture = GFX_evt_fleet_from_surface
+	show_sound = event_announcement
+	event_chain = EOE_bio_flood_chain
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = EOE_bio_flood_prog_2_fired }
+	}
+
+	immediate = {
+		set_country_flag = EOE_bio_flood_prog_2_fired
+	}
+
+	option = {
+		name = "EOE_phase3_prog.20.a"
+		custom_tooltip = "EOE_phase3_prog.20.a.tt"
+		enable_special_project = {
+			name = "EOE_BIO_FLOOD_SP_2"
+			owner = root
+		}
+	}
+}
+
+# SP2 完成：流态吞噬解封就绪
+country_event = {
+	id = EOE_phase3_prog.25
+	title = "EOE_phase3_prog.25.name"
+	desc = "EOE_phase3_prog.25.desc"
+	picture = GFX_evt_genetic_modification
+	show_sound = event_announcement
+	event_chain = EOE_bio_flood_chain
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_phase3_prog.25.a"
+		custom_tooltip = "can_advance_crisis_progression"
+	}
+}
+
+# Lv3 升阶：演化猎食
+country_event = {
+	id = EOE_phase3_prog.30
+	title = "EOE_phase3_prog.30.name"
+	desc = "EOE_phase3_prog.30.desc"
+	picture = GFX_evt_genetic_modification
+	show_sound = event_announcement
+	event_chain = EOE_bio_flood_chain
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = EOE_bio_flood_prog_3_fired }
+	}
+
+	immediate = {
+		set_country_flag = EOE_bio_flood_prog_3_fired
+	}
+
+	option = {
+		name = "EOE_phase3_prog.30.a"
+		custom_tooltip = "EOE_phase3_prog.30.a.tt"
+		enable_special_project = {
+			name = "EOE_BIO_FLOOD_SP_3"
+			owner = root
+		}
+	}
+}
+
+# SP3 完成：星海归流阵列解析就绪
+country_event = {
+	id = EOE_phase3_prog.35
+	title = "EOE_phase3_prog.35.name"
+	desc = "EOE_phase3_prog.35.desc"
+	picture = GFX_evt_megastructure_construction
+	show_sound = event_announcement
+	event_chain = EOE_bio_flood_chain
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_phase3_prog.35.a"
+		custom_tooltip = "can_advance_crisis_progression"
+	}
+}
+
+# Lv4 升阶：星海归流
+country_event = {
+	id = EOE_phase3_prog.40
+	title = "EOE_phase3_prog.40.name"
+	desc = "EOE_phase3_prog.40.desc"
+	picture = GFX_evt_crisis_declared
+	show_sound = event_announcement
+	event_chain = EOE_bio_flood_chain
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = EOE_bio_flood_prog_4_fired }
+	}
+
+	immediate = {
+		set_country_flag = EOE_bio_flood_prog_4_fired
+	}
+
+	option = {
+		name = "EOE_phase3_prog.40.a"
+		custom_tooltip = "EOE_phase3_prog.40.a.tt"
+		enable_special_project = {
+			name = "EOE_BIO_FLOOD_SP_4"
+			owner = root
+		}
+	}
+}
+
+# SP4 完成：终末洪流临界就绪
+country_event = {
+	id = EOE_phase3_prog.45
+	title = "EOE_phase3_prog.45.name"
+	desc = "EOE_phase3_prog.45.desc"
+	picture = GFX_evt_crisis_declared
+	show_sound = event_announcement
+	event_chain = EOE_bio_flood_chain
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_phase3_prog.45.a"
+		custom_tooltip = "can_advance_crisis_progression"
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 二、温和线「万物衣钵」Lv1 → Lv5 突破链
+# ----------------------------------------------------------------------------
+
+# Lv1 开启仪式：归复初曙
+country_event = {
+	id = EOE_phase3_prog.110
+	title = "EOE_phase3_prog.110.name"
+	desc = "EOE_phase3_prog.110.desc"
+	picture = GFX_evt_society_research
+	show_sound = event_announcement
+	event_chain = EOE_mantle_reclaimer_chain
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = EOE_mantle_prog_1_fired }
+	}
+
+	immediate = {
+		set_country_flag = EOE_mantle_prog_1_fired
+		begin_event_chain = {
+			event_chain = EOE_mantle_reclaimer_chain
+			target = root
+		}
+		add_event_chain_counter = {
+			event_chain = "EOE_mantle_reclaimer_chain"
+			counter = "EOE_mantle_level_reached"
+			amount = 1
+		}
+	}
+
+	option = {
+		name = "EOE_phase3_prog.110.a"
+		custom_tooltip = "EOE_phase3_prog.110.a.tt"
+		enable_special_project = {
+			name = "EOE_MANTLE_SP_1"
+			owner = root
+		}
+	}
+}
+
+# SP1 完成：万灵共济谐振协议就绪
+country_event = {
+	id = EOE_phase3_prog.115
+	title = "EOE_phase3_prog.115.name"
+	desc = "EOE_phase3_prog.115.desc"
+	picture = GFX_evt_society_research
+	show_sound = event_announcement
+	event_chain = EOE_mantle_reclaimer_chain
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_phase3_prog.115.a"
+		custom_tooltip = "can_advance_crisis_progression"
+	}
+}
+
+# Lv2 升阶：万灵共济
+country_event = {
+	id = EOE_phase3_prog.120
+	title = "EOE_phase3_prog.120.name"
+	desc = "EOE_phase3_prog.120.desc"
+	picture = GFX_evt_ship_in_orbit
+	show_sound = event_announcement
+	event_chain = EOE_mantle_reclaimer_chain
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = EOE_mantle_prog_2_fired }
+	}
+
+	immediate = {
+		set_country_flag = EOE_mantle_prog_2_fired
+	}
+
+	option = {
+		name = "EOE_phase3_prog.120.a"
+		custom_tooltip = "EOE_phase3_prog.120.a.tt"
+		enable_special_project = {
+			name = "EOE_MANTLE_SP_2"
+			owner = root
+		}
+	}
+}
+
+# SP2 完成：共鸣基因编织矩阵就绪
+country_event = {
+	id = EOE_phase3_prog.125
+	title = "EOE_phase3_prog.125.name"
+	desc = "EOE_phase3_prog.125.desc"
+	picture = GFX_evt_society_research
+	show_sound = event_announcement
+	event_chain = EOE_mantle_reclaimer_chain
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_phase3_prog.125.a"
+		custom_tooltip = "can_advance_crisis_progression"
+	}
+}
+
+# Lv3 升阶：万灵礼赞
+country_event = {
+	id = EOE_phase3_prog.130
+	title = "EOE_phase3_prog.130.name"
+	desc = "EOE_phase3_prog.130.desc"
+	picture = GFX_evt_ringworld
+	show_sound = event_announcement
+	event_chain = EOE_mantle_reclaimer_chain
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = EOE_mantle_prog_3_fired }
+	}
+
+	immediate = {
+		set_country_flag = EOE_mantle_prog_3_fired
+	}
+
+	option = {
+		name = "EOE_phase3_prog.130.a"
+		custom_tooltip = "EOE_phase3_prog.130.a.tt"
+		enable_special_project = {
+			name = "EOE_MANTLE_SP_3"
+			owner = root
+		}
+	}
+}
+
+# SP3 完成：零号方舟铸造蓝图就绪
+country_event = {
+	id = EOE_phase3_prog.135
+	title = "EOE_phase3_prog.135.name"
+	desc = "EOE_phase3_prog.135.desc"
+	picture = GFX_evt_megastructure_construction
+	show_sound = event_announcement
+	event_chain = EOE_mantle_reclaimer_chain
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_phase3_prog.135.a"
+		custom_tooltip = "can_advance_crisis_progression"
+	}
+}
+
+# Lv4 升阶：守护者壁垒
+country_event = {
+	id = EOE_phase3_prog.140
+	title = "EOE_phase3_prog.140.name"
+	desc = "EOE_phase3_prog.140.desc"
+	picture = GFX_evt_megastructure_construction
+	show_sound = event_announcement
+	event_chain = EOE_mantle_reclaimer_chain
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = EOE_mantle_prog_4_fired }
+	}
+
+	immediate = {
+		set_country_flag = EOE_mantle_prog_4_fired
+	}
+
+	option = {
+		name = "EOE_phase3_prog.140.a"
+		custom_tooltip = "EOE_phase3_prog.140.a.tt"
+		enable_special_project = {
+			name = "EOE_MANTLE_SP_4"
+			owner = root
+		}
+	}
+}
+
+# SP4 完成：永恒衣钵加冕协议就绪
+country_event = {
+	id = EOE_phase3_prog.145
+	title = "EOE_phase3_prog.145.name"
+	desc = "EOE_phase3_prog.145.desc"
+	picture = GFX_evt_ringworld
+	show_sound = event_announcement
+	event_chain = EOE_mantle_reclaimer_chain
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_phase3_prog.145.a"
+		custom_tooltip = "can_advance_crisis_progression"
+	}
+}
+
+# Lv5 升阶加冕：永恒衣钵（方舟终极启封 + 衣钵临世号旗舰）
+country_event = {
+	id = EOE_phase3_prog.150
+	title = "EOE_phase3_prog.150.name"
+	desc = "EOE_phase3_prog.150.desc"
+	picture = GFX_evt_ringworld
+	show_sound = event_announcement
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = EOE_mantle_prog_5_fired }
+	}
+
+	immediate = {
+		set_country_flag = EOE_mantle_prog_5_fired
+	}
+
+	option = {
+		name = "EOE_phase3_prog.150.a"
+		custom_tooltip = "EOE_phase3_prog.150.a.tt"
+	}
+}

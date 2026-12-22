@@ -1,0 +1,109 @@
+objectTypes = {
+	pdxmesh = {
+		name = "EOE_forerunner_ark_stage_0_mesh"
+		file = "gfx/models/ships/EOE_forerunner_ark/EOE_forerunner_ark_stage_0.mesh"
+		scale = 1.0
+
+		meshsettings = {
+			name = "EOE_ark_modelShape"
+			index = 0
+			texture_diffuse = "EOE_ark_metal_diff.dds"
+			texture_normal = "EOE_ark_metal_norm.dds"
+			texture_specular = "EOE_ark_metal_spec.dds"
+			shader = "PdxMeshTerra"
+		}
+	}
+
+	pdxmesh = {
+		name = "EOE_forerunner_ark_stage_1_mesh"
+		file = "gfx/models/ships/EOE_forerunner_ark/EOE_forerunner_ark_stage_1.mesh"
+		scale = 1.0
+
+		meshsettings = {
+			name = "EOE_ark_modelShape"
+			index = 0
+			texture_diffuse = "EOE_ark_metal_diff.dds"
+			texture_normal = "EOE_ark_metal_norm.dds"
+			texture_specular = "EOE_ark_metal_spec.dds"
+			shader = "PdxMeshTerra"
+		}
+	}
+
+	pdxmesh = {
+		name = "EOE_forerunner_ark_stage_2_mesh"
+		file = "gfx/models/ships/EOE_forerunner_ark/EOE_forerunner_ark_stage_2.mesh"
+		scale = 1.0
+
+		meshsettings = {
+			name = "EOE_ark_modelShape"
+			index = 0
+			texture_diffuse = "EOE_ark_metal_diff.dds"
+			texture_normal = "EOE_ark_metal_norm.dds"
+			texture_specular = "EOE_ark_metal_spec.dds"
+			shader = "PdxMeshTerra"
+		}
+
+		meshsettings = {
+			name = "EOE_ark_planetShape"
+			index = 0
+			texture_diffuse = "EOE_ark_panel_diff.dds"
+			texture_normal = "EOE_ark_panel_norm.dds"
+			texture_specular = "EOE_ark_panel_spec.dds"
+			shader = "PdxMeshTerra"
+		}
+	}
+
+	pdxmesh = {
+		name = "EOE_forerunner_ark_stage_3_mesh"
+		file = "gfx/models/ships/EOE_forerunner_ark/EOE_forerunner_ark_stage_3.mesh"
+		scale = 1.0
+
+		meshsettings = {
+			name = "EOE_ark_modelShape"
+			index = 0
+			texture_diffuse = "EOE_ark_metal_diff.dds"
+			texture_normal = "EOE_ark_metal_norm.dds"
+			texture_specular = "EOE_ark_metal_spec.dds"
+			shader = "PdxMeshTerra"
+		}
+
+		meshsettings = {
+			name = "EOE_ark_planetShape"
+			index = 0
+			texture_diffuse = "EOE_ark_panel_diff.dds"
+			texture_normal = "EOE_ark_panel_norm.dds"
+			texture_specular = "EOE_ark_panel_spec.dds"
+			shader = "PdxMeshTerra"
+		}
+	}
+
+	pdxmesh = {
+		name = "EOE_forerunner_ark_stage_4_mesh"
+		file = "gfx/models/ships/EOE_forerunner_ark/EOE_forerunner_ark_stage_4.mesh"
+		scale = 1.0
+
+		meshsettings = {
+			name = "EOE_ark_modelShape"
+			index = 0
+			texture_diffuse = "EOE_ark_metal_diff.dds"
+			texture_normal = "EOE_ark_metal_norm.dds"
+			texture_specular = "EOE_ark_metal_spec.dds"
+			shader = "PdxMeshTerra"
+		}
+
+		meshsettings = {
+			name = "EOE_ark_planetShape"
+			index = 0
+			texture_diffuse = "EOE_ark_panel_diff.dds"
+			texture_normal = "EOE_ark_panel_norm.dds"
+			texture_specular = "EOE_ark_panel_spec.dds"
+			shader = "PdxMeshTerra"
+		}
+	}
+
+	pdxmesh = {
+		name = "EOE_forerunner_ark_ship_frame_mesh"
+		file = "gfx/models/ships/EOE_forerunner_ark/EOE_forerunner_ark_ship_frame.mesh"
+		scale = 1.0
+	}
+}

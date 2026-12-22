@@ -1,0 +1,44 @@
+tech_mega_evolution = {
+	cost = 10000
+	area = society
+	category = { biology }
+	tier = 5
+	prerequisites = {  }
+	weight = 0
+	icon = tech_mega_evolution
+
+	modifier = {
+		description = tech_mega_evolution_modifier_desc
+		description_parameters = {
+			POINTS = 4
+		}
+		POKEMON_species_trait_points_add = 4
+		modify_species_cost_mult = -0.25
+	}
+
+	potential = {
+		has_ascension_perk = ap_mega_evolution_EOE
+		OR = {
+			any_owned_pop_group = { has_trait = trait_EOE_Inheritors }
+			any_owned_pop_group = { has_trait = trait_transfur_eevee }
+			has_origin = origin_lotus_hezi_start
+		}
+
+	}
+
+	weight_modifier = {
+		modifier = {
+			factor = 0
+			NOT = {
+				any_owned_pop_group = {
+					has_trait = trait_directed_evolution
+				}
+			}
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+		
+	}
+}

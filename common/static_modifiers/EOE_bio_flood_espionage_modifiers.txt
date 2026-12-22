@@ -1,0 +1,13 @@
+# ============================================================================
+# 激进线「生物洪流」Lv2 液态无痕谍报行动 · 静态星球修正（Stellaris 4.6.0）
+# ============================================================================
+
+# 「潜伏同化细胞播撒」命中目标殖民地施加的 10 年疫情修正
+EOE_latent_gel_outbreak = {
+	planet_stability_add = -12
+	planet_crime_add = 25
+	logistic_growth_mult = -0.20
+
+	icon = "gfx/interface/icons/planet_modifiers/pm_symbiotic_link.dds"
+	icon_frame = 3
+}

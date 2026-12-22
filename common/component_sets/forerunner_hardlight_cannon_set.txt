@@ -1,0 +1,13 @@
+component_set = {
+	key = "FORERUNNER_HARDLIGHT_CANNON"
+	
+	icon = "GFX_ship_forerunner_hardlight_cannon"
+	icon_frame = 1	
+}
+component_set = {
+	key = "114514"
+	
+	required_component_set = yes
+	icon = "GFX_ship_forerunner_thrusters"
+	icon_frame = 1	
+}

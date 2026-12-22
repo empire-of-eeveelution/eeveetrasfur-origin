@@ -1,0 +1,48 @@
+﻿l_english:
+ # ============================================================================
+ # Radical Path "Bio-Flood" Endgame 5-Stage Megastructure & Convergence Finale
+ # ============================================================================
+
+ # Pan-Galactic Colloidal Dispersal Array (5-Stage Megastructure)
+ EOE_bio_flood_array_0:0 "Pan-Galactic Dispersal Array: Foundation Site"
+ EOE_bio_flood_array_0_DESC:0 "Lays a star-encircling bio-alloy anchor frame and fledgling mycelium conduits around a star, channeling stellar output into a fluid assimilation core to establish the Pan-Galactic Dispersal Array."
+ EOE_bio_flood_array_0_MEGASTRUCTURE_DETAILS:0 "Unlocked at Bio-Flood Crisis Level 4 (limited to one per empire, built around a star). Early stages grant escalating empire-wide hull, army damage, naval capacity, and fire rate bonuses; the final stage unlocks at Level 5 to trigger §RGalactic Convergence: Final Ignition§! and the Bio-Flood victory finale."
+ EOE_bio_flood_array_0_CONSTRUCTION_INFO_DELAYED:0 "Limited to one per empire. Completing the Pan-Galactic Spore Resonator stage broadcasts a galaxy-wide terminal crisis alert; completing Final Ignition at Bio-Flood Level 5 lets you claim immediate victory or keep ruling the fluid galaxy."
+ EOE_bio_flood_array_1:0 "Pan-Galactic Dispersal Array: Slipspace Mycelium Spires"
+ EOE_bio_flood_array_1_DESC:0 "Raises thousands of colossal bio-mycelium spires resonant with Forerunner slipspace across the stellar lattice, drawing hyperlane harmonics to expand fleet durability and naval capacity."
+ EOE_bio_flood_array_2:0 "Pan-Galactic Dispersal Array: Orbital Biomass Condenser Ring"
+ EOE_bio_flood_array_2_DESC:0 "Envelops the star in a living condenser ring that compresses vast biomass and starlight into hyper-dense assimilation aerosols while beaming bio-overclock harmonics to our war fleets."
+ EOE_bio_flood_array_3:0 "Pan-Galactic Dispersal Array: Pan-Galactic Spore Resonator"
+ EOE_bio_flood_array_3_DESC:0 "The galaxy-spanning slipspace spore resonator is nearly sealed, its harmonic tremors echoing along every hyperlane. Once we ascend to Bio-Flood Level 5 and initiate Final Ignition, the entire galaxy will undergo irreversible fluid convergence."
+ EOE_bio_flood_array_4:0 "Pan-Galactic Dispersal Array: Galactic Convergence (Final Ignition)"
+ EOE_bio_flood_array_4_DESC:0 "Unlocked at Bio-Flood Crisis Level 5. Ignites the completed star-encompassing dispersal array, unleashing a synchronized slipspace tide of fluid assimilation across every corner of the galaxy!"
+ EOE_bio_flood_array_one_per_empire:0 "§REach empire may construct at most one Pan-Galactic Dispersal Array.§!"
+
+ # Endgame Static Modifiers
+ EOE_bio_flood_galactic_apotheosis:0 "Galactic Convergence Apotheosis"
+ EOE_bio_flood_galactic_apotheosis_desc:0 "The final resonance of the Pan-Galactic Dispersal Array has elevated our empire into a galaxy-spanning fluid apex—pushing our fleets, armies, population growth, economy, and research beyond mortal bounds."
+ EOE_bio_flood_spore_collapse:0 "Pan-Galactic Spore Collapse"
+ EOE_bio_flood_spore_collapse_desc:0 "Synchronized assimilation spore tides erupted straight through slipspace across every world and hyperlane of this empire, shattering planetary order and crippling fleet logistics."
+
+ # Victory Score Source
+ EOE_bio_flood_convergence_score:0 "Galactic Convergence: Bio-Flood"
+
+ # Event EOE_bio_flood_end.1: Final Ignition Finale (Stage 4 Complete)
+ EOE_bio_flood_end.1.name:0 "Galactic Convergence: Final Ignition!"
+ EOE_bio_flood_end.1.desc:0 "With a nebula-scale pulse erupting from the heart of the [event_target:EOE_bio_flood_array_system.GetName] system, the §RPan-Galactic Dispersal Array§! achieves final slipspace phase-lock. The star's light is swallowed in a boiling halo of colloidal radiance as trillions upon trillions of adaptive assimilation spores breach Forerunner slipspace conduits into every sector of the galaxy simultaneously!\n\nFrom core capitals to frontier worlds, hostile organic skies open to an unstoppable rain of luminous fluid spores. Old borders, citadels, and isolated minds dissolve like sandcastles before the pan-galactic resonance; enemy fleet sensors drown in living mycelium static while countless hostile colonies awaken to newly reborn fluid Eevee kin.\n\nOur civilization and the galaxy itself now pulse as one. All life converges—and you alone decide how this new fluid epoch concludes."
+ EOE_bio_flood_end.1.a:0 "§RProclaim the Fluid Galactic Era — Claim Victory!§!"
+ EOE_bio_flood_end.1.a.tt:0 "• Grants permanent apex modifier §G$EOE_bio_flood_galactic_apotheosis$§!, vastly empowering fleets, armies, population growth, job output, research speed, and naval capacity.\n• All hostile empires currently at war with us suffer §R$EOE_bio_flood_spore_collapse$§!, and portions of their organic colonies are assimilated into our fluid Eevee species.\n• §GImmediately triggers the Victory screen for the Bio-Flood endgame finale!§!"
+ EOE_bio_flood_end.1.b:0 "§HThis Is Only the Beginning — Continue Ruling the Fluid Galaxy!§!"
+ EOE_bio_flood_end.1.b.tt:0 "• Retains the permanent §G$EOE_bio_flood_galactic_apotheosis$§! modifier, the completed dispersal array, and the §R$EOE_bio_flood_spore_collapse$§! & assimilation tide inflicted upon warring enemies.\n• §YKeeps the current campaign running§! so you may personally absorb every remaining star system."
+
+ # Event EOE_bio_flood_end.2: Stage 3 Builder Galactic Crisis Alert
+ EOE_bio_flood_end.2.name:0 "Pan-Galactic Convergence Array Nears Ignition!"
+ EOE_bio_flood_end.2.desc:0 "Our §RPan-Galactic Dispersal Array: Pan-Galactic Spore Resonator§! in the [event_target:EOE_bio_flood_array_system.GetName] system is complete. Violent slipspace harmonics now ripple faster than light through every star cluster—alerting every civilization in the galaxy to the existential tide poised to rewrite galactic biology.\n\nAncient empires and rival powers alike now recognize our true design in terror and fury. They will throw everything they have left against our borders, yet only Bio-Flood Level 5 stands between us and Final Ignition!"
+ EOE_bio_flood_end.2.a:0 "§RLet Them Tremble as the Convergence Countdown Begins!§!"
+ EOE_bio_flood_end.2.a.tt:0 "• Broadcasts a terminal crisis alert to all other default, Fallen, and Awakened empires across the galaxy, massively spiking our galactic threat.\n• Upon reaching §HBio-Flood Level 5§!, upgrade the array to §R$EOE_bio_flood_array_4$§! to trigger Galactic Convergence."
+
+ # Event EOE_bio_flood_end.3: Galactic Alert for Other Empires
+ EOE_bio_flood_end.3.name:0 "Galactic Alert: Pan-Galactic Dispersal Array Nears Ignition!"
+ EOE_bio_flood_end.3.desc:0 "Deep-space monitoring stations across our territory have sounded the highest possible alarm! Violent bio-slipspace harmonics confirm that §R[event_target:EOE_bio_flood_array_builder.GetName]§! has advanced a monstrous megastructure—the §RPan-Galactic Dispersal Array§!—to critical resonance inside the [event_target:EOE_bio_flood_array_system.GetName] system.\n\nOur leading scientists warn unanimously: if this megastructure completes its Final Ignition phase, it will flood the entire galaxy through slipspace with an unstoppable wave of fluid assimilation spores, ending every existing civilization. All galactic powers must strike immediately—before it is too late!"
+ EOE_bio_flood_end.3.a:0 "§RThey Must Be Stopped at Any Cost!§!"
+ EOE_bio_flood_end.3.a.tt:0 "• Establishes emergency communications with §R[event_target:EOE_bio_flood_array_builder.GetName]§! and records extreme galactic threat across all powers."

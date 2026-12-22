@@ -1,0 +1,167 @@
+forerunner_shieldworld_core = {
+	desc = "forerunner_shieldworld_core_intro"
+	picture = GFX_evt_EOE_ProtossBase1
+	stages = 4
+	weight = {
+		base = 0
+	}
+	allow = {
+		exists = leader
+		leader = { leader_class = scientist }
+	}
+	visible = {
+		default_site_visible_trigger = yes
+	}
+
+	stage = {
+		difficulty = 1
+		icon = GFX_archaeology_runes_C1
+		event = forerunner_event.10
+	}
+
+	stage = {
+		difficulty = 1
+		icon = GFX_archaeology_runes_C2
+		event = forerunner_event.11
+	}
+
+	stage = {
+		difficulty = 2
+		icon = GFX_archaeology_runes_C3
+		event = forerunner_event.12
+	}
+	
+	stage = {
+		difficulty = 3
+		icon = GFX_archaeology_runes_C4
+		event = forerunner_event.14
+	}
+
+
+	on_roll_failed = {
+		from = {
+			standard_archaeological_site_on_roll_failed = { RANDOM_EVENTS = all_random_events }
+		}
+	}
+}
+forerunner_genetic_laboratory = {
+	desc = "forerunner_genetic_laboratory_intro"
+	picture = GFX_evt_EOE_Dimension_Ark_2
+	stages = 3
+	weight = {
+		base = 0
+	}
+	allow = {
+		exists = leader
+		leader = { leader_class = scientist }
+	}
+	visible = {
+		default_site_visible_trigger = yes
+	}
+
+	stage = {
+		difficulty = 1
+		icon = GFX_archaeology_runes_C1
+		event = forerunner_event.16
+	}
+
+	stage = {
+		difficulty = 2
+		icon = GFX_archaeology_runes_C2
+		event = forerunner_event.17
+	}
+
+	stage = {
+		difficulty = 3
+		icon = GFX_archaeology_runes_C3
+		event = forerunner_event.18
+	}
+
+
+	on_roll_failed = {
+		from = {
+			standard_archaeological_site_on_roll_failed = { RANDOM_EVENTS = all_random_events }
+		}
+	}
+}
+forerunner_neural_network_lab = {
+	desc = "forerunner_neural_network_lab_intro"
+	picture = GFX_evt_EOE_puzzle
+	stages = 3
+	weight = {
+		base = 0
+	}
+	allow = {
+		exists = leader
+		leader = { leader_class = scientist }
+	}
+	visible = {
+		default_site_visible_trigger = yes
+	}
+
+	stage = {
+		difficulty = 1
+		icon = GFX_archaeology_runes_C1
+		event = forerunner_event.20
+	}
+
+	stage = {
+		difficulty = 2
+		icon = GFX_archaeology_runes_C2
+		event = forerunner_event.21
+	}
+
+	stage = {
+		difficulty = 3
+		icon = GFX_archaeology_runes_C3
+		event = forerunner_event.22
+	}
+
+
+	on_roll_failed = {
+		from = {
+			standard_archaeological_site_on_roll_failed = { RANDOM_EVENTS = all_random_events }
+		}
+	}
+}
+
+forerunner_hidden_shieldworld = {
+	desc = "forerunner_hidden_shieldworld_intro"
+	picture = GFX_evt_EOE_puzzle
+	stages = 3
+	weight = {
+		base = 0
+	}
+	allow = {
+		exists = leader
+		leader = { leader_class = scientist }
+	}
+	visible = {
+		default_site_visible_trigger = yes
+	}
+
+	stage = {
+		difficulty = 1
+		icon = GFX_archaeology_runes_C1
+		event = forerunner_event.25
+	}
+
+	stage = {
+		difficulty = 2
+		icon = GFX_archaeology_runes_C2
+		event = forerunner_event.26
+	}
+
+	stage = {
+		difficulty = 3
+		icon = GFX_archaeology_runes_C3
+		event = forerunner_event.27
+	}
+
+
+	on_roll_failed = {
+		from = {
+			standard_archaeological_site_on_roll_failed = { RANDOM_EVENTS = all_random_events }
+		}
+	}
+}

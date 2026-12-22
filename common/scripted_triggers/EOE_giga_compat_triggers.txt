@@ -1,0 +1,50 @@
+# ============================================================================
+# 高级科研系统 × 更多巨构（Gigastructural Engineering）兼容层 · 触发器
+# ============================================================================
+# 用途：检测更多巨构是否启用，以及两个天灾的对接状态。
+#
+# 对接点（均取自更多巨构源码，非推测）：
+#   gigastructures_enabled            <- events/giga_001_mega_events.txt:13（on_game_start 必定设置）
+#   aeternite_agency_unlocked         <- events/giga_017_aeternum.txt:6945（永世情报局成立）
+#   blokkat_bureau_unlocked           <- events/giga_021_blokkat_player_can_see.txt:1240（猫块研究局成立）
+#   blokkats_managed_to_spawn         <- events/giga_021_blokkat_hidden.txt:97（猫块天灾已发生）
+#
+# 重要：has_global_flag 对未定义的 flag 返回 false，因此更多巨构未启用时，
+#       所有依赖这些触发器的选项都不会显示 —— 本 mod 行为与改动前完全一致。
+# ============================================================================
+
+# 更多巨构是否启用
+EOE_giga_enabled = {
+	has_global_flag = gigastructures_enabled
+}
+
+# 永世情报局已成立（可收集永世情报点的前提）
+EOE_aeternum_bureau_ready = {
+	has_global_flag = gigastructures_enabled
+	has_country_flag = aeternite_agency_unlocked
+}
+
+# 猫块研究局已成立且天灾已发生（可收集猫块知识点的前提）
+EOE_blokkat_bureau_ready = {
+	has_global_flag = gigastructures_enabled
+	has_global_flag = blokkats_managed_to_spawn
+	has_country_flag = blokkat_bureau_unlocked
+}
+
+# 永世情报点未达上限（上限 70：aeternum_vanquished 后由 giga 提升至 70，此前为 30）
+# 说明：giga 原生的 increase_aeternite_intel 自带 30/70 上限保护，
+#       这里额外做门槛判断，是为了让玩家在满值时不会白花高级科研点。
+EOE_aeternum_intel_not_capped = {
+	check_variable = { which = aeternite_intel_count value < 70 }
+}
+
+# ============================================================================
+# 天灾对策项目 · 实质前提
+# ============================================================================
+# 注意：这些收集/解锁项目都是【即时执行】（无研究工期，点下即结算），
+#       因此刻意【不】套用 EOE_adv_project_available —— 那个含 EOE_adv_busy 互斥锁，
+#       是为有工期的研究项目准备的。
+#
+# 各选项的 trigger 直接组合上面这些原子触发器即可；
+# 「未达上限 / 尚未解锁」这类条件放在 option 的 allow 里，用于置灰并提示原因。
+# ============================================================================

@@ -1,0 +1,31 @@
+# ============================================================================
+# 激进线「生物洪流（Bio-Flood）」终局大结局专属静态修正
+# ============================================================================
+
+# 1. 星海归流·终极永恒飞升（泛银河胶质播撒阵列终极点火后授予玩家帝国）
+EOE_bio_flood_galactic_apotheosis = {
+	icon = "gfx/interface/icons/modifiers/mod_ship_fire_rate_mult.dds"
+	icon_frame = 1
+	ship_hull_mult = 0.50
+	ship_armor_mult = 0.50
+	ship_hull_regen_add_perc = 0.05
+	ship_weapon_damage = 0.50
+	ship_fire_rate_mult = 0.35
+	army_damage_mult = 0.75
+	army_health = 0.50
+	logistic_growth_mult = 0.50
+	planet_jobs_produces_mult = 0.40
+	all_technology_research_speed = 0.40
+	country_unity_produces_mult = 0.40
+	country_naval_cap_mult = 0.50
+}
+
+# 2. 泛银河孢子崩溃（对终局点火时与玩家交战的所有敌对帝国施加崩溃打击）
+EOE_bio_flood_spore_collapse = {
+	icon = "gfx/interface/icons/modifiers/mod_planet_stability_add.dds"
+	icon_frame = 3
+	planet_stability_add = -30
+	planet_jobs_produces_mult = -0.40
+	ship_speed_mult = -0.25
+	ship_fire_rate_mult = -0.25
+}

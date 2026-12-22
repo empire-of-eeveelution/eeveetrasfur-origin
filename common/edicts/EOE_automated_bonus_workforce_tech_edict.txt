@@ -1,0 +1,30 @@
+automated_bonus_repeatable_research_active = {
+	length = -1
+	icon = "GFX_research_group"
+	potential = { always = no }
+	ai_weight = {
+		weight = 0
+	}
+}
+
+EOE_open_keyship_explore_terminal = {
+	length = 0
+	icon = "GFX_edict_type_time"
+	resources = {
+		category = edicts
+		cost = {
+			unity = 0
+		}
+	}
+	potential = {
+		has_country_flag = EOE_keyship_explore_active
+	}
+	effect = {
+		hidden_effect = {
+			country_event = { id = didactevent.50 }
+		}
+	}
+	ai_weight = {
+		weight = 0
+	}
+}

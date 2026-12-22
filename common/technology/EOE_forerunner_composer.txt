@@ -1,0 +1,20 @@
+# Granted by EOE_leader.25 after the Advanced Research System Composer project completes, never drawn randomly.
+tech_EOE_pk_composer = {
+	area = engineering
+	category = { voidcraft }
+	tier = 5
+	cost = 50000
+	is_rare = yes
+	is_reverse_engineerable = no
+	weight = 0
+	prerequisites = { "tech_colossus" }
+
+	potential = {
+		has_country_flag = beat_didact
+		has_ascension_perk = ap_colossus
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+}

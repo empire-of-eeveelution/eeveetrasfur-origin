@@ -1,0 +1,21 @@
+# Halo 4 Forerunner Hardlight strategic resource
+sr_EOE_hardlight = {
+	tradable = no
+	category = rare
+	max = 15000
+
+	prerequisites = { "tech_EOE_forerunner_hardlight" }
+	visibility_prerequisite = { always = yes }
+	deficit_modifier = sr_EOE_hardlight_deficit
+	deficit_trade_conversion_mult = -2.5
+
+	culling_conversion_value = 20
+
+	ai_weight = {
+		weight = 100
+	}
+
+	ai_wants = {
+		base = 10
+	}
+}

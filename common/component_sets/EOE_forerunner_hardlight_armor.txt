@@ -1,0 +1,5 @@
+component_set = {
+	key = "EOE_FORERUNNER_HARDLIGHT_ARMOR"
+	icon = "GFX_ship_EOE_forerunner_hardlight_armor"
+	icon_frame = 1
+}

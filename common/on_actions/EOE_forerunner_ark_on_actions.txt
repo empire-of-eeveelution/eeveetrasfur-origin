@@ -1,0 +1,85 @@
+# 先行者方舟（EOE_forerunner_ark）全生命周期与三层不朽保护 on_actions 挂载
+
+on_ship_disabled = {
+	events = {
+		EOE_ark.2
+	}
+}
+
+on_ship_destroyed_victim = {
+	events = {
+		EOE_ark.10
+	}
+}
+
+on_fleet_destroyed_victim = {
+	events = {
+		EOE_ark.11
+	}
+}
+
+on_ship_disbanded = {
+	events = {
+		EOE_ark.12
+	}
+}
+
+on_fleet_disbanded = {
+	events = {
+		EOE_ark.13
+	}
+}
+
+on_colony_destroyed = {
+	events = {
+		EOE_ark.14
+	}
+}
+
+on_colony_destroyed_by_bombardment = {
+	events = {
+		EOE_ark.14
+	}
+}
+
+on_colony_zero_pops = {
+	events = {
+		EOE_ark.14
+	}
+}
+
+on_colony_ownerless = {
+	events = {
+		EOE_ark.14
+	}
+}
+
+on_entering_system_fleet = {
+	events = {
+		EOE_ark.15
+	}
+}
+
+on_fleet_enter_orbit = {
+	events = {
+		EOE_ark.15
+	}
+}
+
+on_building_complete = {
+	events = {
+		EOE_ark.16
+	}
+}
+
+on_district_complete = {
+	events = {
+		EOE_ark.16
+	}
+}
+
+on_monthly_pulse_country = {
+	events = {
+		EOE_ark.21
+	}
+}

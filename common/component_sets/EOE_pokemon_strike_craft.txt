@@ -1,0 +1,23 @@
+component_set = {
+	key = "EOE_SC_MEW_SET"
+	icon = "GFX_EOE_strike_craft_mew"
+	icon_frame = 1
+}
+
+component_set = {
+	key = "EOE_SC_LATIAS_SET"
+	icon = "GFX_EOE_strike_craft_latias"
+	icon_frame = 1
+}
+
+component_set = {
+	key = "EOE_SC_RESHIRAM_SET"
+	icon = "GFX_EOE_strike_craft_reshiram"
+	icon_frame = 1
+}
+
+component_set = {
+	key = "EOE_SC_MINIOR_SET"
+	icon = "GFX_EOE_strike_craft_minior"
+	icon_frame = 1
+}

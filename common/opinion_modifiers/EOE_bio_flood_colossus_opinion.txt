@@ -1,0 +1,29 @@
+# ============================================================================
+# 生物巨像「生态同化雾弹（全球胶质降雨）」外交震荡修正
+# ============================================================================
+
+opinion_EOE_bio_flood_rained_world = {
+	opinion = {
+		base = -80
+	}
+
+	accumulative = yes
+	min = -400
+
+	decay = {
+		base = 1
+	}
+}
+
+opinion_EOE_bio_flood_rained_my_world = {
+	opinion = {
+		base = -600
+	}
+
+	accumulative = yes
+	min = -3000
+
+	decay = {
+		base = 1
+	}
+}

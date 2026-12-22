@@ -1,0 +1,5 @@
+component_set = {
+	key = "EOE_PLANET_KILLER_COMPOSER"
+	icon = "GFX_ship_part_EOE_pk_composer"
+	icon_frame = 1
+}

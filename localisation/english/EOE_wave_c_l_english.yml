@@ -1,0 +1,43 @@
+﻿l_english:
+ # ============================================================================
+ # Phase 3 Wave C - Mantle Reclaimer Lv5 Victory Finale & Keyship 5x5 Liquefaction Easter Eggs
+ # ============================================================================
+
+ # ----------------------------------------------------------------------------
+ # 1. Eternal Custodian Empire Modifier & Post-War Opinion Modifier
+ # ----------------------------------------------------------------------------
+ EOE_mantle_eternal_custodian:0 "Eternal Custodian of the Mantle"
+ EOE_mantle_eternal_custodian_desc:0 "Every Anti-Mantle Coalition member and jealous Fallen Empire that stood against the Mantle of Responsibility has been completely eliminated. As the undisputed Reclaimers and guardians of the stars, our civilization ushers the galaxy into an enduring golden age."
+ opinion_EOE_mantle_eternal_savior:0 "Eternal Custodian of the Mantle"
+
+ # ----------------------------------------------------------------------------
+ # 2. Mantle Reclaimer Lv5 Grand Finale Event (EOE_mantle_end.1)
+ # ----------------------------------------------------------------------------
+ EOE_mantle_end.1.name:0 "The Mantle of Responsibility: Eternal Inheritance"
+ EOE_mantle_end.1.desc:0 "As the banner of the final Anti-Mantle power falls into the silent dark, the grand total war for the destiny of the galaxy has come to a decisive end.\n\nEvery hostile empire of the Anti-Mantle Coalition and every arrogant Fallen Empire that rose to deny the Reclaimers has been utterly erased from the galactic map by §H[Root.GetName]§!, while the friendly civilizations who stood beside us offer reverence that will echo for millennia.\n\nThe unfinished oath of the Forerunners—and Dr. Elena's gentle hope woven into our very cells—now shines as an inextinguishable beacon over all life. The crown of the Mantle rests upon our shoulders. Shall we claim eternal victory beneath the chorus of the stars, or continue to command the Ark and Mantle's Approach as timeless guardians of the galaxy?"
+ EOE_mantle_end.1.a:0 "Ascend as Eternal Custodian — Claim Mantle Victory!"
+ EOE_mantle_end.1.a.tt:0 "§GImmediately achieves the Mantle of Responsibility Guardian Victory!§!\n• Grants the permanent empire modifier §H$EOE_mantle_eternal_custodian$§!.\n• All surviving regular friendly empires gain the permanent §G$opinion_EOE_mantle_eternal_savior$§! opinion modifier toward us."
+ EOE_mantle_end.1.b:0 "Guard the Stars Forever — Our Vigil Continues."
+ EOE_mantle_end.1.b.tt:0 "§GKeep all Mantle achievements and continue playing!§!\n• Grants the permanent empire modifier §H$EOE_mantle_eternal_custodian$§!, letting you continue commanding the §HMobile Forerunner Ark§! and §HMantle's Approach§! across the galaxy.\n• All surviving regular friendly empires gain the permanent §G$opinion_EOE_mantle_eternal_savior$§! opinion modifier toward us."
+
+ # ----------------------------------------------------------------------------
+ # 3. Keyship 5x5 Chamber Exploration - Transfur Eevee Liquefaction Easter Eggs (didactevent.61/62/66)
+ # ----------------------------------------------------------------------------
+ didactevent.61.b_eevee:0 "§C[Fluid Infiltration]§! Liquefy through the armory bulkhead seam to raid the sealed inner vault!"
+ didactevent.61.b_eevee.tt:0 "§C[Origin Easter Egg: Fluid Slip]§! Retains the §GForerunner Infantry Hardlight Weapons§! stack gained here (currently §Y[Root.EOE_keyship_hardlight_weapon_stacks]§! stacks), while liquefied Eevee scouts slip through micrometer-wide hardlight door seams into the locked inner armory to extract extra Forerunner Hardlight and weapons blueprints!"
+ didactevent.62.b_eevee:0 "§C[Fluid Infiltration]§! Slip through ventilation slits to ambush a Promethean garrison from behind!"
+ didactevent.62.b_eevee.tt:0 "§C[Origin Easter Egg: Fluid Slip]§! Before frontal engagement begins, liquefied Eevee shock troops ooze past the laser cordon through narrow air ducts, disabling an enemy Promethean Garrison from its blind spot and salvaging its hardlight core to ease the chamber assault!"
+ didactevent.66.b_eevee:0 "§C[Fluid Infiltration]§! Flow through coolant micro-ducts straight into the sealed harmonic core!"
+ didactevent.66.b_eevee.tt:0 "§C[Origin Easter Egg: Fluid Slip]§! Retains the Assault Army reinforcement, while a liquefied vanguard flows through impassable capillary cooling pipes into the sealed resonance chamber to harvest deeper Physics & Society bio-resonance archives alongside pure Forerunner Hardlight!"
+
+ # ----------------------------------------------------------------------------
+ # 4. Generic 5x5 Room Exploration - Transfur Eevee Liquefaction Easter Eggs (EOE_room_explore.101-104)
+ # ----------------------------------------------------------------------------
+ EOE_room_explore.101.b_eevee:0 "§C[Fluid Infiltration]§! Liquefy past the hardlight bulkhead seam and empty the hidden sub-vault!"
+ EOE_room_explore.101.b_eevee.tt:0 "§C[Origin Easter Egg: Fluid Slip]§! Confronted by an impenetrable secondary hardlight gate, the Eevee expedition simply liquefies through the hairline frame seam, unlocks the chamber from within, and recovers extra Alloys, Rare Crystals, and Forerunner Hardlight!"
+ EOE_room_explore.102.b_eevee:0 "§C[Fluid Infiltration]§! Ooze along fiber conduits straight into the air-gapped ancestral archive!"
+ EOE_room_explore.102.b_eevee.tt:0 "§C[Origin Easter Egg: Fluid Slip]§! Liquefying through a sealed cable port barely wide enough for optical strands, the team bypasses outer security entirely and taps the inner ancestral terminal for massive Physics, Engineering, and Society insights!"
+ EOE_room_explore.103.b_eevee:0 "§C[Fluid Infiltration]§! Slip down floor drainage grates to bypass the laser sentries unscathed!"
+ EOE_room_explore.103.b_eevee.tt:0 "§C[Origin Easter Egg: Fluid Slip]§! Automated turret sensors cannot track liquefied Eevee operatives gliding beneath the floor grating—zero energy lost, zero damage taken, and the disabled sentry yields intact Alloys and Forerunner Hardlight components!"
+ EOE_room_explore.104.b_eevee:0 "§C[Fluid Infiltration]§! Flow through narrow pressure manifolds to siphon the sealed primary capacitor!"
+ EOE_room_explore.104.b_eevee.tt:0 "§C[Origin Easter Egg: Fluid Slip]§! High-pressure maintenance ducts lethal to armored teams pose no barrier to fluid Eevee scouts, who tap the primary capacitor manifold directly for superior Energy, Exotic Gases, and Forerunner Hardlight!"

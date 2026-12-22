@@ -1,0 +1,489 @@
+namespace = EOE_phase3_obj
+
+# ============================================================================
+# 液化同化扩展 · Phase 3 双轨 12 项野望目标自动计分钩子事件
+# 性能铁律：所有事件均在 trigger 顶层以 EOE_bio_flood_crisis_active /
+#           EOE_mantle_ambition_active 短路拦截，对全银河其他国家零开销！
+#
+# 已有埋点（绝不重复计分）：
+#   - crisobj_EOE_assimilate_pops       ：EOE_liquefaction.45（轨道气溶胶）
+#   - crisobj_EOE_field_assimilation    ：EOE_liquefaction.40（流态先锋战地同化）
+#   - crisobj_EOE_mantle_voluntary_rebirth：EOE_liquefaction.10（诊所年度自愿重塑）
+#   - crisobj_EOE_mantle_memory_echo    ：EOE_liquefaction.21（前世记忆回响）
+#   - crisobj_EOE_mantle_purify_world   ：decision_EOE_fluid_purification（流态净化决策）
+#
+# 本文件新增实时自动计分埋点：
+#   - EOE_phase3_obj.10 / .11：激进线 crisobj_EOE_conquer_organic_world（攻占有机星球 +80 吞噬进度）
+#   - EOE_phase3_obj.20      ：激进线 crisobj_EOE_breed_bio_fleet（培育太空生物/生物舰/主力舰）
+#   - EOE_phase3_obj.30      ：激进线 crisobj_EOE_fluid_espionage（完成谍报行动 +30 吞噬进度）
+#   - EOE_phase3_obj.110     ：温和线 crisobj_EOE_mantle_diplomatic_bonds + 年度衣钵信条共鸣
+#   - EOE_phase3_obj.120     ：温和线 crisobj_EOE_mantle_ideology_ascend（先行者战舰/旗舰/方舟）
+#   - EOE_phase3_obj.130     ：温和线 crisobj_EOE_mantle_defend_galaxy（击败天灾/失落/反衣钵舰队）
+#   - EOE_phase3_obj.140     ：温和线 crisobj_EOE_mantle_ideology_ascend（盾世界/方舟巨构阶段）
+#   - EOE_phase3_obj.150     ：温和线 crisobj_EOE_mantle_ideology_ascend（星海共同体通过决议）
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# 一、激进线「生物洪流」实时计分钩子
+# ----------------------------------------------------------------------------
+
+# 1a. 攻占有机殖民地（挂载于 on_colony_conquer）
+# This = Colony, From = New Owner (Country), FromFrom = Former Owner (Country)
+carrier_event = {
+	id = EOE_phase3_obj.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = from
+		from = {
+			has_country_flag = EOE_bio_flood_crisis_active
+		}
+		NOT = { has_planet_flag = EOE_bf_conquer_scored_cd }
+		OR = {
+			NOT = { exists = fromfrom }
+			fromfrom = { NOT = { is_same_value = root.from } }
+		}
+		OR = {
+			any_owned_pop_group = {
+				species = {
+					is_organic_species = yes
+				}
+			}
+			AND = {
+				exists = fromfrom
+				fromfrom = {
+					is_organic_species = yes
+				}
+			}
+		}
+	}
+
+	immediate = {
+		set_timed_planet_flag = {
+			flag = EOE_bf_conquer_scored_cd
+			days = 30
+		}
+		from = {
+			complete_crisis_objective = crisobj_EOE_conquer_organic_world
+			EOE_add_fluid_predation_progress = { AMOUNT = 80 }
+		}
+	}
+}
+
+# 1b. 地面登陆攻占敌方有机殖民地（挂载于 on_colony_attackers_win）
+# This = Lead Attacker (Country), From = Colony Owner (Country), FromFrom = Colony
+country_event = {
+	id = EOE_phase3_obj.11
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = EOE_bio_flood_crisis_active
+		exists = from
+		NOT = { is_same_value = from }
+		exists = fromfrom
+		fromfrom = {
+			NOT = { has_planet_flag = EOE_bf_conquer_scored_cd }
+			OR = {
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+					}
+				}
+				root.from = {
+					is_organic_species = yes
+				}
+			}
+		}
+	}
+
+	immediate = {
+		fromfrom = {
+			set_timed_planet_flag = {
+				flag = EOE_bf_conquer_scored_cd
+				days = 30
+			}
+		}
+		complete_crisis_objective = crisobj_EOE_conquer_organic_world
+		EOE_add_fluid_predation_progress = { AMOUNT = 80 }
+	}
+}
+
+# 2. 培育太空战斗生物 / 生物舰 / 主战主力舰（挂载于 on_ship_built）
+# Root = Ship, From = Planet / Starbase
+ship_event = {
+	id = EOE_phase3_obj.20
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = owner
+		owner = {
+			has_country_flag = EOE_bio_flood_crisis_active
+		}
+		OR = {
+			is_space_fauna = yes
+			is_organic_ship = yes
+			AND = {
+				OR = {
+					is_ship_class = shipclass_military
+					is_ship_class = shipclass_military_special
+				}
+				OR = {
+					is_ship_size = cruiser
+					is_ship_size = battleship
+					is_ship_size = titan
+					is_ship_size = juggernaut
+					is_ship_size = colossus
+					is_ship_size = EOE_pokemon_carrier
+				}
+			}
+		}
+	}
+
+	immediate = {
+		# 大型主战舰 / 巨兽级太空生物直接计分；小型护卫/护航级太空生物或生物舰每 3 艘计分 1 次以防刷屏
+		if = {
+			limit = {
+				OR = {
+					is_ship_size = cruiser
+					is_ship_size = battleship
+					is_ship_size = titan
+					is_ship_size = juggernaut
+					is_ship_size = colossus
+					is_ship_size = EOE_pokemon_carrier
+				}
+			}
+			owner = {
+				complete_crisis_objective = crisobj_EOE_breed_bio_fleet
+				EOE_add_fluid_predation_progress = { AMOUNT = 15 }
+			}
+		}
+		else = {
+			owner = {
+				change_variable = {
+					which = EOE_bf_small_bio_ship_counter
+					value = 1
+				}
+				if = {
+					limit = {
+						check_variable = {
+							which = EOE_bf_small_bio_ship_counter
+							value >= 3
+						}
+					}
+					set_variable = {
+						which = EOE_bf_small_bio_ship_counter
+						value = 0
+					}
+					complete_crisis_objective = crisobj_EOE_breed_bio_fleet
+					EOE_add_fluid_predation_progress = { AMOUNT = 15 }
+				}
+			}
+		}
+	}
+}
+
+# 3. 完成谍报行动计分（挂载于 on_operation_finished）
+# This = Espionage Operation, From = Operation Target
+espionage_operation_event = {
+	id = EOE_phase3_obj.30
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = owner
+		owner = {
+			has_country_flag = EOE_bio_flood_crisis_active
+		}
+		NOT = { has_espionage_operation_flag = EOE_bf_op_already_scored }
+	}
+
+	immediate = {
+		set_espionage_operation_flag = EOE_bf_op_already_scored
+		owner = {
+			complete_crisis_objective = crisobj_EOE_fluid_espionage
+			EOE_add_fluid_predation_progress = { AMOUNT = 30 }
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 二、温和线「万物衣钵」实时计分钩子
+# ----------------------------------------------------------------------------
+
+# 4. 年度外交互助盟邦与衣钵信条共鸣结算（挂载于 on_yearly_pulse_country）
+# This = Country
+country_event = {
+	id = EOE_phase3_obj.110
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = EOE_mantle_ambition_active
+	}
+
+	immediate = {
+		# Part A：依据联邦成员 / 防御协定 / 移民条约 / 自愿附庸数量年度结算「构筑星海守护盟邦」（上限 4 次/年）
+		set_variable = { which = EOE_mt_bond_count value = 0 }
+		every_country = {
+			limit = {
+				is_country_type = default
+				NOT = { is_same_value = root }
+				has_communications = root
+				NOT = { is_at_war_with = root }
+				OR = {
+					is_in_federation_with = root
+					has_defensive_pact = root
+					has_migration_access = root
+					AND = {
+						is_subject = yes
+						exists = overlord
+						overlord = { is_same_value = root }
+					}
+				}
+			}
+			root = {
+				if = {
+					limit = {
+						check_variable = { which = EOE_mt_bond_count value < 4 }
+					}
+					change_variable = { which = EOE_mt_bond_count value = 1 }
+				}
+			}
+		}
+
+		while = {
+			limit = {
+				check_variable = { which = EOE_mt_bond_count value >= 1 }
+			}
+			subtract_variable = { which = EOE_mt_bond_count value = 1 }
+			complete_crisis_objective = crisobj_EOE_mantle_diplomatic_bonds
+			EOE_add_mantle_symbiosis_progress = { AMOUNT = 20 }
+		}
+		clear_variable = EOE_mt_bond_count
+
+		# Part B：年度检测「万物衣钵」意识形态信条激活阶位，稳定产出衣钵共鸣与基因编织进度
+		if = {
+			limit = {
+				has_active_tenet = tenet_EOE_mantle_of_responsibility
+			}
+			if = {
+				limit = {
+					get_tenet_tier = {
+						tenet = tenet_EOE_mantle_of_responsibility
+						value >= 3
+					}
+				}
+				complete_crisis_objective = crisobj_EOE_mantle_ideology_ascend
+				complete_crisis_objective = crisobj_EOE_mantle_ideology_ascend
+				EOE_add_mantle_symbiosis_progress = { AMOUNT = 50 }
+			}
+			else_if = {
+				limit = {
+					get_tenet_tier = {
+						tenet = tenet_EOE_mantle_of_responsibility
+						value >= 2
+					}
+				}
+				complete_crisis_objective = crisobj_EOE_mantle_ideology_ascend
+				EOE_add_mantle_symbiosis_progress = { AMOUNT = 35 }
+			}
+			else = {
+				complete_crisis_objective = crisobj_EOE_mantle_ideology_ascend
+				EOE_add_mantle_symbiosis_progress = { AMOUNT = 20 }
+			}
+		}
+	}
+}
+
+# 5. 先行者常备三型战舰 / 衣钵临世号旗舰 / 方舟完工计分（挂载于 on_ship_built）
+# Root = Ship, From = Planet / Starbase
+ship_event = {
+	id = EOE_phase3_obj.120
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = owner
+		owner = {
+			has_country_flag = EOE_mantle_ambition_active
+		}
+		OR = {
+			is_ship_size = EOE_forerunner_harrier
+			is_ship_size = EOE_forerunner_sojourner
+			is_ship_size = EOE_forerunner_fortress
+			is_ship_size = EOE_mantles_approach_flagship
+			is_ship_size = EOE_forerunner_ark
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					is_ship_size = EOE_mantles_approach_flagship
+					is_ship_size = EOE_forerunner_ark
+				}
+			}
+			owner = {
+				complete_crisis_objective = crisobj_EOE_mantle_ideology_ascend
+				complete_crisis_objective = crisobj_EOE_mantle_ideology_ascend
+				EOE_add_mantle_symbiosis_progress = { AMOUNT = 60 }
+			}
+		}
+		else_if = {
+			limit = {
+				is_ship_size = EOE_forerunner_fortress
+			}
+			owner = {
+				complete_crisis_objective = crisobj_EOE_mantle_ideology_ascend
+				EOE_add_mantle_symbiosis_progress = { AMOUNT = 30 }
+			}
+		}
+		else_if = {
+			limit = {
+				is_ship_size = EOE_forerunner_sojourner
+			}
+			owner = {
+				change_variable = {
+					which = EOE_mt_sojourner_counter
+					value = 1
+				}
+				if = {
+					limit = {
+						check_variable = {
+							which = EOE_mt_sojourner_counter
+							value >= 2
+						}
+					}
+					set_variable = {
+						which = EOE_mt_sojourner_counter
+						value = 0
+					}
+					complete_crisis_objective = crisobj_EOE_mantle_ideology_ascend
+					EOE_add_mantle_symbiosis_progress = { AMOUNT = 20 }
+				}
+			}
+		}
+		else = {
+			owner = {
+				change_variable = {
+					which = EOE_mt_harrier_counter
+					value = 1
+				}
+				if = {
+					limit = {
+						check_variable = {
+							which = EOE_mt_harrier_counter
+							value >= 5
+						}
+					}
+					set_variable = {
+						which = EOE_mt_harrier_counter
+						value = 0
+					}
+					complete_crisis_objective = crisobj_EOE_mantle_ideology_ascend
+					EOE_add_mantle_symbiosis_progress = { AMOUNT = 15 }
+				}
+			}
+		}
+	}
+}
+
+# 6. 每击毁 1 艘终局天灾 / 玩家天灾 / 星海公敌 / 敌对失落或觉醒帝国 / 反衣钵联盟军舰（挂载于 on_ship_destroyed_perp，每艘 +7 衣钵共鸣）
+# This = Owner of Ship 1 (Killer Country), From = Owner of Ship 2 (Destroyed Country), FromFrom = Ship 1, FromFromFrom = Ship 2 (Destroyed Ship)
+country_event = {
+	id = EOE_phase3_obj.130
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = EOE_mantle_ambition_active
+		exists = from
+		NOT = { is_same_value = from }
+		from = {
+			OR = {
+				is_crisis_faction = yes
+				is_player_crisis = yes
+				has_country_flag = declared_crisis
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+				has_country_flag = EOE_mantle_hostile_at_start@root
+				has_country_flag = EOE_mantle_fe_challenger@root
+			}
+		}
+		exists = fromfromfrom
+		fromfromfrom = {
+			OR = {
+				is_ship_class = shipclass_military
+				is_ship_class = shipclass_military_special
+				AND = {
+					is_ship_class = shipclass_starbase
+					fleet = { is_mobile = yes }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		complete_crisis_objective = crisobj_EOE_mantle_defend_galaxy
+		EOE_add_mantle_symbiosis_progress = { AMOUNT = 2 }
+	}
+}
+
+# 7. 盾世界与先行者方舟巨构建成/升级计分（挂载于 on_megastructure_built & on_megastructure_upgraded）
+# Root = Country, From = Megastructure, FromFrom = System
+country_event = {
+	id = EOE_phase3_obj.140
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = EOE_mantle_ambition_active
+		exists = from
+		from = {
+			OR = {
+				is_megastructure_type = EOE_shield_world_0
+				is_megastructure_type = EOE_shield_world_1
+				is_megastructure_type = EOE_forerunner_ark_0
+				is_megastructure_type = EOE_forerunner_ark_1
+				is_megastructure_type = EOE_forerunner_ark_2
+				is_megastructure_type = EOE_forerunner_ark_3
+				is_megastructure_type = EOE_forerunner_ark_4
+			}
+		}
+	}
+
+	immediate = {
+		complete_crisis_objective = crisobj_EOE_mantle_ideology_ascend
+		EOE_add_mantle_symbiosis_progress = { AMOUNT = 50 }
+	}
+}
+
+# 8. 支持星海共同体通过决议计分（挂载于 on_resolution_passed）
+# Root = Proposer Country
+country_event = {
+	id = EOE_phase3_obj.150
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		any_playable_country = {
+			has_country_flag = EOE_mantle_ambition_active
+			position_on_last_resolution = support
+		}
+	}
+
+	immediate = {
+		every_playable_country = {
+			limit = {
+				has_country_flag = EOE_mantle_ambition_active
+				position_on_last_resolution = support
+			}
+			complete_crisis_objective = crisobj_EOE_mantle_ideology_ascend
+			EOE_add_mantle_symbiosis_progress = { AMOUNT = 30 }
+		}
+	}
+}

@@ -1,0 +1,122 @@
+# ============================================================================
+# 先行者方舟（Installation 00）— 游牧 DLC 移动殖民地巨舰 ship_size
+# 特性：
+# 1. 依托 4.6 游牧 DLC carries_colony 机制，既是可自由航行的超级移动星基/船坞，又是可殖民工业巨构世界
+# 2. 不可摧毁（can_disable + never_lost + 超高双抗自修 + 三层不朽克隆复活系统，硬抗一切直接删船/删殖民地/清舰队脚本）
+# 3. 源源不断生产海量先行者硬光（sr_EOE_hardlight），并可通过方舟专属决策在目标星系直接铸造完整环形世界
+# ============================================================================
+
+EOE_forerunner_ark = {
+	preserve_movement_animation_progress = yes
+	graphical_culture = no
+
+	hero_ship = {
+		hero_ship_fleet_background = "GFX_arkship_fleetview_science"
+		custom_class_text_color = B
+	}
+
+	class = shipclass_starbase
+	carries_colony = pc_EOE_forerunner_ark
+	display_attack_neutral_fleet_button = no
+	automation_icon = GFX_fleet_order_auto_explore_arkship
+	arkship_picture = "arkship_science"
+	planet_view_header = "GFX_arkship_planetview_header_scientific"
+
+	can_disable = yes
+	stay_disabled = no
+	never_lost = yes
+	collects_stockpile_from = {
+		shipclass_starbase
+		shipclass_constructor
+	}
+	collects_stockpile_to_country = yes
+	accepts_all_modifiers = yes
+
+	use_shipnames_from = colonizer
+
+	# 仅由「先行者方舟」五阶段巨构启封或三层不朽克隆系统生成，不可在普通船坞重复量产
+	potential_construction = {
+		always = no
+	}
+	possible_construction = {
+		always = no
+	}
+
+	on_click_sound = "arkship_science_selection"
+
+	# 2D 图标与星图显示
+	icon = ship_size_science_arkship_tier_3
+	icon_frame = 16
+	ship_class_icon_frame = 64
+	map_icon_override = {
+		normal = GFX_ship_icons_type_arkship
+		mixed = GFX_ship_icons_type_arkship_mixed
+		cloaked = GFX_ship_icons_type_arkship_cloaked
+		encamped = GFX_ship_icons_type_arkship_encamped
+	}
+
+	# 3D 模型（专属先行者方舟 Installation 00 巨构船体框架实体）
+	entity = EOE_forerunner_ark_ship_frame_entity
+	section_slots = {
+		"mid" = { locator = "part1" }
+	}
+
+	formation_priority = 60
+	max_speed = 110
+	acceleration = 0.20
+	rotation_speed = 0.15
+	collision_radius = 70.0
+	max_hitpoints = 500000
+
+	modifier = {
+		ship_evasion_add = 10
+		ship_armor_add = 250000
+		ship_shield_add = 500000
+		ship_hull_regen_add_perc = 0.25
+		ship_armor_regen_add_perc = 0.25
+		ship_shield_regen_add_perc = 0.25
+		starbase_shipyard_capacity_add = 12
+		starbase_shipyard_build_speed_mult = 1.00
+		starbase_module_capacity_add = 6
+		starbase_building_capacity_add = 4
+		planet_max_districts_add = 10
+		ship_sensor_range_add = 4
+		ship_hyperlane_range_add = 4
+	}
+
+	size_multiplier = 100
+	combat_size_multiplier = 100
+	fleet_slot_size = 32
+
+	is_designable = no
+	num_target_locators = 8
+	is_space_station = no
+	can_have_federation_design = no
+	is_civilian = no
+	available_to_everyone = yes
+	enable_default_design = yes
+	combat_disengage_chance = 0.0
+
+	construction_type = starbase_shipyard
+	required_component_set = "power_core"
+	required_component_set = "ftl_components"
+	required_component_set = "thruster_components"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+
+	resources = {
+		category = starbase_arkships
+		produces = {
+			sr_EOE_hardlight = 150
+		}
+		upkeep = {
+			energy = 50
+		}
+	}
+
+	min_upgrade_cost = {
+		alloys = 1
+	}
+
+	ai_ship_data = {}
+}

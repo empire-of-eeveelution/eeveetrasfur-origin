@@ -1,0 +1,226 @@
+# Forerunner Installation 00 Ark - Progressive Megastructure Stages & Mobile Arkship Entities
+
+# Molten Foundry Planetoid Core (fixed vanilla PdxMeshMoltenPlanet shader; reserved for forging VFX)
+entity = {
+	name = "EOE_forerunner_ark_molten_core_entity"
+	pdxmesh = "planet_no_pole_no_clouds_mesh"
+	scale = 1.40
+
+	meshsettings = {
+		name = "planet_geosphereShape"
+		shader = "PdxMeshMoltenPlanet"
+		texture_diffuse = "molten_01_diffuse.dds"
+		texture_normal = "molten_01_normals.dds"
+		texture_specular = "molten_01_specular.dds"
+	}
+
+	default_state = "idle"
+	playback_rate = -1.0
+	state = {
+		name = "idle"
+		animation = "idle"
+		time_offset = { 0 100 }
+	}
+}
+
+# Stage 0: Construction Site Anchor (scale 3.2 -> central hollow Foundry bay ~1.48x habitable planet diameter)
+entity = {
+	name = "EOE_forerunner_ark_stage_0_entity"
+	pdxmesh = "EOE_forerunner_ark_stage_0_mesh"
+	scale = 3.2
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+		event = { time = 0 node = "light_locator_01" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_02" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_03" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_04" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "death"
+		event = { time = 0.00 node = "root" particle = "large_ship_explosion_particle" sound = { soundeffect = ship_destroyed } }
+	}
+}
+
+# Stage 1: Core Hub & Foundry Chassis (open hollow Foundry bay)
+entity = {
+	name = "EOE_forerunner_ark_stage_1_entity"
+	pdxmesh = "EOE_forerunner_ark_stage_1_mesh"
+	scale = 3.2
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+		event = { time = 0 node = "light_locator_01" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_02" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_03" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_04" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "death"
+		event = { time = 0.00 node = "root" particle = "large_ship_explosion_particle" sound = { soundeffect = ship_destroyed } }
+	}
+}
+
+# Stage 2: Inner Foundry Biosphere & Bare Metallic 8-Petal Superstructure Skeleton
+entity = {
+	name = "EOE_forerunner_ark_stage_2_entity"
+	pdxmesh = "EOE_forerunner_ark_stage_2_mesh"
+	scale = 3.2
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+		event = { time = 0 node = "light_locator_01" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_02" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_03" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_04" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "death"
+		event = { time = 0.00 node = "root" particle = "large_ship_explosion_particle" sound = { soundeffect = ship_destroyed } }
+	}
+}
+
+# Stage 3: 4 Cardinal Petals Terraformed / 4 Diagonal Petals Bare Alloy
+entity = {
+	name = "EOE_forerunner_ark_stage_3_entity"
+	pdxmesh = "EOE_forerunner_ark_stage_3_mesh"
+	scale = 3.2
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+		event = { time = 0 node = "light_locator_01" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_02" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_03" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_04" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "death"
+		event = { time = 0.00 node = "root" particle = "large_ship_explosion_particle" sound = { soundeffect = ship_destroyed } }
+	}
+}
+
+# Stage 4: Complete Installation 00 Ark (Megastructure Final Stage)
+entity = {
+	name = "EOE_forerunner_ark_stage_4_entity"
+	pdxmesh = "EOE_forerunner_ark_stage_4_mesh"
+	scale = 3.2
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+		event = { time = 0 node = "light_locator_01" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_02" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_03" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_04" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "death"
+		event = { time = 0.00 node = "root" particle = "large_ship_explosion_particle" sound = { soundeffect = ship_destroyed } }
+		event = { time = 1.40 node = "target_locator_1" particle = "ship_burn_particle" }
+		event = { time = 1.40 node = "target_locator_1" particle = "ship_explosion_particle" }
+		event = { time = 2.10 node = "target_locator_2" particle = "ship_burn_particle" }
+		event = { time = 2.10 node = "target_locator_2" particle = "ship_explosion_particle" }
+		event = { time = 3.20 node = "target_locator_3" particle = "ship_explosion_particle" }
+		event = { time = 3.20 node = "target_locator_4" particle = "ship_explosion_air_vent_particle" }
+		event = { time = 4.40 node = "target_locator_5" particle = "ship_burn_particle" }
+		event = { time = 4.40 node = "target_locator_6" particle = "ship_explosion_particle" }
+		event = { time = 6.00 node = "target_locator_7" particle = "ship_burn_particle" }
+		event = { time = 6.00 node = "target_locator_8" particle = "ship_explosion_particle" }
+		event = { time = 7.80 node = "root" particle = "large_ship_explosion_particle" }
+	}
+}
+
+# Mobile Arkship Frame Entity (scale 3.2 applied ONCE on root frame -> scales attached section & locators cleanly; open hollow Foundry bay)
+entity = {
+	name = "EOE_forerunner_ark_ship_frame_entity"
+	pdxmesh = "EOE_forerunner_ark_ship_frame_mesh"
+	scale = 3.2
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+		event = { time = 0 node = "light_locator_01" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_02" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_03" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_04" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "moving"
+		state_time = 5
+		event = { time = 0 node = "light_locator_01" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_02" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_03" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_04" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "working"
+		state_time = 5
+		next_state = "working_looping"
+		event = { time = 0 node = "light_locator_01" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_02" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_03" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_04" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "working_looping"
+		state_time = 5
+		event = { time = 0 node = "light_locator_01" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_02" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_03" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_04" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "death"
+		event = { time = 0.00 node = "root" particle = "large_ship_explosion_particle" sound = { soundeffect = ship_destroyed } }
+		event = { time = 1.40 node = "target_locator_1" particle = "ship_burn_particle" }
+		event = { time = 1.40 node = "target_locator_1" particle = "ship_explosion_particle" }
+		event = { time = 2.10 node = "target_locator_2" particle = "ship_burn_particle" }
+		event = { time = 2.10 node = "target_locator_2" particle = "ship_explosion_particle" }
+		event = { time = 3.20 node = "target_locator_3" particle = "ship_explosion_particle" }
+		event = { time = 3.20 node = "target_locator_4" particle = "ship_explosion_air_vent_particle" }
+		event = { time = 4.40 node = "target_locator_5" particle = "ship_burn_particle" }
+		event = { time = 4.40 node = "target_locator_6" particle = "ship_explosion_particle" }
+		event = { time = 6.00 node = "target_locator_7" particle = "ship_burn_particle" }
+		event = { time = 6.00 node = "target_locator_8" particle = "ship_explosion_particle" }
+		event = { time = 7.80 node = "root" particle = "large_ship_explosion_particle" }
+	}
+}
+
+# Mobile Arkship Section Entity (shares Stage 4 mesh seamlessly; molten core already attached on frame)
+entity = {
+	name = "EOE_forerunner_ark_ship_section_entity"
+	pdxmesh = "EOE_forerunner_ark_stage_4_mesh"
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+	}
+	state = {
+		name = "moving"
+		state_time = 5
+	}
+	state = {
+		name = "working"
+		state_time = 5
+		next_state = "working_looping"
+	}
+	state = {
+		name = "working_looping"
+		state_time = 5
+	}
+	state = {
+		name = "death"
+		event = { time = 0.00 node = "root" particle = "large_ship_explosion_particle" sound = { soundeffect = ship_destroyed } }
+	}
+}

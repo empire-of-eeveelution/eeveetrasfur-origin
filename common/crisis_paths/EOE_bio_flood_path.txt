@@ -1,0 +1,22 @@
+# 生物洪流（Bio-Flood）专属玩家灾飞路径定义（Phase 3 预埋）
+# 激活方式：activate_crisis_progression = EOE_bio_flood_path（由 Phase 3 专属飞升天赋/入口调用）
+EOE_bio_flood_path = {
+	crisis_currency = "EOE_biomass_tide"
+
+	levels = {
+		crisis_EOE_bio_flood_level_1
+		crisis_EOE_bio_flood_level_2
+		crisis_EOE_bio_flood_level_3
+		crisis_EOE_bio_flood_level_4
+		crisis_EOE_bio_flood_level_5
+	}
+
+	objectives = {
+		crisobj_EOE_assimilate_pops
+		crisobj_EOE_field_assimilation
+		crisobj_EOE_conquer_organic_world
+		crisobj_EOE_breed_bio_fleet
+		crisobj_EOE_fluid_espionage
+		crisobj_EOE_colossus_rain
+	}
+}

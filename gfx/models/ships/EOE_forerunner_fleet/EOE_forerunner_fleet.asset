@@ -1,0 +1,103 @@
+# ============================================================================
+# 先行者三阶常备战舰实体定义（迅袭级 / 旅居者级 / 堡垒级）
+# 已正式绑定各自独立的 Blender 导出 .mesh 与 _frame.mesh 模型及 30 挂点 Locator
+# ============================================================================
+
+# --- 1. 迅袭级先行者护卫舰（Harrier-class） ---
+entity = {
+	name = "EOE_forerunner_harrier_frame_entity"
+	pdxmesh = "EOE_forerunner_harrier_frame_mesh"
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+		event = { time = 0 node = "light_locator_01" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_04" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "moving"
+		state_time = 5
+		event = { time = 0 node = "light_locator_01" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_04" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "death"
+		event = { time = 0.00 node = "root" particle = "ship_explosion_particle" sound = { soundeffect = ship_destroyed } }
+		event = { time = 0.90 node = "target_locator_1" particle = "ship_explosion_particle" }
+	}
+}
+
+entity = {
+	name = "EOE_forerunner_harrier_section_entity"
+	pdxmesh = "EOE_forerunner_harrier_mesh"
+}
+
+# --- 2. 旅居者级先行者无畏舰（Sojourner-class） ---
+entity = {
+	name = "EOE_forerunner_sojourner_frame_entity"
+	pdxmesh = "EOE_forerunner_sojourner_frame_mesh"
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+		event = { time = 0 node = "light_locator_01" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_04" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "moving"
+		state_time = 5
+		event = { time = 0 node = "light_locator_01" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_04" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "death"
+		event = { time = 0.00 node = "root" particle = "large_ship_explosion_particle" sound = { soundeffect = ship_destroyed } }
+		event = { time = 1.20 node = "target_locator_1" particle = "ship_explosion_particle" }
+		event = { time = 2.20 node = "target_locator_2" particle = "ship_explosion_particle" }
+		event = { time = 3.20 node = "root" particle = "large_ship_explosion_particle" }
+	}
+}
+
+entity = {
+	name = "EOE_forerunner_sojourner_section_entity"
+	pdxmesh = "EOE_forerunner_sojourner_mesh"
+}
+
+# --- 3. 堡垒级先行者超主力舰（Fortress-class） ---
+entity = {
+	name = "EOE_forerunner_fortress_frame_entity"
+	pdxmesh = "EOE_forerunner_fortress_frame_mesh"
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+		event = { time = 0 node = "light_locator_01" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_02" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_03" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_04" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "moving"
+		state_time = 5
+		event = { time = 0 node = "light_locator_01" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_02" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_03" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "light_locator_04" particle = "ship_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "death"
+		event = { time = 0.00 node = "root" particle = "large_ship_explosion_particle" sound = { soundeffect = ship_destroyed } }
+		event = { time = 1.40 node = "target_locator_1" particle = "ship_explosion_particle" }
+		event = { time = 2.60 node = "target_locator_2" particle = "ship_explosion_particle" }
+		event = { time = 3.80 node = "target_locator_3" particle = "ship_explosion_particle" }
+		event = { time = 5.00 node = "target_locator_4" particle = "large_ship_explosion_particle" }
+	}
+}
+
+entity = {
+	name = "EOE_forerunner_fortress_section_entity"
+	pdxmesh = "EOE_forerunner_fortress_mesh"
+}

@@ -1,0 +1,10 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_ship_EOE_forerunner_hardlight_armor"
+		texturefile = "gfx/interface/icons/ship_parts/EOE_forerunner_hardlight_armor.dds"
+	}
+	spriteType = {
+		name = "GFX_tech_EOE_forerunner_hardlight_armor"
+		texturefile = "gfx/interface/icons/technologies/tech_EOE_forerunner_hardlight_armor.dds"
+	}
+}

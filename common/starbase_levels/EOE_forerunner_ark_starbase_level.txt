@@ -1,0 +1,18 @@
+# ============================================================================
+# 先行者方舟（EOE_forerunner_ark）移动星基/方舟等级定义（4.6 shipclass_starbase 必需注册）
+# ============================================================================
+
+starbase_level_EOE_forerunner_ark = {
+	ship_size = EOE_forerunner_ark
+	starbase_capacity_used = 0
+	picture = "GFX_arkship_blueprint_science_tier_3"
+	show_in_outliner = yes
+	display_shipyard_button = yes
+	ai_weight = { weight = 5 }
+	potential_home_base = yes
+	downgrade_potential = {
+		always = no
+	}
+	module_slots = { 1 2 3 4 5 6 }
+	building_slots = { 1 2 3 4 }
+}

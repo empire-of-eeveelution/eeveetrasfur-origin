@@ -1,0 +1,215 @@
+namespace = EOE_odst
+
+# 执行空投ODST：This/Root = 目标星球(carrier)，From = 执行行动的舰队
+carrier_event = {
+	id = EOE_odst.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = from
+		exists = from.owner
+		from.owner = {
+			has_origin = origin_transfur_eevee
+		}
+		is_colony = yes
+		is_under_colonization = no
+		exists = owner
+		exists = controller
+		NOT = { has_planet_flag = EOE_keyship_interior_planet }
+		NOR = {
+			is_planet_class = pc_shielded
+			is_planet_class = pc_ringworld_shielded
+			is_planet_class = pc_habitat_shielded
+		}
+		OR = {
+			controller = { is_hostile = from.owner }
+			AND = {
+				is_owned_by = from.owner
+				has_ground_combat = yes
+				any_ground_combat_attacker = {
+					exists = owner
+					owner = { is_hostile = from.owner }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { which = EOE_odst_drop_total value = 0 }
+		from = {
+			every_owned_ship = {
+				limit = {
+					has_component = EOE_ODST_DROP_POD
+				}
+				export_modifier_to_variable = {
+					modifier = EOE_odst_drop_pod_count
+					variable = EOE_ship_odst_pods
+				}
+				if = {
+					limit = {
+						check_variable = { which = EOE_ship_odst_pods value < 1 }
+					}
+					set_variable = { which = EOE_ship_odst_pods value = 1 }
+				}
+				root = {
+					change_variable = { which = EOE_odst_drop_total value = prev.EOE_ship_odst_pods }
+				}
+				clear_variable = EOE_ship_odst_pods
+			}
+		}
+
+		if = {
+			limit = {
+				check_variable = { which = EOE_odst_drop_total value >= 1 }
+			}
+			from.owner = {
+				save_event_target_as = EOE_odst_owner
+				owner_main_species = {
+					save_event_target_as = EOE_odst_species
+				}
+			}
+			set_variable = { which = EOE_odst_spawn_left value = EOE_odst_drop_total }
+			while = {
+				limit = {
+					check_variable = { which = EOE_odst_spawn_left value >= 1 }
+				}
+				subtract_variable = { which = EOE_odst_spawn_left value = 1 }
+				create_army = {
+					name = "NAME_EOE_odst_army"
+					owner = event_target:EOE_odst_owner
+					species = event_target:EOE_odst_species
+					type = "EOE_odst_army"
+				}
+			}
+			clear_variable = EOE_odst_spawn_left
+
+			# 兜底检查：若目标敌方星球毫无守军且未走常规攻防结束流程，2天后检查并转化驻防
+			if = {
+				limit = { exists = colony }
+				colony = {
+					colony_event = { id = EOE_odst.3 days = 2 }
+				}
+			}
+		}
+		clear_variable = EOE_odst_drop_total
+	}
+}
+
+# 进攻方获胜（击败敌方守军，含攻占敌星与光复被敌占领的己方星球）：
+# 参照工坊 3650394084 实现，在 on_colony_attackers_win 同帧同步执行 modify_army 原地转为防御类部队，
+# 赶在引擎战后自动上船返回轨道之前完成类型转换（defensive = yes 永不升空变运输船）
+# This = lead attacker, From = colony owner, FromFrom = colony
+country_event = {
+	id = EOE_odst.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = fromfrom
+		fromfrom = {
+			OR = {
+				any_ground_combat_attacker = {
+					army_type = EOE_odst_army
+				}
+				any_planet_army = {
+					army_type = EOE_odst_army
+				}
+			}
+		}
+	}
+
+	immediate = {
+		fromfrom = {
+			every_ground_combat_attacker = {
+				limit = {
+					army_type = EOE_odst_army
+				}
+				modify_army = {
+					name = "NAME_EOE_marine_peacekeeper_army"
+					type = "EOE_marine_peacekeeper_army"
+				}
+			}
+			every_planet_army = {
+				limit = {
+					army_type = EOE_odst_army
+				}
+				modify_army = {
+					name = "NAME_EOE_marine_peacekeeper_army"
+					type = "EOE_marine_peacekeeper_army"
+				}
+			}
+		}
+	}
+}
+
+# 防守方获胜（空投至被敌军入侵的己方星球并击退入侵者）：同帧同步原地转化驻防
+# Root = colony owner, From = attack leader, FromFrom = colony
+country_event = {
+	id = EOE_odst.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = fromfrom
+		fromfrom = {
+			OR = {
+				any_ground_combat_defender = {
+					army_type = EOE_odst_army
+				}
+				any_planet_army = {
+					army_type = EOE_odst_army
+				}
+			}
+		}
+	}
+
+	immediate = {
+		fromfrom = {
+			every_ground_combat_defender = {
+				limit = {
+					army_type = EOE_odst_army
+				}
+				modify_army = {
+					name = "NAME_EOE_marine_peacekeeper_army"
+					type = "EOE_marine_peacekeeper_army"
+				}
+			}
+			every_planet_army = {
+				limit = {
+					army_type = EOE_odst_army
+				}
+				modify_army = {
+					name = "NAME_EOE_marine_peacekeeper_army"
+					type = "EOE_marine_peacekeeper_army"
+				}
+			}
+		}
+	}
+}
+
+# 兜底转化：针对无守军空投等未走常规地面战结算流程的极少数情形，原地 modify_army 转为防御类部队
+colony_event = {
+	id = EOE_odst.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_ground_combat = no
+		any_planet_army = {
+			army_type = EOE_odst_army
+		}
+	}
+
+	immediate = {
+		every_planet_army = {
+			limit = {
+				army_type = EOE_odst_army
+			}
+			modify_army = {
+				name = "NAME_EOE_marine_peacekeeper_army"
+				type = "EOE_marine_peacekeeper_army"
+			}
+		}
+	}
+}

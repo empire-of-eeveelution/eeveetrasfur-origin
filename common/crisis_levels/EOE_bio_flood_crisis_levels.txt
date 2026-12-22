@@ -1,0 +1,192 @@
+# ============================================================================
+# 生物洪流（Bio-Flood）专属灾飞路线 · 5 阶危机等级（15 项完整特权：3/3/3/3/3）
+# 严格遵循 Stellaris 4.6 规范：流态质能阈值 + 阶段突破特殊项目双重解锁 + 升阶叙事链
+# ============================================================================
+
+crisis_EOE_bio_flood_level_1 = {
+	required_crisis_currency = 0
+
+	perks = {
+		menp_EOE_bio_flood_objectives
+		menp_EOE_bio_flood_tide_1
+		menp_EOE_bio_flood_metabolism
+	}
+
+	on_unlock = {
+		hidden_effect = {
+			owner = {
+				set_country_flag = EOE_bio_flood_crisis_active
+				set_country_flag = EOE_bio_flood_crisis_level_1
+				set_variable = { which = EOE_bio_flood_crisis_level value = 1 }
+				country_event = { id = EOE_phase3_prog.10 }
+			}
+		}
+	}
+}
+
+crisis_EOE_bio_flood_level_2 = {
+	allow = {
+		custom_tooltip = {
+			success_text = EOE_bf_lvl2_req_clear
+			fail_text = EOE_bf_lvl2_req
+			has_country_flag = EOE_bio_flood_sp_1_complete
+		}
+		hidden_trigger = {
+			NOT = {
+				has_active_event = {
+					EOE_phase3_prog.15
+				}
+			}
+		}
+	}
+	required_crisis_currency = 1000
+
+	perks = {
+		menp_EOE_bio_flood_infiltration
+		menp_EOE_bio_flood_espionage
+		menp_EOE_bio_flood_bio_armor
+	}
+
+	on_unlock = {
+		hidden_effect = {
+			owner = {
+				set_country_flag = EOE_bio_flood_crisis_level_2
+				set_variable = { which = EOE_bio_flood_crisis_level value = 2 }
+				add_event_chain_counter = {
+					event_chain = "EOE_bio_flood_chain"
+					counter = "EOE_bio_flood_level_reached"
+					amount = 1
+				}
+				country_event = { id = EOE_phase3_prog.20 days = 2 }
+			}
+		}
+	}
+}
+
+crisis_EOE_bio_flood_level_3 = {
+	allow = {
+		custom_tooltip = {
+			success_text = EOE_bf_lvl3_req_clear
+			fail_text = EOE_bf_lvl3_req
+			has_country_flag = EOE_bio_flood_sp_2_complete
+		}
+		hidden_trigger = {
+			NOT = {
+				has_active_event = {
+					EOE_phase3_prog.25
+				}
+			}
+		}
+	}
+	required_crisis_currency = 2500
+
+	perks = {
+		menp_EOE_bio_flood_fluid_predation
+		menp_EOE_bio_flood_colossus_rain
+		menp_EOE_bio_flood_colossus_weapon
+	}
+
+	on_unlock = {
+		hidden_effect = {
+			owner = {
+				set_country_flag = EOE_bio_flood_crisis_level_3
+				set_variable = { which = EOE_bio_flood_crisis_level value = 3 }
+				EOE_init_fluid_predation_system = yes
+				if = {
+					limit = { NOT = { has_technology = tech_colossus } }
+					give_technology = { tech = tech_colossus message = yes }
+				}
+				if = {
+					limit = { NOT = { has_technology = tech_pk_EOE_bio_flood_rain } }
+					give_technology = { tech = tech_pk_EOE_bio_flood_rain message = yes }
+				}
+				add_event_chain_counter = {
+					event_chain = "EOE_bio_flood_chain"
+					counter = "EOE_bio_flood_level_reached"
+					amount = 1
+				}
+				country_event = { id = EOE_phase3_prog.30 days = 2 }
+			}
+		}
+	}
+}
+
+crisis_EOE_bio_flood_level_4 = {
+	allow = {
+		custom_tooltip = {
+			success_text = EOE_bf_lvl4_req_clear
+			fail_text = EOE_bf_lvl4_req
+			has_country_flag = EOE_bio_flood_sp_3_complete
+		}
+		hidden_trigger = {
+			NOT = {
+				has_active_event = {
+					EOE_phase3_prog.35
+				}
+			}
+		}
+	}
+	required_crisis_currency = 5000
+
+	perks = {
+		menp_EOE_bio_flood_array_blueprint
+		menp_EOE_bio_flood_hive_mobilization
+		menp_EOE_bio_flood_biomass_grid
+	}
+
+	on_unlock = {
+		hidden_effect = {
+			owner = {
+				set_country_flag = EOE_bio_flood_crisis_level_4
+				set_variable = { which = EOE_bio_flood_crisis_level value = 4 }
+				add_event_chain_counter = {
+					event_chain = "EOE_bio_flood_chain"
+					counter = "EOE_bio_flood_level_reached"
+					amount = 1
+				}
+				country_event = { id = EOE_phase3_prog.40 days = 2 }
+			}
+		}
+	}
+}
+
+crisis_EOE_bio_flood_level_5 = {
+	allow = {
+		custom_tooltip = {
+			success_text = EOE_bf_lvl5_req_clear
+			fail_text = EOE_bf_lvl5_req
+			has_country_flag = EOE_bio_flood_sp_4_complete
+		}
+		hidden_trigger = {
+			NOT = {
+				has_active_event = {
+					EOE_phase3_prog.45
+				}
+			}
+		}
+		is_subject = no
+	}
+	required_crisis_currency = 10000
+
+	perks = {
+		menp_EOE_bio_flood_apotheosis
+		menp_EOE_bio_flood_final_array
+		menp_EOE_bio_flood_endless_tide
+	}
+
+	on_unlock = {
+		hidden_effect = {
+			owner = {
+				set_country_flag = EOE_bio_flood_crisis_level_5
+				set_variable = { which = EOE_bio_flood_crisis_level value = 5 }
+				add_event_chain_counter = {
+					event_chain = "EOE_bio_flood_chain"
+					counter = "EOE_bio_flood_level_reached"
+					amount = 1
+				}
+				end_event_chain = EOE_bio_flood_chain
+				EOE_trigger_bio_flood_crisis_final_war = yes
+			}
+		}
+	}
+}

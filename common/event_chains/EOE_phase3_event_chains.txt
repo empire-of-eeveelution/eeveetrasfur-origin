@@ -1,0 +1,25 @@
+# ============================================================================
+# 液化同化扩展 · Phase 3 双轨 5 阶星海野望事件链（情报日志进度跟踪）
+# ============================================================================
+
+EOE_bio_flood_chain = {
+	picture = GFX_evt_genetic_modification
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	situation_log_category = ambitions
+	counter = {
+		EOE_bio_flood_level_reached = {
+			max = 5
+		}
+	}
+}
+
+EOE_mantle_reclaimer_chain = {
+	picture = GFX_evt_society_research
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	situation_log_category = ambitions
+	counter = {
+		EOE_mantle_level_reached = {
+			max = 5
+		}
+	}
+}

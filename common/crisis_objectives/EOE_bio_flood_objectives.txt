@@ -1,0 +1,47 @@
+# ============================================================================
+# 生物洪流（Bio-Flood）专属灾飞路线 · 天灾目标骨架（Phase 3 预埋）
+# 通过 complete_crisis_objective = <key> 发放「流态质能」（EOE_biomass_tide）
+# 未激活 EOE_bio_flood_path 时调用无任何副作用
+# ============================================================================
+
+# 1. 轨道气溶胶/日常同化外星人口
+crisobj_EOE_assimilate_pops = {
+	reward = {
+		base = 20
+	}
+}
+
+# 2. 流态渗入先锋在地面战中击杀并现场同化增殖敌方有机陆军
+crisobj_EOE_field_assimilation = {
+	reward = {
+		base = 35
+	}
+}
+
+# 3. 攻占敌方有机殖民地（Phase 3 挂接 on_planet_conquered / on_colony_attackers_win）
+crisobj_EOE_conquer_organic_world = {
+	reward = {
+		base = 250
+	}
+}
+
+# 4. 培育太空战斗生物 / 扩编生物战舰或基因样本入库（Phase 3 挂接）
+crisobj_EOE_breed_bio_fleet = {
+	reward = {
+		base = 60
+	}
+}
+
+# 5. 完成液态潜入谍报行动（潜伏同化细胞 / 窃取外星基因，Phase 3 挂接）
+crisobj_EOE_fluid_espionage = {
+	reward = {
+		base = 150
+	}
+}
+
+# 6. 使用生物巨像「全球胶质降雨」重构整颗敌方星球（Phase 3 挂接）
+crisobj_EOE_colossus_rain = {
+	reward = {
+		base = 600
+	}
+}

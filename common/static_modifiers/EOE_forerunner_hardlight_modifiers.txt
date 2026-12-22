@@ -1,0 +1,9 @@
+# Deficit modifier for Halo 4 Forerunner Hardlight
+sr_EOE_hardlight_deficit = {
+	ship_weapon_damage = -0.25
+	ship_armor_mult = -0.25
+	ship_shield_mult = -0.25
+	ship_speed_mult = -0.25
+	planet_metallurgists_produces_mult = -0.50
+	planet_artisans_produces_mult = -0.50
+}

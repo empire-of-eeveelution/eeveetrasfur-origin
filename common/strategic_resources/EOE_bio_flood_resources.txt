@@ -1,0 +1,10 @@
+# 生物洪流（Bio-Flood）专属灾飞路线危机货币（Phase 3 预埋）
+# 参考原版 feral_insight / advanced_logic：不可交易、不占用常规顶部资源栏
+EOE_biomass_tide = {
+	tradable = no
+	category = other
+
+	ai_weight = {
+		weight = 1
+	}
+}

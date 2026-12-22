@@ -1,0 +1,192 @@
+# ============================================================================
+# 温和线「万物衣钵」三种先行者战舰核心区段模板
+# 所有区段零额外资源造价，与 ship_size 的 components_add_to_cost = no 配合实现严格固定硬光造价
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# 1. 迅袭级先行者护卫舰核心舰体（1G + 2M + 2P | 4M 通用 + 2A 辅助）
+# ----------------------------------------------------------------------------
+ship_section_template = {
+	key = "EOE_FORERUNNER_HARRIER_CORE_SECTION"
+	ship_size = EOE_forerunner_harrier
+	fits_on_slot = mid
+	entity = "EOE_forerunner_harrier_section_entity"
+	should_draw_components = no
+	icon = "GFX_ship_part_core_mid"
+
+	component_slot = {
+		name = "TORPEDO_01"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "MEDIUM_GUN_01"
+		template = "invisible_medium_turret"
+		locatorname = "medium_gun_01"
+	}
+	component_slot = {
+		name = "MEDIUM_GUN_02"
+		template = "invisible_medium_turret"
+		locatorname = "medium_gun_02"
+	}
+	component_slot = {
+		name = "PD_01"
+		template = "invisible_point_defence_turret"
+		locatorname = "medium_gun_03"
+	}
+	component_slot = {
+		name = "PD_02"
+		template = "invisible_point_defence_turret"
+		locatorname = "medium_gun_04"
+	}
+
+	medium_utility_slots = 4
+	aux_utility_slots = 2
+}
+
+# ----------------------------------------------------------------------------
+# 2. 旅居者级先行者无畏舰核心舰体（1X + 4L + 2M + 1H | 8L 通用 + 3A 辅助）
+# ----------------------------------------------------------------------------
+ship_section_template = {
+	key = "EOE_FORERUNNER_SOJOURNER_CORE_SECTION"
+	ship_size = EOE_forerunner_sojourner
+	fits_on_slot = mid
+	entity = "EOE_forerunner_sojourner_section_entity"
+	should_draw_components = no
+	icon = "GFX_ship_part_core_mid"
+
+	component_slot = {
+		name = "EXTRA_LARGE_01"
+		template = "invisible_extra_large_fixed"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "LARGE_GUN_01"
+		template = "invisible_large_turret"
+		locatorname = "large_gun_01"
+	}
+	component_slot = {
+		name = "LARGE_GUN_02"
+		template = "invisible_large_turret"
+		locatorname = "large_gun_02"
+	}
+	component_slot = {
+		name = "LARGE_GUN_03"
+		template = "invisible_large_turret"
+		locatorname = "large_gun_03"
+	}
+	component_slot = {
+		name = "LARGE_GUN_04"
+		template = "invisible_large_turret"
+		locatorname = "large_gun_04"
+	}
+	component_slot = {
+		name = "MEDIUM_GUN_01"
+		template = "invisible_medium_turret"
+		locatorname = "medium_gun_01"
+	}
+	component_slot = {
+		name = "MEDIUM_GUN_02"
+		template = "invisible_medium_turret"
+		locatorname = "medium_gun_02"
+	}
+	component_slot = {
+		name = "STRIKE_CRAFT_01"
+		template = "large_strike_craft"
+		locatorname = "strike_craft_locator_01"
+	}
+
+	large_utility_slots = 8
+	aux_utility_slots = 3
+}
+
+# ----------------------------------------------------------------------------
+# 3. 堡垒级先行者超主力舰核心舰体（1T + 2X + 6L + 2H + 4P | 14L 通用 + 4A 辅助）
+# ----------------------------------------------------------------------------
+ship_section_template = {
+	key = "EOE_FORERUNNER_FORTRESS_CORE_SECTION"
+	ship_size = EOE_forerunner_fortress
+	fits_on_slot = mid
+	entity = "EOE_forerunner_fortress_section_entity"
+	should_draw_components = no
+	icon = "GFX_ship_part_core_mid"
+
+	component_slot = {
+		name = "TITANIC_01"
+		template = "invisible_titanic_fixed"
+		locatorname = "planet_killer_gun_01"
+	}
+	component_slot = {
+		name = "EXTRA_LARGE_01"
+		template = "invisible_extra_large_fixed"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "EXTRA_LARGE_02"
+		template = "invisible_extra_large_fixed"
+		locatorname = "large_gun_07"
+	}
+	component_slot = {
+		name = "LARGE_GUN_01"
+		template = "invisible_large_turret"
+		locatorname = "large_gun_01"
+	}
+	component_slot = {
+		name = "LARGE_GUN_02"
+		template = "invisible_large_turret"
+		locatorname = "large_gun_02"
+	}
+	component_slot = {
+		name = "LARGE_GUN_03"
+		template = "invisible_large_turret"
+		locatorname = "large_gun_03"
+	}
+	component_slot = {
+		name = "LARGE_GUN_04"
+		template = "invisible_large_turret"
+		locatorname = "large_gun_04"
+	}
+	component_slot = {
+		name = "LARGE_GUN_05"
+		template = "invisible_large_turret"
+		locatorname = "large_gun_05"
+	}
+	component_slot = {
+		name = "LARGE_GUN_06"
+		template = "invisible_large_turret"
+		locatorname = "large_gun_06"
+	}
+	component_slot = {
+		name = "PD_01"
+		template = "invisible_point_defence_turret"
+		locatorname = "medium_gun_01"
+	}
+	component_slot = {
+		name = "PD_02"
+		template = "invisible_point_defence_turret"
+		locatorname = "medium_gun_02"
+	}
+	component_slot = {
+		name = "PD_03"
+		template = "invisible_point_defence_turret"
+		locatorname = "medium_gun_03"
+	}
+	component_slot = {
+		name = "PD_04"
+		template = "invisible_point_defence_turret"
+		locatorname = "medium_gun_04"
+	}
+	component_slot = {
+		name = "STRIKE_CRAFT_01"
+		template = "large_strike_craft"
+		locatorname = "strike_craft_locator_01"
+	}
+	component_slot = {
+		name = "STRIKE_CRAFT_02"
+		template = "large_strike_craft"
+		locatorname = "strike_craft_locator_02"
+	}
+
+	large_utility_slots = 14
+	aux_utility_slots = 4
+}

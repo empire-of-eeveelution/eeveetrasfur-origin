@@ -1,0 +1,8 @@
+# 先行者方舟（Installation 00）隐形空间锚点：
+# 用于在遭遇静默 delete_ship / delete_fleet / 抹除殖民地脚本时，将克隆复活的方舟精确刷回原位坐标
+ambient_object = {
+	name = "EOE_ark_spatial_anchor_object"
+	entity = "EOE_ark_invisible_anchor_entity"
+	selectable = no
+	show_name = no
+}

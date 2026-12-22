@@ -1,0 +1,67 @@
+EOE_drop_odst_action = {
+	user_scope = fleet
+	scope = planet
+
+	possible = {
+		custom_tooltip = {
+			fail_text = EOE_drop_odst_target_fail_tt
+			is_colony = yes
+			is_under_colonization = no
+			exists = owner
+			exists = controller
+			NOT = { has_planet_flag = EOE_keyship_interior_planet }
+			NOR = {
+				is_planet_class = pc_shielded
+				is_planet_class = pc_ringworld_shielded
+				is_planet_class = pc_habitat_shielded
+			}
+			OR = {
+				controller = { is_hostile = from.owner }
+				AND = {
+					is_owned_by = from.owner
+					has_ground_combat = yes
+					any_ground_combat_attacker = {
+						exists = owner
+						owner = { is_hostile = from.owner }
+					}
+				}
+			}
+		}
+	}
+
+	button_visible = {
+		exists = owner
+		owner = {
+			has_origin = origin_transfur_eevee
+			is_ai = no
+		}
+		any_owned_ship = {
+			has_component = EOE_ODST_DROP_POD
+		}
+	}
+
+	button_clickable = {
+		custom_tooltip = {
+			fail_text = EOE_drop_odst_in_combat_fail_tt
+			is_in_combat = no
+		}
+	}
+
+	on_completed = on_EOE_odst_drop_planet_reached
+	tooltip = EOE_drop_odst_button_tooltip
+	icon = GFX_fleet_order_button_land_armies
+	icon_selected = GFX_fleet_order_button_land_armies_selected
+	activity_key = EOE_drop_odst_activity_key
+	progress_activity_key = EOE_drop_odst_progress_activity_key
+	context_menu_name = EOE_drop_odst_context_menu
+	required_progress = 10
+	cooldown = 180
+	wait = no
+
+	ai = {
+		ai_minister = none
+		weight = {
+			base = 0
+		}
+	}
+}

@@ -1,0 +1,69 @@
+tech_forerunner_hardlight_cannon = {
+	area = physics
+	cost = 50000
+	tier = 5
+	category = { particles }
+	is_rare = yes
+	
+	weight = 0
+	
+	is_reverse_engineerable = no
+	
+	potential = {
+		owner = { has_country_flag = can_research_forerunner_hardlight_cannon }
+	}
+	
+	weight_modifier = {
+		factor = 10000
+	}
+	
+	ai_weight = {
+		factor = 0		
+	}
+}
+tech_forerunner_computer = {
+	area = physics
+	cost = 50000
+	tier = 5
+	category = { particles }
+	is_rare = yes
+	
+	weight = 0
+	
+	is_reverse_engineerable = no
+	
+	potential = {
+		owner = { has_country_flag = can_research_forerunner_computer }
+	}
+	
+	weight_modifier = {
+		factor = 10000
+	}
+	
+	ai_weight = {
+		factor = 0		
+	}
+}
+tech_research_forerunner_thruster = {
+	area = physics
+	cost = 50000
+	tier = 5
+	category = { particles }
+	is_rare = yes
+	
+	weight = 0
+	
+	is_reverse_engineerable = no
+	
+	potential = {
+		owner = { has_country_flag = can_research_forerunner_thruster }
+	}
+	
+	weight_modifier = {
+		factor = 10000
+	}
+	
+	ai_weight = {
+		factor = 0		
+	}
+}

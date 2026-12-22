@@ -1,0 +1,34 @@
+# 液化同化扩展 · Phase 2 专属稀有科技（仅由核子高级科研系统授予，不进入随机科技池）
+
+# 温和·衣钵救赎线 A3：虚境隔绝胶质膜
+tech_EOE_shroud_insulation = {
+	area = society
+	category = { biology }
+	tier = 4
+	cost = @tier4cost3
+	is_rare = yes
+	weight = 0
+
+	ai_weight = {
+		factor = 0
+	}
+}
+
+# 激进·生物洪流线 B1：流态渗透作战学说
+tech_EOE_fluid_warfare = {
+	area = society
+	category = { biology }
+	tier = 4
+	cost = @tier4cost3
+	is_rare = yes
+	weight = 0
+
+	modifier = {
+		army_health = 0.20
+		army_disengage_chance_mult = 0.25
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+}

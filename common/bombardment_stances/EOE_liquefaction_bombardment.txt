@@ -1,0 +1,49 @@
+# 激进·生物洪流线 B1：气溶胶同化播撒（极低建筑破坏、高驻军杀伤、每30天将敌星有机人口转化为伊布并累积内应突击）
+EOE_transfur_aerosol = {
+	trigger = {
+		owner = {
+			has_origin = origin_transfur_eevee
+			has_country_flag = EOE_transfur_path_radical
+			has_country_flag = research_EOE_fluid_warfare
+		}
+		NOT = {
+			any_owned_ship = {
+				has_ship_flag = behemoth_hatchling_ship
+			}
+		}
+	}
+
+	default = no
+
+	stop_when_armies_dead = no
+	stop_when_ground_combat = no
+	accept_surrender = yes
+	abduct_pops = no
+
+	planet_damage = 0.10
+	army_damage = 1.60
+
+	kill_pop_chance = {
+		base = 0.10
+		modifier = {
+			factor = 0
+			species = {
+				is_robotic_species = yes
+			}
+		}
+	}
+	min_pops_to_kill_pop = 200
+	kill_pop_amount = { min = 0 max = 50 }
+
+	# root = fleet, from = planet
+	ai_weight = {
+		weight = 15
+		modifier = {
+			factor = 0.01
+			exists = from
+			from = {
+				owner = { NOT = { is_hostile = root.owner } }
+			}
+		}
+	}
+}

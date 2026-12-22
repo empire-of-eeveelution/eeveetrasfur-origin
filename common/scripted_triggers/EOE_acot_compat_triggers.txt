@@ -1,0 +1,31 @@
+# ============================================================================
+# 高级科研系统 × ACOT（Ancient Cache of Technologies）兼容层 · 触发器
+# ============================================================================
+# 对接点（均取自 ACOT 源码）：
+#   acot_activated                   <- events/acot_start_up_events.txt:9（on_game_start 必定设置）
+#   tech_dark_matter_power_core_dm   <- common/scripted_triggers/acot_scripted_triggers_alpha_matter_events.txt:67（δ级暗物质核心科技）
+#   databank_acquired                <- common/scripted_effects/acot_alpha_matter_effects.txt:85（已获取先驱者数据库）
+#   acot_databank_sophia_agreed      <- events/acot_precursor_databank_events.txt:373（已完成数据库人格接入）
+#
+# 当存档未启用 ACOT 时，has_global_flag = acot_activated 返回 false，
+# 相关选项不会出现在高级科研系统界面中。
+# ============================================================================
+
+# ACOT 模组是否已在当前存档启用
+EOE_acot_enabled = {
+	has_global_flag = acot_activated
+}
+
+# 玩家是否已掌握 ACOT δ（Delta）级科技
+EOE_has_acot_delta_tech = {
+	has_technology = tech_dark_matter_power_core_dm
+}
+
+# 玩家是否已拥有先驱者数据库（本高级科研项目完成，或已通过 ACOT 原生途径获得）
+EOE_acot_databank_already_owned = {
+	OR = {
+		has_country_flag = research_acot_precursor_databank
+		has_country_flag = databank_acquired
+		has_country_flag = acot_databank_sophia_agreed
+	}
+}

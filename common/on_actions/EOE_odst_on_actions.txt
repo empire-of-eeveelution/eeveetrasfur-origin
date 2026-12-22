@@ -1,0 +1,17 @@
+on_EOE_odst_drop_planet_reached = {
+	events = {
+		EOE_odst.1
+	}
+}
+
+on_colony_attackers_win = {
+	events = {
+		EOE_odst.2
+	}
+}
+
+on_colony_defenders_win = {
+	events = {
+		EOE_odst.4
+	}
+}

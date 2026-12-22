@@ -1,0 +1,216 @@
+# 液化同化扩展 · Phase 1 专属政策
+# 1. 胶质相态调控（全路线共用流态生理政策）
+EOE_gel_phase_policy = {
+	category = society
+
+	potential = {
+		has_origin = origin_transfur_eevee
+	}
+
+	option = {
+		name = "EOE_gel_phase_solid"
+
+		policy_flags = {
+			EOE_gel_phase_solid
+		}
+
+		modifier = {
+			all_technology_research_speed = 0.05
+			country_unity_produces_mult = 0.10
+		}
+
+		ai_weight = {
+			factor = 10
+		}
+	}
+
+	option = {
+		name = "EOE_gel_phase_semi_fluid"
+
+		policy_flags = {
+			EOE_gel_phase_semi_fluid
+		}
+
+		modifier = {
+			pop_housing_usage_mult = -0.20
+			planet_building_build_speed_mult = 0.20
+			planet_jobs_worker_produces_mult = 0.10
+			country_unity_produces_mult = -0.05
+		}
+
+		ai_weight = {
+			factor = 5
+		}
+	}
+
+	option = {
+		name = "EOE_gel_phase_liquid_alert"
+
+		policy_flags = {
+			EOE_gel_phase_liquid_alert
+		}
+
+		modifier = {
+			planet_orbital_bombardment_damage = -0.35
+			army_defense_health_mult = 0.35
+			army_defense_damage_mult = 0.20
+			planet_jobs_specialist_produces_mult = -0.10
+		}
+
+		ai_weight = {
+			factor = 2
+			modifier = {
+				factor = 10
+				is_at_war = yes
+			}
+		}
+	}
+}
+
+# 2. 同化神经协议（直面 EK 级意识重置缺陷；中后期对接双轨互斥路线）
+EOE_assimilation_neural_policy = {
+	category = society
+
+	potential = {
+		has_origin = origin_transfur_eevee
+	}
+
+	option = {
+		name = "EOE_assimilation_neural_raw"
+
+		policy_flags = {
+			EOE_assimilation_neural_raw
+		}
+
+		modifier = {
+			planet_stability_add = 5
+			pop_government_ethic_attraction = 0.25
+			all_technology_research_speed = -0.05
+			country_trust_cap_add = -15
+		}
+
+		ai_weight = {
+			factor = 5
+		}
+	}
+
+	option = {
+		name = "EOE_assimilation_neural_anchored"
+
+		potential = {
+			has_country_flag = research_EOE_memory_anchoring
+		}
+
+		valid = {
+			custom_tooltip = {
+				fail_text = EOE_assimilation_neural_radical_locked_tt
+				NOT = { has_country_flag = EOE_transfur_path_radical }
+			}
+		}
+
+		policy_flags = {
+			EOE_assimilation_neural_anchored
+		}
+
+		modifier = {
+			diplo_weight_mult = 0.10
+			country_trust_cap_add = 25
+			country_trust_growth = 0.25
+			planet_jobs_society_research_produces_mult = 0.10
+		}
+
+		ai_weight = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = "EOE_assimilation_neural_flood"
+
+		potential = {
+			has_country_flag = EOE_transfur_path_radical
+		}
+
+		policy_flags = {
+			EOE_assimilation_neural_flood
+		}
+
+		modifier = {
+			army_damage_mult = 0.20
+			army_morale = 0.25
+			army_collateral_damage_mult = -0.35
+			planet_stability_add = 10
+			country_trust_cap_add = -35
+		}
+
+		ai_weight = {
+			factor = 25
+		}
+	}
+}
+
+# 3. 虚境光环抑制协议（温和线 A3「虚境隔绝胶质膜」解锁；兼容灵飞玩家手动关闭，开启时联动灵督/虚境导师飞地信任度与提前购入虚境封印科技）
+EOE_shroud_suppression_policy = {
+	category = society
+
+	potential = {
+		has_origin = origin_transfur_eevee
+		has_country_flag = research_EOE_shroud_insulation
+	}
+
+	option = {
+		name = "EOE_shroud_suppression_enabled"
+
+		policy_flags = {
+			EOE_shroud_suppression_enabled
+		}
+
+		modifier = {
+			psionic_aura_resistance_mult = 0.75
+		}
+
+		on_enabled = {
+			hidden_effect = {
+				if = {
+					limit = {
+						NOR = {
+							has_psionic_ascension = yes
+							is_psionic = yes
+						}
+					}
+					set_country_flag = has_encountered_psionic_auras
+				}
+			}
+		}
+
+		ai_weight = {
+			factor = 20
+			modifier = {
+				factor = 0
+				OR = {
+					has_psionic_ascension = yes
+					is_psionic = yes
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EOE_shroud_suppression_disabled"
+
+		policy_flags = {
+			EOE_shroud_suppression_disabled
+		}
+
+		ai_weight = {
+			factor = 5
+			modifier = {
+				factor = 10
+				OR = {
+					has_psionic_ascension = yes
+					is_psionic = yes
+				}
+			}
+		}
+	}
+}

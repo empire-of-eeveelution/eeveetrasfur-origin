@@ -1,0 +1,51 @@
+# ============================================================================
+# 先行者方舟（Installation 00）移动殖民地行星类别（依托 4.6 游牧 DLC carries_colony 机制）
+# 兼容常规帝国（无需 is_nomadic = yes 即可完全建设区划、建筑并源源不断产出海量硬光）
+# ============================================================================
+
+pc_EOE_forerunner_ark = {
+	entity = "continental_planet" # 移动殖民地忽略此项，实际渲染舰船本体模型
+	icon = GFX_planet_type_science_arkship_3
+	icon_large = GFX_planet_type_science_arkship_3_big
+	picture = pc_halo_shield_world
+
+	climate = "artificial"
+	initial = no
+	starting_planet = no
+	starting_district = district_halo_ring_housing
+
+	atmosphere_color		= hsv { 0.56 0.55 1.15 }
+	atmosphere_intensity	= 1.0
+	atmosphere_width		= 0.6
+
+	min_distance_from_sun = 40
+	max_distance_from_sun = 120
+	spawn_odds = 0
+
+	extra_orbit_size = 0
+	extra_planet_count = 0
+
+	planet_size = { min = 30 max = 30 }
+
+	colonizable = yes
+	ideal = yes
+	district_set = halo_ring
+	uses_alternative_skies_for_moons = no
+	uses_alternative_skies_if_has_orbital_ring = no
+	is_artificial_planet = yes
+	default_planet_selection = yes
+	show_city = no
+
+	modifier = {
+		pop_environment_tolerance = 1.0
+		planet_orbital_bombardment_damage = -1.0
+		planet_max_districts_add = 10
+		planet_building_capacity_add = 4
+		pop_housing_usage_mult = -0.25
+		planet_EOE_hardlight_engineers_produces_mult = 1.0
+		planet_jobs_alloys_produces_mult = 0.50
+	}
+
+	carry_cap_per_free_district = 1
+	single_build_queue = yes
+}

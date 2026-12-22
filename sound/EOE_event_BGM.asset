@@ -1,0 +1,4 @@
+sound = {
+	name = "event_big_event_histroy"
+	file = "event/autumn_dream.wav"
+}

@@ -1,0 +1,57 @@
+# ============================================================================
+# 鸿蒙之眼（Eye of Harmony）解锁科技
+# 需先掌握「先行者硬光」与「巨型工程」；所有路线（含宇宙创生天灾路线）均可正常抽取
+# ============================================================================
+
+tech_EOE_eye_of_harmony = {
+	area = physics
+	category = { field_manipulation }
+	tier = 5
+	cost = 80000
+	is_rare = yes
+	is_reverse_engineerable = no
+	icon = "tech_EOE_eye_of_harmony"
+
+	prerequisites = {
+		"tech_EOE_forerunner_hardlight"
+		"tech_mega_engineering"
+	}
+
+	weight = @tier5weight1
+
+	prereqfor_desc = {
+		custom = {
+			title = "EOE_TECH_UNLOCK_EYE_OF_HARMONY_TITLE"
+			desc = "EOE_TECH_UNLOCK_EYE_OF_HARMONY_DESC"
+		}
+	}
+
+	weight_modifier = {
+		factor = 1.0
+		modifier = {
+			factor = 2.0
+			has_galactic_wonders = yes
+		}
+		modifier = {
+			factor = 2.5
+			has_ascension_perk = ap_cosmogenesis
+		}
+		modifier = {
+			factor = 1.5
+			OR = {
+				has_trait_in_council = { TRAIT = leader_trait_curator }
+				has_trait_in_council = { TRAIT = leader_trait_maniacal }
+				has_trait_in_council = { TRAIT = leader_trait_maniacal_2 }
+				has_trait_in_council = { TRAIT = leader_trait_maniacal_3 }
+			}
+		}
+		inline_script = {
+			script = technologies/rare_technologies_weight_modifiers
+			TECHNOLOGY = tech_EOE_eye_of_harmony
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+}

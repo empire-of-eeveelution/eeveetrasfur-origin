@@ -1,0 +1,62 @@
+﻿l_simp_chinese:
+ # ============================================================================
+ # 先行者方舟（Installation 00）移动殖民地、五段巨构与铸环协议本地化
+ # ============================================================================
+
+ # 移动殖民地行星类别与专属区划
+ pc_EOE_forerunner_ark:0 "先行者方舟"
+ pc_EOE_forerunner_ark_desc:0 "归复者重铸的超级移动工业巨构——既是一座能在星海间自由折跃、搭载庞大超级船坞群的不朽圣舰，也是一座拥有庞大铸造熔炉、源源不断合成先行者硬光并能随时铸造全新环形世界的移动殖民地。"
+ district_EOE_ark_hardlight_foundry:0 "方舟硬光铸造熔炉"
+ district_EOE_ark_hardlight_foundry_plural:0 "方舟硬光铸造熔炉"
+ district_EOE_ark_hardlight_foundry_desc:0 "利用先行者方舟核心的跨维度真空零点熔炉，全自动与工程团队协同运行，每月源源不断铸造海量先行者硬光与精密合金。"
+
+ # 移动殖民地巨舰 ship_size 与核心配件
+ EOE_forerunner_ark:0 "先行者方舟"
+ EOE_forerunner_ark_plural:0 "先行者方舟"
+ EOE_forerunner_ark_DESC:0 "采用游牧方舟移动殖民地机制的终极先行者工业巨舰。内置完整殖民地与庞大的移动船坞群，自身受到跨维度量子备份保护——§G绝对不可被常规战斗摧毁，即便被直接删船、删殖民地或清除舰队的脚本命中，亦会立刻在原位复制并完整重构再生§!。"
+ EOE_FORERUNNER_ARK_SECTION:0 "先行者方舟核心铸造船体"
+ EOE_ARK_VACUUM_CORE:0 "方舟零点铸造核心"
+ EOE_ARK_VACUUM_CORE_DESC:0 "汲取跃迁滑流真空零点能的巨构级主反应炉，同时为方舟的工业熔炉、移动船坞与绝对护盾供能。"
+ EOE_ARK_SLIPSPACE_DRIVE:0 "方舟跨星系滑流折跃阵列"
+ EOE_ARK_SLIPSPACE_DRIVE_DESC:0 "允许整座工业方舟巨构轻松跃迁至银河任意角落、就地展开铸造与铸环作业。"
+ EOE_ARK_TORSION_THRUSTER:0 "方舟扭转力场主推进器"
+ EOE_ARK_TORSION_THRUSTER_DESC:0 "驱动巨构级方舟在星系间优雅航行的无工质扭转力场引擎。"
+ EOE_ARK_ANCILLA_COMPUTER:0 "方舟中枢辅助智能"
+ EOE_ARK_ANCILLA_COMPUTER_DESC:0 "统筹整座方舟工业调度、船坞生产与舰载机防空网络的先行者最高级辅助智能。"
+ EOE_ARK_SENSOR_ARRAY:0 "方舟全域滑流传感阵列"
+ EOE_ARK_SENSOR_ARRAY_DESC:0 "穿透星云与跨维度扰动的先行者方舟级超距探测阵列，赋予整座方舟辽阔的星图视野与极高防空追踪精度。"
+ starbase_level_EOE_forerunner_ark:0 "先行者方舟"
+ NAME_EOE_Forerunner_Ark_Design:0 "零号设施·铸造方舟级"
+ NAME_EOE_Forerunner_Ark_Fleet:0 "先行者方舟"
+ NAME_EOE_Forerunner_Ark_Ship:0 "先行者方舟·零号设施"
+ NAME_EOE_Forerunner_Ark_Colony:0 "先行者方舟·铸造核心"
+ EOE_ark_spatial_anchor_object:0 "方舟空间量子锚点"
+
+ # 先行者方舟五段式巨构
+ EOE_forerunner_ark_0:0 "先行者「方舟」选址基座"
+ EOE_forerunner_ark_0_DESC:0 "在恒星轨道铺设先行者方舟（Installation 00）的巨型花瓣铸造骨架基座，为重现先祖最伟大的工业奇迹迈出第一步。"
+ EOE_forerunner_ark_0_MEGASTRUCTURE_DETAILS:0 "温和线「万物衣钵」第 4 阶解锁（帝国限造一座）。每阶段均大幅产出 £sr_EOE_hardlight£ §H先行者硬光§!；终极阶段完工后将化为可自由航行、可殖民、绝对不朽且能直接铸造全新环形世界的移动殖民地巨舰§G「先行者方舟」§!。"
+ EOE_forerunner_ark_1:0 "先行者「方舟」花瓣铸造臂架"
+ EOE_forerunner_ark_1_DESC:0 "向外延展巨大的对称铸造臂架并部署首批硬光合成阵列，大幅提升帝国硬光产量。"
+ EOE_forerunner_ark_2:0 "先行者「方舟」核心熔炉点火"
+ EOE_forerunner_ark_2_DESC:0 "点亮方舟中央的微型恒星级工业铸造熔炉，使整座巨构成为足以供养全银河舰队的硬光产线。"
+ EOE_forerunner_ark_3:0 "先行者「方舟」滑流推进阵列"
+ EOE_forerunner_ark_3_DESC:0 "为整座巨构加装跨星系滑流折跃与扭转力场引擎，准备脱离恒星引力束缚并启动移动殖民地协议。"
+ EOE_forerunner_ark_4:0 "先行者「方舟」终极启封"
+ EOE_forerunner_ark_4_DESC:0 "温和线「万物衣钵」第 5 阶解锁。彻底启封方舟的全部工业熔炉与跨维度量子备份护盾，使其脱离固定施工架，化为绝对不朽的移动殖民地巨舰正式起航！"
+ EOE_forerunner_ark_one_per_empire:0 "§R每个帝国最多只能建造一座先行者「方舟」。§!"
+
+ # 方舟铸环决策
+ decision_EOE_ark_forge_ringworld:0 "§H启动方舟铸造熔炉：铸造环形世界§!"
+ decision_EOE_ark_forge_ringworld_desc:0 "令先行者方舟在当前星系原地锚定并全力启动中央铸造熔炉，直接拆解当前星系内全部死寂星体，铸造出一座完整的可殖民环形世界！铸环施工期间方舟将被锁定在原地直至完工。"
+ decision_EOE_ark_forge_ringworld_effect_tt:0 "施工期间§Y先行者方舟将被锁定在原地无法移动§!；完工后自动解除锁定，拆解当前星系内所有非恒星行星与小行星带，按标准轨道铸造一座§G完整的可殖民环形世界§!（存在冷却时间）。"
+ EOE_ark_forge_ring_cooldown_tt:0 "§R方舟铸造熔炉正在散热充能中，暂无法再次执行铸环协议。§!"
+
+ # 启封与铸环事件
+ EOE_ark.1.name:0 "零号设施启封：先行者「方舟」起航！"
+ EOE_ark.1.desc:0 "伴随滑流空间泛起的耀眼蓝金涟漪，宏伟的施工穹架轰然开启——归复者亲手重铸的终极工业奇迹§G「先行者方舟（Installation 00）」§!正式脱离恒星轨道，以一座能够自由航行于星海间的巨型移动殖民地之姿展现在全银河面前！\n\n方舟内部已预装全套硬光铸造熔炉区划与大型移动船坞群，不仅能为我方源源不断地生产海量 £sr_EOE_hardlight£ §H先行者硬光§!，更搭载了跨越维度的量子锚定备份系统——无论遭遇何种常规火力还是抹除法则的打击，方舟都将瞬间在原位重构再生。\n\n更令人震撼的是，只要将方舟驶入任意无宜居星体的单恒星系，我们随时可以通过方舟的星球决策启动§Y「方舟铸环协议」§!，在星辰之间亲手铸造全新的环形世界！"
+ EOE_ark.1.a:0 "§G向星海进发——重现先祖最伟大的奇迹！§!"
+ EOE_ark.1.a.tt:0 "• 获得不朽移动殖民地巨舰 §G「先行者方舟」§!（预装方舟硬光铸造熔炉区划、硬光合成器与首批进驻居民）。\n• 方舟具备多重不朽保护机制：战斗瘫痪瞬间满血自愈，遭遇任何删船/删殖民地/清舰队脚本时将自动在原位完整克隆重生。\n• 可在方舟殖民地界面执行决策 §H「启动方舟铸造熔炉：铸造环形世界」§!。"
+ EOE_ark.30.name:0 "方舟铸环完工：新生环形世界"
+ EOE_ark.30.desc:0 "随着先行者方舟中央铸造熔炉的蓝金光柱缓缓熄灭，整座星系内被拆解的亿万吨行星物质已重铸为巍峨璀璨、生机盎然的完整环形世界宜居区段！\n\n一座全新的环形世界已在方舟的见证下诞生，随时可以派遣殖民船入驻。"
+ EOE_ark.30.a:0 "§G先行者的造物荣光再现星海！§!"

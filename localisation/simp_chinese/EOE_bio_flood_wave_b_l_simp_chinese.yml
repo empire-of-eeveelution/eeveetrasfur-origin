@@ -1,0 +1,57 @@
+﻿l_simp_chinese:
+ # ============================================================================
+ # Phase 3 Wave B · W5 激进线 Lv3 生物巨像「生态同化雾弹（全球胶质降雨）」
+ # ============================================================================
+ PLANET_KILLER_EOE_BIO_FLOOD_RAIN:0 "生态同化雾弹"
+ PLANET_KILLER_EOE_BIO_FLOOD_RAIN_DESC:0 "搭载于巨像级舰体的高密度生物胶质播撒阵列。充能完毕后向行星大气层倾泻席卷全球的活性流态同化雾雨——在摧毁敌军防线与地表阻隔的同时，将整颗星球的有机生灵瞬间重塑为我方主物种，并直接夺取星球控制权与长期丰饶生态余韵（若目标星原无有机人口或未殖民，则直接播撒并注入初始主物种集群）。"
+ PLANET_KILLER_EOE_BIO_FLOOD_RAIN_ACTION:0 "倾泻同化雾雨"
+ FLEETORDER_DESTROY_PLANET_WITH_PLANET_KILLER_EOE_BIO_FLOOD_RAIN:0 "正在准备对$PLANET|Y$倾泻生态同化雾雨"
+ MESSAGE_DESC_FOR_PLANET_KILLER_EOE_BIO_FLOOD_RAIN:0 "被生态同化雾雨彻底重塑，发起方为"
+ EOE_bio_flood_rain_invalid_target_tt:0 "§R$TRIGGER_FAIL$目标必须为与我方交战的敌对/天灾行星、前超光速文明行星，或未被非敌对帝国占据的未殖民宜居星球§!"
+
+ tech_pk_EOE_bio_flood_rain:0 "生态同化雾弹"
+ tech_pk_EOE_bio_flood_rain_desc:0 "「生物洪流」三阶演化的终极行星级同化兵器：通过巨像级轨道扩散腔在行星对流层引爆高活性流态胶质雾弹，使整颗宜居世界在一场温柔而不可逆的全球降雨中归入流态生态母网。"
+
+ opinion_EOE_bio_flood_rained_world:0 "以同化雾雨淹没异星世界"
+ opinion_EOE_bio_flood_rained_my_world:0 "以同化雾雨吞噬我国殖民地"
+
+ EOE_bio_flood_rain_aftermath:0 "胶质降雨生态余韵"
+ EOE_bio_flood_rain_aftermath_desc:0 "饱含活性流态营养基质的全球胶质降雨彻底重塑了这颗星球的生物圈。残余的同化雾气仍在滋养土壤与大气，极大促进了流态族群的繁衍、稳定与生产效率。"
+
+ EOE_bf_colossus.2.name:0 "全球胶质降雨：生态归流完成"
+ EOE_bf_colossus.2.desc:0 "来自轨道巨像的「生态同化雾弹」已在 [From.GetName] 的平流层顺利裂解。遮天蔽日的淡金色活性胶质雾云在数小时内化作温热而粘稠的全球降雨，渗入每一座城市、掩体与海洋。\n\n当地表的防御工事归于沉寂，原本的抵抗者与生态体系已被毫无损耗地重铸为我方主物种的新生族群，整颗世界完整并入「生物洪流」母网，其海量生物基因序列也已实时回传至帝国基因图鉴。"
+ EOE_bf_colossus.2.a:0 "§R又一颗世界在甘霖中归入洪流。§!"
+ EOE_bf_colossus.2.a.tt:0 "[From.GetName] 已归属我方并完成全星流态同化，清除敌方驻军与星球阻隔，并获得 §G$EOE_bio_flood_rain_aftermath$§! 修正。\n我方获得大量流态质能、「流态基因吞噬」进度与多份广谱基因图鉴样本（当前累计样本：§Y[Root.EOE_gene_codex_samples]§!，当前生效层数：§G[Root.EOE_gene_codex_stacks]§!）。"
+
+ # ============================================================================
+ # Phase 3 Wave B · W6 核子高级科研 cat4 B2「广谱基因胶质解析」与基因图鉴联动
+ # ============================================================================
+ EOE_bio_flood_gene_codex_mastery:0 "广谱基因图鉴掌控"
+ EOE_bio_flood_gene_codex_mastery_desc:0 "帝国流态生物母网已将截获自诸天文明、太空生物与星海利维坦的异星基因片段编织进活体胶质基盘。每一份入库的奇异样本都将永久强化我方舰体生物装甲、陆军演化战力、社会学解析速度与族群繁衍效率（可随图鉴扩充不断叠加至上限）。"
+
+ EOE_leader.10.gene_plunder:0 "§R启动「广谱基因胶质解析」§!"
+ EOE_leader.10.gene_plunder.require:0 "激进·生物洪流路线专属，需先完成 §Y流态渗透作战学说§!；消耗 §Y1500§! 高级研究点，耗时 §Y540天§!。\n完成后建立跨物种基因图鉴体系：立即入库基础基因样本并开启 §G$EOE_bio_flood_gene_codex_mastery$§!，持续强化舰船船体、装甲、陆军伤害、社会科研与人口增长；击败太空生物/利维坦、攻占新物种类别殖民地、执行基因窃密谍报与发射生物巨像雾弹均可持续扩张图鉴层数。"
+ EOE_leader.10.gene_plunder.response:0 "既然我们已经决定把整片银河都视作活性基因池，那就不该浪费任何一滴异星生命——无论是殖民地居民、漂泊的太空阿米巴，还是盘踞星云的太古利维坦。一旦研发完成，我会立刻把这套广谱胶质转录矩阵铺设到全部舰队与生物实验室中。"
+ EOE_leader.10.gene_plunder_busy:0 "§Y研究中§! 广谱基因胶质解析"
+ EOE_leader.10.gene_plunder_done:0 "§G✓ 已完成§! 广谱基因胶质解析"
+ EOE_adv_task_gene_plunder:0 "§Y进行中——「广谱基因胶质解析」广谱转录矩阵构筑§!"
+
+ EOE_leader.32.name:0 "广谱基因胶质解析：转录矩阵上线"
+ EOE_leader.32.desc:0 "跨物种胶质基因转录矩阵已正式并网。我们的活体胶质不再只是单向覆盖目标的细胞结构，而是能够在同化与击杀瞬间反向读取、提纯并永久留存异星生命最优秀的生理性状。\n\n从星际间游弋的太空生物、令诸国敬畏的星海利维坦，到不同谱系的智慧文明与窃取而来的绝密基因库——一切有机演化成果如今都将化作「生物洪流」永不停歇的进化燃料。"
+ EOE_leader.32.a:0 "§R银河万灵的演化结晶，皆归我用。§!"
+ EOE_leader.32.tooltip:0 "激活 §Y广谱基因图鉴§! 体系并立即录入基础基因样本（当前累计样本：§Y[Root.EOE_gene_codex_samples]§!，当前生效层数：§G[Root.EOE_gene_codex_stacks]§!），灌注一批「流态基因吞噬」进度并刷新 §G$EOE_bio_flood_gene_codex_mastery$§! 帝国修正。"
+
+ EOE_bf_codex.21.name:0 "深空生物采样：奇异基因入库"
+ EOE_bf_codex.21.desc:0 "我方舰队在清剿深空生物集群后，随舰生物回收艇迅速捕获了尚未失活的奇异星际组织样本。经过广谱胶质转录矩阵的深度拆解，其耐受真空辐射与高能微粒的独特细胞结构已被完整写入帝国基因图鉴。"
+ EOE_bf_codex.21.a:0 "将这些深空适应性状并入母网。"
+ EOE_bf_codex.21.a.tt:0 "获得新的广谱基因图鉴样本（当前累计样本：§Y[Root.EOE_gene_codex_samples]§!，当前生效层数：§G[Root.EOE_gene_codex_stacks]§!），触发 §Y培育生物战备§! 目标计分，灌注「流态基因吞噬」进度并刷新 §G$EOE_bio_flood_gene_codex_mastery$§!。"
+
+ EOE_bf_codex.22.name:0 "太古巨兽解构：利维坦基因跃迁"
+ EOE_bf_codex.22.desc:0 "盘踞于深空之中的太古守护者轰然倒下，我方流态回收集群第一时间扑向其仍在脉动的庞大残骸。这种近乎神话级的生命构造蕴含着常规文明数百万年也无法企及的演化奇迹——广谱胶质解析炉正以前所未有的功率将其拆解、复制并同步扩散至帝国全境。"
+ EOE_bf_codex.22.a:0 "§R连太古巨兽也化作了洪流的养分！§!"
+ EOE_bf_codex.22.a.tt:0 "获得多份稀世基因图鉴样本（当前累计样本：§Y[Root.EOE_gene_codex_samples]§!，当前生效层数：§G[Root.EOE_gene_codex_stacks]§!）、大量社会学研究点、§Y培育生物战备§! 目标计分与大量「流态基因吞噬」进度，并立即刷新 §G$EOE_bio_flood_gene_codex_mastery$§!。"
+
+ EOE_bf_codex.26.name:0 "新物种谱系收录：殖民地基因归档"
+ EOE_bf_codex.26.desc:0 "随着 [From.GetName] 落入我方掌控，流态采样组首次在实境生态中完整提取了一支此前尚未归档的异星有机物种谱系。广谱基因胶质解析网络已将其代谢、免疫与神经传导模型编译入库，帝国整体生物适应性再度攀升。"
+ EOE_bf_codex.26.a:0 "继续搜罗银河中尚未记录的生命形态。"
+ EOE_bf_codex.26.a.tt:0 "首次收录该殖民地的新有机物种类别：获得对应广谱基因图鉴样本（当前累计样本：§Y[Root.EOE_gene_codex_samples]§!，当前生效层数：§G[Root.EOE_gene_codex_stacks]§!）、「流态基因吞噬」进度，并刷新 §G$EOE_bio_flood_gene_codex_mastery$§!。"

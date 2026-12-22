@@ -1,0 +1,36 @@
+nova_nuke_deployment_squad = {
+	damage = 30.00
+	health = 10.00
+	has_morale = no
+	morale_damage = 30.00
+	collateral_damage = 0
+	war_exhaustion = 5.00
+	time = 120
+	icon = GFX_army_type_primitive
+	resources = {
+		category = armies
+		cost = {
+			energy = 10000
+			minerals = 2500
+			alloys = 1250
+			food = 30
+		}
+
+		upkeep = {
+			energy = 3
+		}
+	}
+	potential = {
+		from = {
+			has_origin = origin_transfur_eevee
+		}
+		owner = {
+			has_ascension_perk = ap_colossus
+			has_ascension_perk = ap_engineered_evolution
+			NOR = {
+				has_ethic = ethic_fanatic_pacifist
+				has_ethic = ethic_absolute_pacifist
+			}
+		}
+	}
+}

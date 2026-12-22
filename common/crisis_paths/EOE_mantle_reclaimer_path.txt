@@ -1,0 +1,22 @@
+# 温和线「万物衣钵（Mantle Reclaimer）」5 阶星海野望路径定义（Phase 3 预埋）
+# 激活方式：由 Phase 3 专属飞升天赋/入口调用 EOE_enter_mantle_reclaimer_ambition
+EOE_mantle_reclaimer_path = {
+	crisis_currency = "EOE_mantle_resonance"
+
+	levels = {
+		crisis_EOE_mantle_level_1
+		crisis_EOE_mantle_level_2
+		crisis_EOE_mantle_level_3
+		crisis_EOE_mantle_level_4
+		crisis_EOE_mantle_level_5
+	}
+
+	objectives = {
+		crisobj_EOE_mantle_voluntary_rebirth
+		crisobj_EOE_mantle_memory_echo
+		crisobj_EOE_mantle_purify_world
+		crisobj_EOE_mantle_diplomatic_bonds
+		crisobj_EOE_mantle_defend_galaxy
+		crisobj_EOE_mantle_ideology_ascend
+	}
+}

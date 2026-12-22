@@ -1,0 +1,31 @@
+# Spartan Super-Soldier Strike Team: unlocked via Advanced Research System "Initiate Spartan Program"
+EOE_spartan_army = {
+	defensive = no
+	damage = 12.00
+	health = 15.00
+	morale = 15.00
+	morale_damage = 8.00
+	collateral_damage = 0.50
+	war_exhaustion = 0.25
+	time = 150
+	icon = GFX_army_type_EOE_spartan
+	has_species = yes
+
+	resources = {
+		category = armies
+		cost = {
+			alloys = 350
+			energy = 400
+		}
+		upkeep = {
+			energy = 3
+			alloys = 0.5
+		}
+	}
+
+	prerequisites = { "tech_EOE_spartan_program" }
+
+	potential_country = {
+		has_origin = origin_transfur_eevee
+	}
+}

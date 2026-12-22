@@ -1,0 +1,76 @@
+# 温和·衣钵救赎线 A3：流态净化覆盖（清除星球荒废度并激活 10 年流态生态再生）
+decision_EOE_fluid_purification = {
+	owned_planets_only = yes
+	enactment_time = 180
+	sound = event_administrative_work
+
+	resources = {
+		category = decisions
+		cost = {
+			food = 600
+			energy = 400
+		}
+	}
+
+	potential = {
+		exists = owner
+		owner = {
+			has_origin = origin_transfur_eevee
+			has_country_flag = research_EOE_shroud_insulation
+		}
+		NOT = { has_planet_flag = EOE_keyship_interior_planet }
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = decision_EOE_fluid_purification_active_tt
+			NOT = { has_modifier = EOE_fluid_purification_regen }
+		}
+	}
+
+	effect = {
+		custom_tooltip = decision_EOE_fluid_purification_effects_tt
+		hidden_effect = {
+			add_planet_devastation = -100
+			add_modifier = {
+				modifier = EOE_fluid_purification_regen
+				years = 10
+			}
+			owner = {
+				complete_crisis_objective = crisobj_EOE_mantle_purify_world
+				EOE_add_mantle_symbiosis_progress = { AMOUNT = 50 }
+			}
+			if = {
+				limit = {
+					owner = { has_policy_flag = EOE_shroud_suppression_enabled }
+				}
+				solar_system = {
+					if = {
+						limit = {
+							has_psionic_aura = yes
+							OR = {
+								NOT = { exists = aura_owner }
+								aura_owner = { NOT = { is_same_value = root.owner } }
+							}
+						}
+						if = {
+							limit = { has_psionic_aura = end_aura }
+							add_aura_intensity = -500
+						}
+						else = {
+							destroy_psionic_aura = yes
+						}
+					}
+				}
+			}
+		}
+	}
+
+	ai_weight = {
+		weight = 5
+		modifier = {
+			factor = 10
+			planet_devastation >= 25
+		}
+	}
+}

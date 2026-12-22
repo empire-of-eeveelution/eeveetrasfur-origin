@@ -1,0 +1,68 @@
+﻿l_english:
+ # Technology
+ tech_EOE_eye_of_harmony:0 "Eye of Harmony"
+ tech_EOE_eye_of_harmony_desc:0 "By weaving dense Forerunner Hardlight into a tri-axial spacetime containment ring around a stellar gravity well, we can tear open and anchor a self-contained pocket universe. Feeding immense energy into this artificial singularity allows us to condense boundless matter, biomass, alloys, scientific telemetry, and every known or trans-dimensional strategic resource directly from a living miniature star system."
+ EOE_TECH_UNLOCK_EYE_OF_HARMONY_TITLE:0 "§HUnlocks Megastructure:§! Eye of Harmony"
+ EOE_TECH_UNLOCK_EYE_OF_HARMONY_DESC:0 "§HEye of Harmony§!\nA five-stage endgame megastructure built around a star using massive amounts of £sr_EOE_hardlight£ Forerunner Hardlight and £alloys£ Alloys. Once operational, it drains colossal £energy£ Energy upkeep to yield vast quantities of £minerals£ Minerals, £food£ Food, £alloys£ Alloys, £consumer_goods£ Consumer Goods, all three £research£ Research types, and every strategic/rare resource (automatically supporting all Universal Resource Patch mod resources). Empires pursuing the §YCosmogenesis§! ascension path additionally harvest substantial £advanced_logic£ Advanced Logic."
+
+ # Build Restriction Tooltips
+ EOE_eye_of_harmony_one_per_empire:0 "$TRIGGER_FAIL$Cannot build more than one Eye of Harmony."
+ EOE_eye_of_harmony_two_per_empire:0 "$TRIGGER_FAIL$Cannot build more than two Eyes of Harmony, even with the Contingency Core."
+
+ # Stage 0
+ EOE_eye_of_harmony_0:0 "Eye of Harmony Site"
+ EOE_eye_of_harmony_0_DESC:0 "Deploys the initial Forerunner Hardlight dimensional anchor and power conduits in stellar orbit, preparing the site for the tri-axial spacetime rings."
+ EOE_eye_of_harmony_0_MEGASTRUCTURE_DETAILS:0 "The §YEye of Harmony§! anchors a pocket universe inside a Hardlight superstructure. Once operational, it consumes colossal £energy£ Energy upkeep to generate massive basic resources, alloys, consumer goods, all research types, and all rare strategic resources (including URP-compatible mod resources, plus substantial £advanced_logic£ Advanced Logic for §YCosmogenesis§! empires)."
+ EOE_eye_of_harmony_0_CONSTRUCTION_INFO_DELAYED:0 "Constructed across progressive stages requiring massive Forerunner Hardlight and Alloy investment. Completing the Tri-Ring Frame clears all celestial bodies in the system and collapses all stars into Void space; resource extraction begins upon Pocket Ignition and reaches full output at final completion."
+
+ # Stage 1
+ EOE_eye_of_harmony_1:0 "Eye of Harmony Tri-Ring Frame"
+ EOE_eye_of_harmony_1_DESC:0 "Three orthogonal Hardlight skeletal trusses have locked into place, dismantling every celestial body and collapsing all stars into pure Void space to anchor the pocket universe."
+ EOE_eye_of_harmony_1_MEGASTRUCTURE_DETAILS:0 "Upon completion, removes all celestial bodies in the system and converts all stars and the system class to Void (when Gigastructures' Bulk Matter mechanic is active, dismantled matter is automatically stored in a Bulk Matter Cache station). Upgrade further to install heavy cobalt armor plating and spacetime stabilizer cores."
+
+ # Stage 2
+ EOE_eye_of_harmony_2:0 "Eye of Harmony Containment Shell"
+ EOE_eye_of_harmony_2_DESC:0 "Heavy cobalt stabilization rings, arrayed dimensional stabilizer pylons, and iridescent spacetime cores are fully installed and primed for pocket-universe ignition."
+ EOE_eye_of_harmony_2_MEGASTRUCTURE_DETAILS:0 "The exterior containment shell is complete. The next stage opens the pocket universe and begins mass resource synthesis."
+
+ # Stage 3
+ EOE_eye_of_harmony_3:0 "Eye of Harmony Pocket Ignition"
+ EOE_eye_of_harmony_3_DESC:0 "A stable dimensional horizon has opened within the tri-axial rings, revealing a newborn miniature star orbited by four inner terrestrial worlds. Extraction and telemetry arrays are now online."
+ EOE_eye_of_harmony_3_MEGASTRUCTURE_DETAILS:0 "The pocket universe is partially active, drawing heavy Energy upkeep to yield huge quantities of resources, research, and all rare materials (plus Advanced Logic for Cosmogenesis empires). Upgrade to the final stage to complete the eight-planet solar system."
+
+ # Stage 4
+ EOE_eye_of_harmony_4:0 "Eye of Harmony"
+ EOE_eye_of_harmony_4_DESC:0 "An entire miniature Solar System turns serenely within the Hardlight containment rings—a blazing central star, four rocky inner worlds, ringed gas giants with crisp Cassini divisions, and distant ice giants. Fed by immense stellar power, this encapsulated cosmos pours forth virtually limitless matter, scientific insight, every rare resource across realities, and even transcendent logic."
+ EOE_eye_of_harmony_4_MEGASTRUCTURE_DETAILS:0 "The completed Eye of Harmony operates at full capacity, converting colossal Energy input into massive basic/advanced production, research, and every rare resource (plus heavy Advanced Logic output for Cosmogenesis empires)."
+
+ # Five-Stage Progression Events
+ EOE_eye_of_harmony.0.name:0 "Dimensional Anchor: Eye of Harmony Site Ready"
+ EOE_eye_of_harmony.0.desc:0 "Our construction fleets have finished deploying the initial Forerunner Hardlight dimensional anchor in the [From.GetName] system. The octagonal foundation ring and heavy power conduits have locked onto the stellar gravity well, establishing an immovable spacetime reference for the coming tri-axial frame."
+ EOE_eye_of_harmony.0.a:0 "Proceed to the tri-ring frame."
+
+ EOE_eye_of_harmony.1.name:0 "All Into Void: Tri-Ring Frame Complete"
+ EOE_eye_of_harmony.1.desc:0 "As the three orthogonal Hardlight skeletal trusses lock into place across [From.GetName], immense spacetime shear sweeps through the entire system. Every planet, moon, and asteroid belt is cleanly dismantled into raw subatomic flux, and every star collapses silently into an invisible void anchor—leaving only a silent, starless Void system cradling the colossal frame."
+ EOE_eye_of_harmony.1.desc.bm_cache:0 "As the three orthogonal Hardlight skeletal trusses lock into place across [From.GetName], every celestial body in the system is cleanly dismantled and every star collapses into invisible Void space. Meanwhile, automated orbital salvage arrays have compressed all dismantled planetary mass into a newly deployed §YBulk Matter Cache§! station on the outer rim, ready to be reclaimed via planetary decision or orbital harvester."
+ EOE_eye_of_harmony.1.a:0 "Clear the canvas for a new cosmos."
+
+ EOE_eye_of_harmony.2.name:0 "Containment Sealed: Spacetime Shell Complete"
+ EOE_eye_of_harmony.2.desc:0 "Suspended alone inside the starless Void of [From.GetName], the exterior superstructure of the Eye of Harmony stands complete. Heavy cobalt-blue armored rings, arrayed dimensional stabilizer pylons, and iridescent spacetime cores hum with restrained energy around an empty central chamber, primed for pocket-universe ignition."
+ EOE_eye_of_harmony.2.a:0 "Prepare to ignite the pocket universe."
+
+ EOE_eye_of_harmony.3.name:0 "First Horizon: Pocket Universe Ignited"
+ EOE_eye_of_harmony.3.desc:0 "Torrents of energy surge through the containment rings in [From.GetName], tearing open a stable spherical horizon that exists solely within the superstructure. Inside the artificial cosmos, a newborn miniature star blazes to life orbited by inner terrestrial worlds. Extraction and telemetry arrays are now active, pouring vast quantities of raw matter, alloys, research, and rare strategic resources into our empire's reserves."
+ EOE_eye_of_harmony.3.desc.cosmogenesis:0 "Torrents of energy surge through the containment rings in [From.GetName], igniting a newborn miniature star and inner rocky worlds inside an artificial pocket cosmos. While vast resources and rare materials begin flowing into our stockpiles, our §YCosmogenesis§! theorists celebrate an even greater prize: even this nascent pocket universe is already distilling substantial §YAdvanced Logic§! from its controlled physical constants. Completing its evolution promises an unprecedented torrent of transcendent insight."
+ EOE_eye_of_harmony.3.a:0 "A marvel in the making—push onward to full completion!"
+ EOE_eye_of_harmony.3.b:0 "The nascent cosmos speaks in pure logic—complete its evolution!"
+
+ EOE_eye_of_harmony.4.name:0 "Genesis Within the Rings"
+ EOE_eye_of_harmony.4.desc:0 "As the final Hardlight stabilizers lock the dimensional boundary, the colossal tri-axial rings in the [From.GetName] Void system flare to life. Through the impossible aperture at its heart, telemetry confirms a breathtaking sight: a complete, self-contained miniature Solar System turning peacefully in an artificial cosmos. A radiant central star, vibrant inner worlds, ringed gas giants, and distant ice giants cycle beneath colossal power conduits, pouring boundless minerals, biomass, alloys, research data, and every rare strategic material known to the galaxy directly into our empire's reserves."
+ EOE_eye_of_harmony.4.desc.cosmogenesis:0 "As the final Hardlight stabilizers lock the dimensional boundary, the colossal tri-axial rings in the [From.GetName] Void system flare to life. Through the aperture at its heart, a complete miniature Solar System turns inside our own pocket universe. Better still, our §YCosmogenesis§! theorists have turned this encapsulated cosmos into the ultimate laboratory of physical law—while pouring out vast resources, research, and rare materials, every quantum fluctuation and orbital cycle within the Eye is compiled directly into pure §YAdvanced Logic§!, propelling us ever closer to rewriting reality itself."
+ EOE_eye_of_harmony.4.a:0 "A universe held in the palm of our hand."
+ EOE_eye_of_harmony.4.b:0 "From this miniature cosmos, we shall rewrite the laws of reality!"
+
+ # Void Star & Void System
+ pc_EOE_void_star:0 "Void"
+ pc_EOE_void_star_desc:0 "The original star has been completely erased by the Eye of Harmony's spacetime rings, leaving only an invisible dimensional void anchor."
+ sc_EOE_void_system:0 "Void"
+ sc_EOE_void_system_desc:0 "This star system has been cleared of all celestial bodies and stars by the Eye of Harmony, leaving a silent Void system."

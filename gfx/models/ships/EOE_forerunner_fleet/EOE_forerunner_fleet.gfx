@@ -1,0 +1,81 @@
+# ============================================================================
+# 先行者三阶常备战舰独立 3D 网格与 PdxMeshShip 材质注册
+# 1. 迅袭级（Harrier-class） -> EOE_forerunner_harrier.mesh / _frame.mesh
+# 2. 旅居者级（Sojourner-class） -> EOE_forerunner_sojourner.mesh / _frame.mesh
+# 3. 堡垒级（Fortress-class） -> EOE_forerunner_fortress.mesh / _frame.mesh
+# 贴图均由 Nano Banana 3 参照对应网络预览图绘制并经 Blender 三平面投影烘焙 + DXT5nm 法线转换
+# ============================================================================
+
+objectTypes = {
+	# --- 1. 迅袭级先行者护卫舰 ---
+	pdxmesh = {
+		name = "EOE_forerunner_harrier_mesh"
+		file = "gfx/models/ships/EOE_forerunner_fleet/EOE_forerunner_harrier.mesh"
+
+		scale = 1.0
+
+		meshsettings = {
+			name = "EOE_forerunner_harrierShape"
+			index = 0
+			texture_diffuse = "EOE_forerunner_harrier_diff.dds"
+			texture_normal = "EOE_forerunner_harrier_norm.dds"
+			texture_specular = "EOE_forerunner_harrier_spec.dds"
+			shader = "PdxMeshShip"
+		}
+	}
+
+	pdxmesh = {
+		name = "EOE_forerunner_harrier_frame_mesh"
+		file = "gfx/models/ships/EOE_forerunner_fleet/EOE_forerunner_harrier_frame.mesh"
+
+		scale = 1.0
+	}
+
+	# --- 2. 旅居者级先行者无畏舰 ---
+	pdxmesh = {
+		name = "EOE_forerunner_sojourner_mesh"
+		file = "gfx/models/ships/EOE_forerunner_fleet/EOE_forerunner_sojourner.mesh"
+
+		scale = 1.0
+
+		meshsettings = {
+			name = "EOE_forerunner_sojournerShape"
+			index = 0
+			texture_diffuse = "EOE_forerunner_sojourner_diff.dds"
+			texture_normal = "EOE_forerunner_sojourner_norm.dds"
+			texture_specular = "EOE_forerunner_sojourner_spec.dds"
+			shader = "PdxMeshShip"
+		}
+	}
+
+	pdxmesh = {
+		name = "EOE_forerunner_sojourner_frame_mesh"
+		file = "gfx/models/ships/EOE_forerunner_fleet/EOE_forerunner_sojourner_frame.mesh"
+
+		scale = 1.0
+	}
+
+	# --- 3. 堡垒级先行者超主力舰 ---
+	pdxmesh = {
+		name = "EOE_forerunner_fortress_mesh"
+		file = "gfx/models/ships/EOE_forerunner_fleet/EOE_forerunner_fortress.mesh"
+
+		scale = 1.0
+
+		meshsettings = {
+			name = "EOE_forerunner_fortressShape"
+			index = 0
+			texture_diffuse = "EOE_forerunner_fortress_diff.dds"
+			texture_normal = "EOE_forerunner_fortress_norm.dds"
+			texture_specular = "EOE_forerunner_fortress_spec.dds"
+			shader = "PdxMeshShip"
+		}
+	}
+
+	pdxmesh = {
+		name = "EOE_forerunner_fortress_frame_mesh"
+		file = "gfx/models/ships/EOE_forerunner_fleet/EOE_forerunner_fortress_frame.mesh"
+
+		scale = 1.0
+	}
+}

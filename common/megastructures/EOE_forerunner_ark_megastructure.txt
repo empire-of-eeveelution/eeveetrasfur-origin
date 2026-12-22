@@ -1,0 +1,232 @@
+# ============================================================================
+# 先行者「方舟（Installation 00）」五阶段巨构（温和线「万物衣钵」Lv4~Lv5 解锁）
+# 阶段 1~4（Lv4 解锁）：搭建巨型铸造花瓣与滑流核心，逐阶产出高额先行者硬光
+# 阶段 5（Lv5 解锁）：完工后化为游牧 DLC 机制的不朽移动殖民地巨舰 EOE_forerunner_ark
+# ============================================================================
+
+EOE_forerunner_ark_0 = {
+	entity = "EOE_forerunner_ark_stage_0_entity"
+	construction_entity = "EOE_forerunner_ark_stage_0_entity"
+	portrait = "GFX_megastructure_construction_background"
+	place_entity_on_planet_plane = no
+	entity_offset = { x = 0 y = 0 }
+	build_time = 1080
+
+	resources = {
+		category = megastructures
+		cost = {
+			influence = 300
+			alloys = 5000
+			sr_EOE_hardlight = 200
+		}
+		produces = {
+			sr_EOE_hardlight = 30
+		}
+		upkeep = {
+			energy = 25
+		}
+	}
+
+	construction_blocks_and_blocked_by = self_type
+
+	potential = {
+		has_crisis_level = crisis_EOE_mantle_level_4
+	}
+
+	possible = {
+		hidden_trigger = {
+			exists = starbase
+		}
+		custom_tooltip = {
+			fail_text = "requires_inside_border"
+			is_inside_border = from
+		}
+		custom_tooltip = {
+			fail_text = "EOE_forerunner_ark_one_per_empire"
+			from = {
+				NOT = { has_country_flag = EOE_forerunner_ark_built }
+				NOT = { has_country_flag = EOE_forerunner_ark_active }
+			}
+		}
+	}
+
+	placement_rules = {
+		planet_possible = {
+			custom_tooltip = {
+				fail_text = "must_build_around_star"
+				is_star = yes
+			}
+			custom_tooltip = {
+				fail_text = "requires_no_anomaly"
+				NOT = { has_anomaly = yes }
+			}
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+
+	# 注意：绝不可在 on_build_start 设置 EOE_forerunner_ark_built，否则次日重检 possible 会立刻自动取消施工！
+	# 同类型并发防重由 construction_blocks_and_blocked_by = self_type 引擎原生保障，完工时再落盘国家限造标记。
+	on_build_start = {
+		set_star_flag = EOE_forerunner_ark_construction
+	}
+	on_build_cancel = {
+		remove_star_flag = EOE_forerunner_ark_construction
+	}
+	on_build_complete = {
+		remove_star_flag = EOE_forerunner_ark_construction
+		set_star_flag = EOE_forerunner_ark_built_star
+		from = {
+			set_country_flag = EOE_forerunner_ark_built
+		}
+		fromfrom.planet = {
+			if = {
+				limit = { has_orbital_station = yes }
+				orbital_station = {
+					dismantle = yes
+				}
+			}
+		}
+	}
+}
+
+EOE_forerunner_ark_1 = {
+	entity = "EOE_forerunner_ark_stage_1_entity"
+	construction_entity = "EOE_forerunner_ark_stage_1_entity"
+	construction_scale = 1.005
+	portrait = "GFX_megastructure_construction_background"
+	place_entity_on_planet_plane = no
+	entity_offset = { x = 0 y = 0 }
+	build_time = 1440
+
+	resources = {
+		category = megastructures
+		cost = {
+			alloys = 10000
+			sr_EOE_hardlight = 500
+		}
+		produces = {
+			sr_EOE_hardlight = 80
+		}
+		upkeep = {
+			energy = 50
+		}
+	}
+
+	upgrade_from = {
+		EOE_forerunner_ark_0
+	}
+
+	potential = {
+		has_crisis_level = crisis_EOE_mantle_level_4
+	}
+}
+
+EOE_forerunner_ark_2 = {
+	entity = "EOE_forerunner_ark_stage_2_entity"
+	construction_entity = "EOE_forerunner_ark_stage_2_entity"
+	construction_scale = 1.005
+	portrait = "GFX_megastructure_construction_background"
+	place_entity_on_planet_plane = no
+	entity_offset = { x = 0 y = 0 }
+	build_time = 1440
+
+	resources = {
+		category = megastructures
+		cost = {
+			alloys = 15000
+			sr_EOE_hardlight = 1000
+		}
+		produces = {
+			sr_EOE_hardlight = 160
+		}
+		upkeep = {
+			energy = 80
+		}
+	}
+
+	upgrade_from = {
+		EOE_forerunner_ark_1
+	}
+
+	potential = {
+		has_crisis_level = crisis_EOE_mantle_level_4
+	}
+}
+
+EOE_forerunner_ark_3 = {
+	entity = "EOE_forerunner_ark_stage_3_entity"
+	construction_entity = "EOE_forerunner_ark_stage_3_entity"
+	construction_scale = 1.005
+	portrait = "GFX_megastructure_construction_background"
+	place_entity_on_planet_plane = no
+	entity_offset = { x = 0 y = 0 }
+	build_time = 1800
+
+	resources = {
+		category = megastructures
+		cost = {
+			alloys = 20000
+			sr_EOE_hardlight = 1500
+		}
+		produces = {
+			sr_EOE_hardlight = 300
+		}
+		upkeep = {
+			energy = 120
+		}
+	}
+
+	upgrade_from = {
+		EOE_forerunner_ark_2
+	}
+
+	potential = {
+		has_crisis_level = crisis_EOE_mantle_level_4
+	}
+}
+
+# 第 5 阶段（Lv5 万物衣钵终极启封）：完工化为可航行、可殖民、绝对不朽的先行者方舟移动殖民地巨舰！
+EOE_forerunner_ark_4 = {
+	entity = "EOE_forerunner_ark_stage_4_entity"
+	construction_entity = "EOE_forerunner_ark_stage_4_entity"
+	construction_scale = 1.005
+	portrait = "GFX_megastructure_construction_background"
+	place_entity_on_planet_plane = no
+	entity_offset = { x = 0 y = 0 }
+	show_galactic_map_icon = no
+	show_in_outliner = no
+	build_time = 1800
+
+	resources = {
+		category = megastructures
+		cost = {
+			alloys = 25000
+			sr_EOE_hardlight = 2500
+			energy = 20000
+		}
+	}
+
+	upgrade_from = {
+		EOE_forerunner_ark_3
+	}
+
+	potential = {
+		has_crisis_level = crisis_EOE_mantle_level_5
+	}
+
+	on_build_complete = {
+		fromfrom = {
+			save_event_target_as = EOE_ark_launch_site
+		}
+		from = {
+			EOE_launch_forerunner_ark_mobile_colony = {
+				LOCATION = event_target:EOE_ark_launch_site
+			}
+			country_event = { id = EOE_ark.1 }
+		}
+		remove_megastructure = fromfrom
+	}
+}

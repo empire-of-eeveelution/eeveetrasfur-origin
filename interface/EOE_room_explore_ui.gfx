@@ -1,0 +1,40 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_EOE_room_tile_unvisited"
+		texturefile = "gfx/interface/EOE_ui/room_tile_unvisited.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+	}
+	spriteType = {
+		name = "GFX_EOE_room_tile_visited"
+		texturefile = "gfx/interface/EOE_ui/room_tile_visited.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+	}
+	spriteType = {
+		name = "GFX_EOE_room_tile_current"
+		texturefile = "gfx/interface/EOE_ui/room_tile_current.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+	}
+	spriteType = {
+		name = "GFX_EOE_room_status_panel"
+		texturefile = "gfx/interface/EOE_ui/room_status_panel.dds"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_EOE_forerunner_army_icons"
+		textureFile = "gfx/interface/planetview/EOE_forerunner_army_icons.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_army_type_forerunner_promethean"
+		sprite_sheet_sprite_type = "GFX_EOE_forerunner_army_icons"
+		default_frame = 1
+	}
+	spriteType = {
+		name = "GFX_army_type_forerunner_didact_boss"
+		sprite_sheet_sprite_type = "GFX_EOE_forerunner_army_icons"
+		default_frame = 2
+	}
+}

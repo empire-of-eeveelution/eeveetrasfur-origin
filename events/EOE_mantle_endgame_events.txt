@@ -1,0 +1,223 @@
+# ============================================================================
+# Phase 3 Wave C · 温和线 Lv5「永恒衣钵」守护胜利结局与战后清算事件链
+# 胜利条件：温和线达到 Lv5 后，消灭全银河所有反衣钵势力（带有反衣钵同盟标记或原版非机械失落帝国标记的国家）
+# ============================================================================
+
+namespace = EOE_mantle_end
+
+# ----------------------------------------------------------------------------
+# 1. 盛大终局事件：「万物衣钵·永恒承继」
+# ----------------------------------------------------------------------------
+country_event = {
+	id = EOE_mantle_end.1
+	title = "EOE_mantle_end.1.name"
+	desc = "EOE_mantle_end.1.desc"
+	picture = GFX_evt_ringworld
+	show_sound = event_celebration
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		NOT = { has_country_flag = EOE_mantle_endgame_won }
+	}
+
+	immediate = {
+		set_country_flag = EOE_mantle_endgame_won
+		set_country_flag = EOE_mantle_transfur_harmony_complete
+		if = {
+			limit = { NOT = { has_modifier = EOE_mantle_eternal_custodian } }
+			add_modifier = {
+				modifier = EOE_mantle_eternal_custodian
+				days = -1
+			}
+		}
+		every_country = {
+			limit = {
+				is_country_type = default
+				NOT = { is_same_value = root }
+				is_homicidal = no
+				NOT = { is_at_war_with = root }
+				NOT = { is_rival = root }
+				NOT = { is_hostile = root }
+				NOT = { has_country_flag = EOE_mantle_hostile_at_start@root }
+			}
+			add_opinion_modifier = {
+				modifier = opinion_EOE_mantle_eternal_savior
+				who = root
+			}
+		}
+	}
+
+	# 选项 A：加冕银河守护者——立即达成衣钵胜利结算
+	option = {
+		name = "EOE_mantle_end.1.a"
+		custom_tooltip = "EOE_mantle_end.1.a.tt"
+		tooltip = {
+			add_modifier = {
+				modifier = EOE_mantle_eternal_custodian
+				days = -1
+			}
+		}
+		win = yes
+	}
+
+	# 选项 B：永世守护星海——保留永恒衣钵修正、移动方舟与衣钵临世号，继续游玩
+	option = {
+		name = "EOE_mantle_end.1.b"
+		custom_tooltip = "EOE_mantle_end.1.b.tt"
+		tooltip = {
+			add_modifier = {
+				modifier = EOE_mantle_eternal_custodian
+				days = -1
+			}
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 2. 战争结束钩子（挂载于 on_war_ended）：次日检查地图上是否已无任何反衣钵势力
+# Root = Loser, From = Main Winner
+# ----------------------------------------------------------------------------
+country_event = {
+	id = EOE_mantle_end.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			AND = {
+				exists = event_target:EOE_mantle_ambition_owner
+				event_target:EOE_mantle_ambition_owner = {
+					has_country_flag = EOE_mantle_coalition_war_fired
+					NOT = { has_country_flag = EOE_mantle_endgame_won }
+				}
+			}
+			AND = {
+				has_country_flag = EOE_mantle_coalition_war_fired
+				NOT = { has_country_flag = EOE_mantle_endgame_won }
+			}
+			AND = {
+				exists = from
+				from = {
+					has_country_flag = EOE_mantle_coalition_war_fired
+					NOT = { has_country_flag = EOE_mantle_endgame_won }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				exists = event_target:EOE_mantle_ambition_owner
+				event_target:EOE_mantle_ambition_owner = {
+					has_country_flag = EOE_mantle_coalition_war_fired
+					NOT = { has_country_flag = EOE_mantle_endgame_won }
+				}
+			}
+			event_target:EOE_mantle_ambition_owner = {
+				country_event = { id = EOE_mantle_end.5 days = 1 }
+			}
+		}
+		else_if = {
+			limit = {
+				exists = from
+				from = {
+					has_country_flag = EOE_mantle_coalition_war_fired
+					NOT = { has_country_flag = EOE_mantle_endgame_won }
+				}
+			}
+			from = {
+				country_event = { id = EOE_mantle_end.5 days = 1 }
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = EOE_mantle_coalition_war_fired
+				NOT = { has_country_flag = EOE_mantle_endgame_won }
+			}
+			country_event = { id = EOE_mantle_end.5 days = 1 }
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 3. 任意国家灭亡钩子（挂载于 on_country_destroyed）：次日检查地图上是否已无任何反衣钵势力
+# This/Root = Destroyed Country, From = Optional Destroyer
+# ----------------------------------------------------------------------------
+country_event = {
+	id = EOE_mantle_end.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:EOE_mantle_ambition_owner
+		event_target:EOE_mantle_ambition_owner = {
+			has_country_flag = EOE_mantle_coalition_war_fired
+			NOT = { has_country_flag = EOE_mantle_endgame_won }
+		}
+	}
+
+	immediate = {
+		# 延迟 1 日执行，确保灭亡国家已从银河 any_country 列表彻底清除后再评估
+		event_target:EOE_mantle_ambition_owner = {
+			country_event = { id = EOE_mantle_end.5 days = 1 }
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 4. 月度保底检测（挂载于 on_monthly_pulse_country）
+# ----------------------------------------------------------------------------
+country_event = {
+	id = EOE_mantle_end.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = EOE_mantle_endgame_won }
+		has_country_flag = EOE_mantle_coalition_war_fired
+		OR = {
+			has_crisis_level = crisis_EOE_mantle_level_5
+			has_country_flag = EOE_mantle_ambition_level_5
+		}
+	}
+
+	immediate = {
+		country_event = { id = EOE_mantle_end.5 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 5. 统一终局胜利条件评估器（由 on_war_ended / on_country_destroyed / 月度脉冲调用）
+#    判定条件：达到温和线 Lv5 且全银河已不存在任何带有反衣钵联盟或原版非机械失落帝国标记的国家
+# ----------------------------------------------------------------------------
+country_event = {
+	id = EOE_mantle_end.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = EOE_mantle_endgame_won }
+		OR = {
+			has_crisis_level = crisis_EOE_mantle_level_5
+			has_country_flag = EOE_mantle_ambition_level_5
+		}
+		has_country_flag = EOE_mantle_coalition_war_fired
+		NOT = {
+			any_country = {
+				NOT = { is_same_value = root }
+				OR = {
+					has_country_flag = EOE_mantle_hostile_at_start@root
+					has_country_flag = EOE_mantle_fe_challenger@root
+					EOE_is_vanilla_non_machine_fallen_empire = yes
+				}
+			}
+		}
+	}
+
+	immediate = {
+		# 无延迟同步调用 EOE_mantle_end.1，其 immediate 会当场置位 EOE_mantle_endgame_won 并叠加 fire_only_once = yes 引擎级防重
+		country_event = { id = EOE_mantle_end.1 }
+	}
+}

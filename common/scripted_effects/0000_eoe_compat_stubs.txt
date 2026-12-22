@@ -1,0 +1,6 @@
+# Early-loading no-op stubs for optional ACOT / Gigastructural Engineering compatibility.
+# Automatically overridden when ACOT / Gigastructures are enabled.
+acquire_databank = {}
+touch_precursor_databank_country = {}
+acot_check_sophia_presence = {}
+increase_aeternite_intel = {}

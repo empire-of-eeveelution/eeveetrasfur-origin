@@ -1,0 +1,123 @@
+# ============================================================================
+# 液化同化扩展 · Phase 3 双轨专属飞升天赋（激进线：生物洪流 / 温和线：万物衣钵）
+# 图标已于 interface/EOE_ambition_icons.gfx 注册：
+#   - GFX_ap_EOE_bio_flood
+#   - GFX_ap_EOE_mantle_reclaimer
+# ============================================================================
+
+# 1. 激进线专属玩家灾飞入口：生物洪流（Bio-Flood）
+ap_EOE_bio_flood = {
+	potential = {
+		has_origin = origin_transfur_eevee
+		NOT = { has_country_flag = EOE_transfur_path_mantle }
+		NOR = {
+			has_ascension_perk = ap_EOE_bio_flood
+			has_ascension_perk = ap_EOE_mantle_reclaimer
+			has_country_flag = EOE_bio_flood_crisis_active
+			has_country_flag = EOE_mantle_ambition_active
+			is_player_crisis = yes
+			has_ambition = yes
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			fail_text = "EOE_ap_bio_flood_req_path"
+			has_country_flag = EOE_transfur_path_radical
+		}
+		custom_tooltip = {
+			fail_text = "EOE_ap_bio_flood_req_b1"
+			OR = {
+				has_country_flag = EOE_bio_flood_crisis_eligible
+				has_country_flag = research_EOE_fluid_warfare
+			}
+		}
+		custom_tooltip = {
+			fail_text = "requires_independence"
+			is_subject = no
+		}
+		custom_tooltip = {
+			fail_text = "must_not_be_custodian"
+			is_galactic_custodian = no
+		}
+		custom_tooltip = {
+			fail_text = "must_not_be_emperor"
+			is_galactic_emperor = no
+		}
+		custom_tooltip = {
+			fail_text = "EOE_ap_req_no_other_crisis"
+			NOR = {
+				is_player_crisis = yes
+				has_ambition = yes
+				has_country_flag = EOE_mantle_ambition_active
+			}
+		}
+	}
+
+	on_enabled = {
+		custom_tooltip = "ap_EOE_bio_flood_effect_tt"
+		hidden_effect = {
+			EOE_enter_bio_flood_crisis = yes
+			country_event = { id = EOE_phase3_prog.10 }
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+}
+
+# 2. 温和线专属星海野望入口：万物衣钵（Mantle Reclaimer）
+ap_EOE_mantle_reclaimer = {
+	potential = {
+		has_origin = origin_transfur_eevee
+		NOT = { has_country_flag = EOE_transfur_path_radical }
+		NOR = {
+			has_ascension_perk = ap_EOE_mantle_reclaimer
+			has_ascension_perk = ap_EOE_bio_flood
+			has_country_flag = EOE_mantle_ambition_active
+			has_country_flag = EOE_bio_flood_crisis_active
+			is_player_crisis = yes
+			has_ambition = yes
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			fail_text = "EOE_ap_mantle_req_path"
+			has_country_flag = EOE_transfur_path_mantle
+		}
+		custom_tooltip = {
+			fail_text = "EOE_ap_mantle_req_a3"
+			has_country_flag = research_EOE_shroud_insulation
+		}
+		custom_tooltip = {
+			fail_text = "EOE_ap_mantle_req_tenet"
+			has_active_tenet = tenet_EOE_mantle_of_responsibility
+		}
+		custom_tooltip = {
+			fail_text = "requires_independence"
+			is_subject = no
+		}
+		custom_tooltip = {
+			fail_text = "EOE_ap_req_no_other_crisis"
+			NOR = {
+				is_player_crisis = yes
+				has_ambition = yes
+				has_country_flag = EOE_bio_flood_crisis_active
+			}
+		}
+	}
+
+	on_enabled = {
+		custom_tooltip = "ap_EOE_mantle_reclaimer_effect_tt"
+		hidden_effect = {
+			EOE_enter_mantle_reclaimer_ambition = yes
+			country_event = { id = EOE_phase3_prog.110 }
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+}

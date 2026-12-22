@@ -1,0 +1,4 @@
+concept_tech_EOE_automated_upgrade = {
+    icon = gfx/interface/icons/navbar_icons_technology.dds
+    tooltip_override = technology:tech_EOE_automated_upgrade
+}

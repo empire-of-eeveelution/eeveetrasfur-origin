@@ -1,0 +1,12 @@
+EOE_end_event = {
+	allow = {
+        
+    }
+    potential = {
+        
+    }
+    effect = {
+        
+    }
+
+}

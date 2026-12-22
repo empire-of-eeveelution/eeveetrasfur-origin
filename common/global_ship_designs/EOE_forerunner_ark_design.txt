@@ -1,0 +1,53 @@
+# ============================================================================
+# 先行者方舟（EOE_forerunner_ark）全局预置舰船设计
+# 确保五阶段巨构启封或三层不朽克隆在任何科技进度/生物舰/存档状态下 100% 成功生成可移动方舟
+# ============================================================================
+
+ship_design = {
+	name = "NAME_EOE_Forerunner_Ark_Design"
+	ship_size = EOE_forerunner_ark
+
+	section = {
+		template = "EOE_FORERUNNER_ARK_SECTION"
+		slot = "mid"
+
+		component = {
+			slot = "STRIKE_CRAFT_01"
+			template = "STRIKE_CRAFT_HANGAR_3"
+		}
+		component = {
+			slot = "STRIKE_CRAFT_02"
+			template = "STRIKE_CRAFT_HANGAR_3"
+		}
+		component = {
+			slot = "STRIKE_CRAFT_03"
+			template = "STRIKE_CRAFT_HANGAR_3"
+		}
+		component = {
+			slot = "STRIKE_CRAFT_04"
+			template = "STRIKE_CRAFT_HANGAR_3"
+		}
+		component = {
+			slot = "PD_01"
+			template = "POINT_DEFENCE_3"
+		}
+		component = {
+			slot = "PD_02"
+			template = "POINT_DEFENCE_3"
+		}
+		component = {
+			slot = "PD_03"
+			template = "POINT_DEFENCE_3"
+		}
+		component = {
+			slot = "PD_04"
+			template = "POINT_DEFENCE_3"
+		}
+	}
+
+	required_component = "EOE_ARK_VACUUM_CORE"
+	required_component = "EOE_ARK_SLIPSPACE_DRIVE"
+	required_component = "EOE_ARK_TORSION_THRUSTER"
+	required_component = "EOE_ARK_SENSOR_ARRAY"
+	required_component = "EOE_ARK_ANCILLA_COMPUTER"
+}

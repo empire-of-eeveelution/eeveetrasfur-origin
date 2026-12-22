@@ -1,0 +1,7 @@
+EOE_eng_research_produce = {
+	base = 0
+	modifier = {
+		is_variable_set = eng_research_produce
+		add = eng_research_produce
+	}
+}

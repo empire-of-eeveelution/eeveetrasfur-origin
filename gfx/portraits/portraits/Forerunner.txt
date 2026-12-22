@@ -1,0 +1,4 @@
+portraits = {
+	Forerunner = { texturefile = "gfx/models/portraits/Forerunner/Forerunner.png" }
+	EOE_promethean_soldier = { texturefile = "gfx/models/portraits/Forerunner/EOE_promethean_soldier.png" }
+}

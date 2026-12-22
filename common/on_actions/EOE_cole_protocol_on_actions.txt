@@ -1,0 +1,29 @@
+on_planet_occupied = {
+	events = {
+		EOE_cole_protocol.2
+	}
+}
+
+on_planet_returned = {
+	events = {
+		EOE_cole_protocol.3
+	}
+}
+
+on_policy_changed = {
+	events = {
+		EOE_cole_protocol.4
+	}
+}
+
+on_monthly_pulse_country = {
+	events = {
+		EOE_cole_protocol.4
+	}
+}
+
+on_war_ended = {
+	events = {
+		EOE_cole_protocol.5
+	}
+}

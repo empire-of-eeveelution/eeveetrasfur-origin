@@ -1,0 +1,258 @@
+namespace = EOE_room_explore
+
+# ==============================================================================
+# EOE_room_explore.1 : 探索系统通用初始化与呼出入口
+# - 首次打开时：从外圈 16 个边缘房间中随机选 1 个作为初始房间，标记为已访问，不触发随机事件。
+# - 后续重开时：保留当前房间与已探索状态，直接打开 5x5 界面。
+# ==============================================================================
+country_event = {
+	id = EOE_room_explore.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			save_global_event_target_as = EOE_room_host
+			if = {
+				limit = {
+					hidden_trigger = {
+						NOT = { has_country_flag = EOE_room_grid_initialized }
+					}
+				}
+				EOE_room_init_random_edge = yes
+			}
+			country_event = { id = EOE_room_explore.2 }
+		}
+	}
+}
+
+# ==============================================================================
+# EOE_room_explore.2 : 5x5 房间探索主界面（挂载 custom_gui = "EOE_room_explore_ui"）
+# - 窗口左上角标题由本事件的 `title = ...` 属性直接决定（由引擎写入 action_title）。
+# - 右侧说明文本由本事件的 `desc = ...` 属性直接决定（由引擎写入 alien_message）。
+# - 以后其他事件链复用该 UI 时，只需在自己的 country_event 中写：
+#     diplomatic = yes
+#     custom_gui = "EOE_room_explore_ui"
+#     custom_gui_option = "EOE_room_explore_ui_option"
+#     title = <你的事件标题 key>
+#     desc = <你的事件描述 key>
+#   即可自动显示对应事件链的专属标题与文本！
+# ==============================================================================
+country_event = {
+	id = EOE_room_explore.2
+	title = EOE_room_explore.2.title
+	desc = EOE_room_explore.2.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	custom_gui = "EOE_room_explore_ui"
+	custom_gui_option = "EOE_room_explore_ui_option"
+	force_open = yes
+
+	picture_event_data = {
+		room = default_room
+		portrait = root
+	}
+
+	# 选项 1：暂时离开界面（下次调用 EOE_room_explore.1 可继续当前进度）
+	option = {
+		name = EOE_room_explore.2.close
+	}
+
+	# 选项 2：重置迷宫（清空已探索状态，重新从随机边缘房间进入且不触发事件）
+	option = {
+		name = EOE_room_explore.2.reset
+		hidden_effect = {
+			save_global_event_target_as = EOE_room_host
+			EOE_room_init_random_edge = yes
+			country_event = { id = EOE_room_explore.2 }
+		}
+	}
+}
+
+# ==============================================================================
+# EOE_room_explore.100 : 初次进入房间时的随机事件分发器
+# - 仅在初次踏入未探索房间时由 EOE_room_post_enter_dispatch 调用。
+# - 可在 random_list 中自由增删、替换你的自定义随机事件 ID 与权重。
+# ==============================================================================
+country_event = {
+	id = EOE_room_explore.100
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			random_list = {
+				20 = { country_event = { id = EOE_room_explore.101 } } # 随机事件 1：先行者物资储藏室
+				20 = { country_event = { id = EOE_room_explore.102 } } # 随机事件 2：残存数据终端
+				20 = { country_event = { id = EOE_room_explore.103 } } # 随机事件 3：自动防卫机关
+				20 = { country_event = { id = EOE_room_explore.104 } } # 随机事件 4：高能反应腔室
+				20 = { country_event = { id = EOE_room_explore.105 } } # 随机事件 5：静默尘封走廊
+			}
+		}
+	}
+}
+
+# 随机事件 1：物资储藏室
+country_event = {
+	id = EOE_room_explore.101
+	title = EOE_room_explore.101.name
+	desc = EOE_room_explore.101.desc
+	picture = GFX_evt_ancient_alien_temple
+	show_sound = event_finding_loot
+	is_triggered_only = yes
+
+	option = {
+		name = EOE_room_explore.101.a
+		add_resource = {
+			alloys = 250
+			rare_crystals = 25
+		}
+	}
+
+	# 起源专属彩蛋：液化钻缝渗入密闭硬光内库
+	option = {
+		name = EOE_room_explore.101.b_eevee
+		custom_tooltip = EOE_room_explore.101.b_eevee.tt
+		trigger = {
+			has_origin = origin_transfur_eevee
+		}
+		add_resource = {
+			alloys = 350
+			rare_crystals = 35
+			sr_EOE_hardlight = 40
+		}
+	}
+}
+
+# 随机事件 2：残存数据终端
+country_event = {
+	id = EOE_room_explore.102
+	title = EOE_room_explore.102.name
+	desc = EOE_room_explore.102.desc
+	picture = GFX_evt_databank
+	show_sound = event_scanner
+	is_triggered_only = yes
+
+	option = {
+		name = EOE_room_explore.102.a
+		add_monthly_resource_mult = {
+			resource = physics_research
+			value = 6
+			min = 150
+			max = 2000
+		}
+		add_monthly_resource_mult = {
+			resource = engineering_research
+			value = 6
+			min = 150
+			max = 2000
+		}
+	}
+
+	# 起源专属彩蛋：顺着光纤密封管道液化钻入隔离先祖资料内舱
+	option = {
+		name = EOE_room_explore.102.b_eevee
+		custom_tooltip = EOE_room_explore.102.b_eevee.tt
+		trigger = {
+			has_origin = origin_transfur_eevee
+		}
+		add_monthly_resource_mult = {
+			resource = physics_research
+			value = 9
+			min = 250
+			max = 3500
+		}
+		add_monthly_resource_mult = {
+			resource = engineering_research
+			value = 9
+			min = 250
+			max = 3500
+		}
+		add_monthly_resource_mult = {
+			resource = society_research
+			value = 6
+			min = 150
+			max = 2500
+		}
+	}
+}
+
+# 随机事件 3：自动防卫机关
+country_event = {
+	id = EOE_room_explore.103
+	title = EOE_room_explore.103.name
+	desc = EOE_room_explore.103.desc
+	picture = GFX_evt_ground_combat
+	show_sound = event_ground_battle
+	is_triggered_only = yes
+
+	option = {
+		name = EOE_room_explore.103.a
+		add_resource = {
+			energy = -100
+			alloys = 150
+		}
+	}
+
+	# 起源专属彩蛋：液化钻入地缝排水栅格，无伤绕过激光哨戒炮封锁线并从后方断电拆解
+	option = {
+		name = EOE_room_explore.103.b_eevee
+		custom_tooltip = EOE_room_explore.103.b_eevee.tt
+		trigger = {
+			has_origin = origin_transfur_eevee
+		}
+		add_resource = {
+			alloys = 250
+			sr_EOE_hardlight = 50
+		}
+	}
+}
+
+# 随机事件 4：高能反应腔室
+country_event = {
+	id = EOE_room_explore.104
+	title = EOE_room_explore.104.name
+	desc = EOE_room_explore.104.desc
+	picture = GFX_evt_physics_research
+	show_sound = event_laboratory_sound
+	is_triggered_only = yes
+
+	option = {
+		name = EOE_room_explore.104.a
+		add_resource = {
+			energy = 500
+			exotic_gases = 25
+		}
+	}
+
+	# 起源专属彩蛋：化作流态钻过狭窄高压导流管道，直取密封主电容能量与硬光晶核
+	option = {
+		name = EOE_room_explore.104.b_eevee
+		custom_tooltip = EOE_room_explore.104.b_eevee.tt
+		trigger = {
+			has_origin = origin_transfur_eevee
+		}
+		add_resource = {
+			energy = 800
+			exotic_gases = 40
+			sr_EOE_hardlight = 45
+		}
+	}
+}
+
+# 随机事件 5：静默尘封走廊
+country_event = {
+	id = EOE_room_explore.105
+	title = EOE_room_explore.105.name
+	desc = EOE_room_explore.105.desc
+	picture = GFX_evt_derelict_interior
+	show_sound = event_whispering
+	is_triggered_only = yes
+
+	option = {
+		name = EOE_room_explore.105.a
+		add_resource = {
+			unity = 200
+		}
+	}
+}

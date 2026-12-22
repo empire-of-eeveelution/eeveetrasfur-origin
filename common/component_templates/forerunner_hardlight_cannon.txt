@@ -1,0 +1,55 @@
+weapon_component_template = { #声明这是什么配件，目前这个是武器部件，utility_component_template是防御组件（盾等），strike_craft_component_template是舰载机类
+    key = "FORERUNNER_HARDLIGHT_CANNON_TITAN" #ID,这个武器配件在游戏内的独一无二的识别key
+    size = titanic #属于哪一个槽位，比如S,M,L,P,H等
+    type = instant #属于什么类型的武器，instant为直射武器，point_defence是点防御，missile是导弹，planet_killer是巨像等
+    icon = "GFX_ship_forerunner_hardlight_cannon" #图标，原版的在Stellaris\gfx\interface\icons\ship_parts里面，需要用interface进行注册
+    icon_frame = 1 
+    power = -300 #正数指生成多少部件能源（不是能量币！）负数指消耗
+    prerequisites = { #所属科技
+        "tech_forerunner_hardlight_cannon"
+    }
+    component_set = "FORERUNNER_HARDLIGHT_CANNON" #所属的组件集
+    projectile_gfx = "titan_laser" #发射时候的武器效果
+    tags = { #属于什么类型的武器，比如能量系，动能系等，主要影响加成科技
+        weapon_type_energy
+        weapon_type_kinetic
+    }
+    ai_tags = { #这个武器的AI
+        weapon_role_anti_armor
+    }
+    damage = { #伤害浮动
+        min = 25000
+        max = 37500
+    }
+    windup = { #注意，(windup_min+windup_max）/20+total_fire_time/10 = 实际开火时间，单位为天
+        min = 0
+        max = 0
+    }
+    total_fire_time = 217.5
+    range = 150 #范围
+    accuracy = 0.85 #命中，1=100%
+    tracking = 0.1 #追踪，1=100%
+    hull_damage = 2.25 #船体伤害系数 1=正常，2 = +100%，0.5 = -50%，下面的护盾与护甲都一样
+    shield_damage = 1.25 #护盾伤害系数 
+    armor_damage = 1.75 #护甲伤害系数 
+    # shield_penetration = 0.75 #护盾穿透系数，1 = +100%，下面的护甲穿透也一样适用
+    # armor_penetration = 0.75 #护甲穿透系数
+    resources = { #资源，cost花费，produces生产，upkeep维护费
+        category = ship_components #所属的经济分类
+        cost = {
+            alloys = 10
+            sr_EOE_hardlight = 32
+        }
+        upkeep = {
+            energy = 100
+            alloys = 1
+        }
+    }
+    ai_weight = {
+        weight = 10
+        modifier = {
+            factor = 0.0
+            no_resource_for_component = { RESOURCE = sr_EOE_hardlight }
+        }
+    }
+}

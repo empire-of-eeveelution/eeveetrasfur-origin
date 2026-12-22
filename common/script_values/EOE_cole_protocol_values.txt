@@ -1,0 +1,5 @@
+# Evaluated in owner scope (event_target:EOE_cole_owner.value:EOE_cole_move_val)
+EOE_cole_move_val = {
+	base = 0
+	add = EOE_cole_move
+}

@@ -1,0 +1,45 @@
+origin_transfur_eevee = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origins_shattered_ring.dds"
+	picture = GFX_origin_shattered_ring
+
+	starting_colony = pc_halo_shield_world
+	max_once_global = yes
+	non_colonizable_planet_class_neighbor = no
+
+
+	possible = {
+		is_nomadic = no
+		ethics = {
+			NOT = { value = ethic_gestalt_consciousness }
+		}
+		authority = {
+			NOR = {
+				value = auth_EOE_imperial
+				value = auth_EOE_oligarchic
+			}
+		}
+		civics = {
+			value = civic_eeveelutions_assimilator
+		}
+		species_class = {
+			value = Eeveelutions
+		}
+	}
+	
+
+	description = "origin_tooltip_transfur_eevee_effects"
+
+	flags = { custom_start_screen }
+
+	traits = {
+		trait = trait_transfur_eevee
+	}
+
+	advanced_start = yes
+
+	random_weight = {
+		base = 0
+	}
+
+}

@@ -1,0 +1,3080 @@
+namespace = EOE_leader
+country_event = {		#elena苏醒
+	id = EOE_leader.1
+	title = "EOE_leader.1.name"
+	desc = "EOE_leader.1.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOE081
+	}
+	option = {
+		name = EOE_leader.1.a
+		country_event = { id = EOE_leader.2 } 
+	}
+}
+country_event = {		#elena迷茫
+	id = EOE_leader.2
+	title = "EOE_leader.2.name"
+	desc = "EOE_leader.2.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOE081
+	}
+	option = {
+		name = EOE_leader.2.a
+		country_event = { id = EOE_leader.3 } 
+	}
+}
+country_event = {		#elena得到国家庇护
+	id = EOE_leader.3
+	title = "EOE_leader.3.name"
+	desc = "EOE_leader.3.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOE081
+	}
+	immediate = {
+		create_leader = {
+			name = Elena
+			species = owner_species
+			class = scientist
+			skill = 5
+			event_leader = yes
+			set_age = 32
+			skip_background_generation = yes
+			custom_catch_phrase = Elena_catch_phrase
+			custom_description = Elena_backstory
+			gender = female
+			traits = {
+				trait = leader_trait_scientist_psychic_type_psionic_benefits_1
+				trait = leader_trait_expertise_computing
+				trait = leader_trait_forerunner_neural_network
+			}
+			effect = {
+				set_gender = female
+				change_leader_portrait = EOE081
+				set_leader_flag = EOE_elena
+				set_leader_flag = EOE_leader_elena
+				set_leader_flag = legendary_leader
+				set_leader_flag = immune_to_negative_traits
+				save_global_event_target_as = EOE_elena
+			}
+		}
+	}
+	option = {
+		name = EOE_leader.3.a
+	}
+}
+country_event = {		#先行者技术应用
+	id = EOE_leader.4
+	title = "EOE_leader.4.name"
+	desc = "EOE_leader.4.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOE081
+	}
+	option = {
+		name = EOE_leader.4.a
+		hidden_effect = {
+			country_event = { id = EOE_leader.5 } 
+		}
+	}
+}
+country_event = {		#核子启动
+	id = EOE_leader.5
+	title = "EOE_leader.5.name"
+	desc = "EOE_leader.5.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	option = {
+		name = EOE_leader.5.a
+		hidden_effect = {
+			country_event = { id = EOE_leader.6 } 
+		}
+	}
+}
+country_event = {		#核子加入领袖
+	id = EOE_leader.6
+	title = "EOE_leader.6.name"
+	desc = "EOE_leader.6.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	immediate = {
+		set_country_flag = EOE_hezi_recruited
+		create_leader = {
+			class = scientist
+			species = owner_main_species
+			name = NAME_Hezi
+			skill = 5
+			gender = female
+			set_age = 0
+			skip_background_generation = yes
+			custom_catch_phrase = Hezi_catch_phrase
+			custom_description = Hezi_backstory
+			hide_age = yes
+			traits = {
+				trait = "leader_trait_forerunner_tech_nuclear_type"
+				trait = "leader_trait_spark_of_genius"
+				trait = "leader_trait_forerunner_tech_ai"
+			}
+			event_leader = yes
+			effect = {
+				set_gender = female
+				change_leader_portrait = EOEHezi_test
+				set_leader_flag = EOE_leader_hezi
+				set_leader_flag = legendary_leader
+				set_leader_flag = immune_to_negative_traits
+				set_leader_flag = leader_death_events_blocked
+				set_leader_flag = ignore_country_clone_pulse
+				save_global_event_target_as = EOE_hezi
+			}
+		}
+	}
+	option = {
+		name = EOE_leader.6.a
+		hidden_effect = {
+			country_event = { id = EOE_leader.7 days = 180 } 
+		}
+	}
+}
+country_event = {		#核子の科研框架计划
+	id = EOE_leader.7
+	title = "EOE_leader.7.name"
+	desc = "EOE_leader.7.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	option = {
+		name = EOE_leader.7.a
+		enable_special_project = { name = research_framework owner = root location = this }
+	}
+}
+country_event = {		#核子の科研框架计划完成
+	id = EOE_leader.8
+	custom_gui = "EOE_adv_research_ui"
+	title = "EOE_leader.8.name"
+	desc = "EOE_leader.8.desc" 
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	immediate = {
+		set_country_flag = EOE_adv_research
+		set_variable = { which = adv_research_point value = 0 }
+		create_country = {
+			name = "NAME_RESEARCH_SYSTEM"
+			type = EOE_RESEARCH
+			flag = {
+					icon = {
+						category = enclaves
+						file = "enclaves_flag_curator.dds"
+					}
+					background = {
+						category = "backgrounds"
+						file = "v.dds"
+					}
+					colors = {
+						"green"
+						"green"
+						"null"
+						"null"
+					}
+				}
+            effect = {
+                set_country_flag = EOE_research_country
+                save_global_event_target_as = EOE_research_country
+            }
+		}
+		establish_communications_no_message = event_target:EOE_research_country
+	}
+	option = {
+		name = EOE_leader.8.a
+		custom_gui = "EOE_adv_research_ui_option"
+	}
+}
+country_event = {
+	id = EOE_leader.9
+	is_triggered_only = yes		#在点击国家图标的*触发器*触发，即on_custom_diplomacy，from即图标对应国家
+	hide_window = yes
+	
+
+	trigger = {
+		from = {
+			has_country_flag = EOE_research_country	#判断对应国家，通过之前设立的country_flag⭐国家标签⭐
+		}
+	}
+
+	immediate = {
+		from = {
+			save_event_target_as = EOE_research_contacting_country	#将from存为event_target
+		}
+		country_event = {
+			id = EOE_leader.10	#触发正式的菜单事件
+		}
+	}
+}
+country_event = {
+	id = EOE_leader.10
+	custom_gui = "EOE_adv_research_ui"
+	title = EOE_leader.10.name	#事件标题
+	#多个desc可以是该事件文本随机挑一个显示，更生动（可选）
+	desc = EOE_leader.10.desc	
+	desc = EOE_leader.10.desc2	
+	desc = EOE_leader.10.desc3
+	desc = EOE_leader.10.desc4	
+	is_triggered_only = yes		#通过引入事件触发
+	diplomatic = yes
+
+	picture_event_data = {
+		portrait = EOEHezi_test
+		room = EOE_tomb_room
+	}
+	
+
+	immediate = {
+		if = {
+			limit = { NOT = { check_variable = { which = adv_ui_category value >= 1 } } }
+			set_variable = { which = adv_ui_category value = 1 }	#确保分类变量存在，默认显示"深空解码"
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = adv_ui_page value >= 1 } } }
+			set_variable = { which = adv_ui_page value = 1 }	#确保页码变量存在，默认第 1 页
+		}
+		# 同步旧存档/控制台科技或修正对应的完成标记，确保已研究项目始终显示为不可选完成态
+		if = { limit = { has_technology = tech_forerunner_hardlight_cannon } set_country_flag = research_forerunner_hardlight_cannon }
+		if = { limit = { has_technology = tech_forerunner_computer } set_country_flag = research_forerunner_computer }
+		if = { limit = { has_technology = tech_research_forerunner_thruster } set_country_flag = research_forerunner_thruster }
+		if = { limit = { has_technology = tech_EOE_forerunner_hardlight_armor } set_country_flag = research_EOE_forerunner_hardlight_armor }
+		if = { limit = { has_technology = tech_EOE_pk_composer } set_country_flag = research_EOE_pk_composer }
+		if = { limit = { has_technology = tech_EOE_forerunner_hardlight } set_country_flag = research_EOE_hardlight_industry }
+		if = {
+			limit = {
+				NOT = { has_technology = tech_EOE_forerunner_hardlight }
+				OR = {
+					has_technology = tech_forerunner_hardlight_cannon
+					has_technology = tech_forerunner_computer
+					has_technology = tech_research_forerunner_thruster
+					has_technology = tech_EOE_forerunner_hardlight_armor
+				}
+			}
+			give_technology = { tech = tech_EOE_forerunner_hardlight message = no }
+			set_country_flag = research_EOE_hardlight_industry
+			if = {
+				limit = { NOT = { has_country_flag = EOE_hardlight_starter_granted } }
+				set_country_flag = EOE_hardlight_starter_granted
+				add_resource = { sr_EOE_hardlight = 100 }
+			}
+		}
+		if = { limit = { has_technology = tech_mega_evolution } set_country_flag = research_pokemonfleet }
+		if = { limit = { has_technology = tech_EOE_spartan_program } set_country_flag = research_EOE_spartan_program }
+		if = { limit = { has_technology = tech_EOE_shroud_insulation } set_country_flag = research_EOE_shroud_insulation }
+		if = { limit = { has_technology = tech_EOE_fluid_warfare } set_country_flag = research_EOE_fluid_warfare }
+		if = { limit = { has_modifier = EOE_adv_counter_swarm } set_country_flag = EOE_adv_counter_swarm_done }
+		if = { limit = { has_modifier = EOE_adv_counter_extradimensional } set_country_flag = EOE_adv_counter_extradimensional_done }
+		if = { limit = { has_modifier = EOE_adv_counter_contingency } set_country_flag = EOE_adv_counter_contingency_done }
+		if = { limit = { has_modifier = EOE_adv_counter_synth_queen } set_country_flag = EOE_adv_counter_synth_queen_done }
+		if = { limit = { has_modifier = EOE_adv_counter_player_crisis } set_country_flag = EOE_adv_counter_player_crisis_done }
+		random_list = {
+			25 = { set_variable = { which = adv_core_flavor value = 1 } }
+			25 = { set_variable = { which = adv_core_flavor value = 2 } }
+			25 = { set_variable = { which = adv_core_flavor value = 3 } }
+			25 = { set_variable = { which = adv_core_flavor value = 4 } }
+		}
+	}
+
+	option = {     #####分类索引：深空解码（未选中，点击切换）
+		name = EOE_leader.10.cat1
+		custom_gui = "EOE_adv_research_ui_option_cat"
+		trigger = { check_variable = { which = adv_ui_category value >= 2 } }
+		hidden_effect = {
+			set_variable = { which = adv_ui_category value = 1 }
+			country_event = { id = EOE_leader.18 }
+		}
+	}
+	option = {     #####分类索引：深空解码（当前选中）
+		name = EOE_leader.10.cat1s
+		custom_gui = "EOE_adv_research_ui_option_cat"
+		trigger = { check_variable = { which = adv_ui_category value < 2 } }
+		hidden_effect = {
+			country_event = { id = EOE_leader.18 }
+		}
+	}
+	option = {     #####分类索引：逆向工程（未选中，点击切换）
+		name = EOE_leader.10.cat2
+		custom_gui = "EOE_adv_research_ui_option_cat"
+		trigger = { NOT = { check_variable = { which = adv_ui_category value = 2 } } }
+		hidden_effect = {
+			set_variable = { which = adv_ui_category value = 2 }
+			country_event = { id = EOE_leader.18 }
+		}
+	}
+	option = {     #####分类索引：逆向工程（当前选中）
+		name = EOE_leader.10.cat2s
+		custom_gui = "EOE_adv_research_ui_option_cat"
+		trigger = { check_variable = { which = adv_ui_category value = 2 } }
+		hidden_effect = {
+			country_event = { id = EOE_leader.18 }
+		}
+	}
+	option = {     #####分类索引：自动化改造（未选中，点击切换）
+		name = EOE_leader.10.cat3
+		custom_gui = "EOE_adv_research_ui_option_cat"
+		trigger = { NOT = { check_variable = { which = adv_ui_category value = 3 } } }
+		hidden_effect = {
+			set_variable = { which = adv_ui_category value = 3 }
+			country_event = { id = EOE_leader.18 }
+		}
+	}
+	option = {     #####分类索引：自动化改造（当前选中）
+		name = EOE_leader.10.cat3s
+		custom_gui = "EOE_adv_research_ui_option_cat"
+		trigger = { check_variable = { which = adv_ui_category value = 3 } }
+		hidden_effect = {
+			country_event = { id = EOE_leader.18 }
+		}
+	}
+	option = {     #####分类索引：生物工程（未选中，点击切换）
+		name = EOE_leader.10.cat4
+		custom_gui = "EOE_adv_research_ui_option_cat"
+		trigger = { NOT = { check_variable = { which = adv_ui_category value = 4 } } }
+		hidden_effect = {
+			set_variable = { which = adv_ui_category value = 4 }
+			country_event = { id = EOE_leader.18 }
+		}
+	}
+	option = {     #####分类索引：生物工程（当前选中）
+		name = EOE_leader.10.cat4s
+		custom_gui = "EOE_adv_research_ui_option_cat"
+		trigger = { check_variable = { which = adv_ui_category value = 4 } }
+		hidden_effect = {
+			country_event = { id = EOE_leader.18 }
+		}
+	}
+	option = {     #####分类索引：数据归档（未选中，点击切换）
+		name = EOE_leader.10.cat5
+		custom_gui = "EOE_adv_research_ui_option_cat"
+		trigger = { NOT = { check_variable = { which = adv_ui_category value = 5 } } }
+		hidden_effect = {
+			set_variable = { which = adv_ui_category value = 5 }
+			country_event = { id = EOE_leader.18 }
+		}
+	}
+	option = {     #####分类索引：数据归档（当前选中）
+		name = EOE_leader.10.cat5s
+		custom_gui = "EOE_adv_research_ui_option_cat"
+		trigger = { check_variable = { which = adv_ui_category value = 5 } }
+		hidden_effect = {
+			country_event = { id = EOE_leader.18 }
+		}
+	}
+	option = {     #####分类索引：天灾对策（未选中，点击切换）
+		# 注意：本分类必须【始终显示】，不可用 EOE_giga_enabled 做门槛。
+		name = EOE_leader.10.cat6
+		custom_gui = "EOE_adv_research_ui_option_cat"
+		trigger = { NOT = { check_variable = { which = adv_ui_category value = 6 } } }
+		hidden_effect = {
+			set_variable = { which = adv_ui_category value = 6 }
+			country_event = { id = EOE_leader.18 }
+		}
+	}
+	option = {     #####分类索引：天灾对策（当前选中）
+		name = EOE_leader.10.cat6s
+		custom_gui = "EOE_adv_research_ui_option_cat"
+		trigger = { check_variable = { which = adv_ui_category value = 6 } }
+		hidden_effect = {
+			country_event = { id = EOE_leader.18 }
+		}
+	}
+	option = {     #####天灾对策·虫群（未研究）
+		name = EOE_leader.10.counter_swarm
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.counter_swarm.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value = 1 }
+				NOT = { has_country_flag = EOE_adv_counter_swarm_done }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 1500
+				}
+			}
+		}
+		response_text = "EOE_leader.10.counter_swarm.response"
+		hidden_effect = {
+			change_variable = { which = adv_research_point value = -1500 }
+			set_country_flag = EOE_adv_counter_swarm_done
+			add_modifier = { modifier = EOE_adv_counter_swarm days = -1 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####已完成：天灾对策·虫群（不可选，保留在列表中）
+		name = EOE_leader.10.counter_swarm_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value = 1 }
+				has_country_flag = EOE_adv_counter_swarm_done
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####天灾对策·异次元（未研究）
+		name = EOE_leader.10.counter_extradimensional
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.counter_extradimensional.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value = 1 }
+				NOT = { has_country_flag = EOE_adv_counter_extradimensional_done }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 1500
+				}
+			}
+		}
+		response_text = "EOE_leader.10.counter_extradimensional.response"
+		hidden_effect = {
+			change_variable = { which = adv_research_point value = -1500 }
+			set_country_flag = EOE_adv_counter_extradimensional_done
+			add_modifier = { modifier = EOE_adv_counter_extradimensional days = -1 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####已完成：天灾对策·异次元（不可选，保留在列表中）
+		name = EOE_leader.10.counter_extradimensional_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value = 1 }
+				has_country_flag = EOE_adv_counter_extradimensional_done
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####天灾对策·肃正协议（未研究）
+		name = EOE_leader.10.counter_contingency
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.counter_contingency.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value = 1 }
+				NOT = { has_country_flag = EOE_adv_counter_contingency_done }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 1500
+				}
+			}
+		}
+		response_text = "EOE_leader.10.counter_contingency.response"
+		hidden_effect = {
+			change_variable = { which = adv_research_point value = -1500 }
+			set_country_flag = EOE_adv_counter_contingency_done
+			add_modifier = { modifier = EOE_adv_counter_contingency days = -1 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####已完成：天灾对策·肃正协议（不可选，保留在列表中）
+		name = EOE_leader.10.counter_contingency_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value = 1 }
+				has_country_flag = EOE_adv_counter_contingency_done
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####天灾对策·合成女王（未研究）
+		name = EOE_leader.10.counter_synth_queen
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.counter_synth_queen.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value = 1 }
+				NOT = { has_country_flag = EOE_adv_counter_synth_queen_done }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 1500
+				}
+			}
+		}
+		response_text = "EOE_leader.10.counter_synth_queen.response"
+		hidden_effect = {
+			change_variable = { which = adv_research_point value = -1500 }
+			set_country_flag = EOE_adv_counter_synth_queen_done
+			add_modifier = { modifier = EOE_adv_counter_synth_queen days = -1 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####已完成：天灾对策·合成女王（不可选，保留在列表中）
+		name = EOE_leader.10.counter_synth_queen_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value = 1 }
+				has_country_flag = EOE_adv_counter_synth_queen_done
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####天灾对策·希图化身天灾（未研究）
+		name = EOE_leader.10.counter_player_crisis
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.counter_player_crisis.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value = 1 }
+				NOT = { has_country_flag = EOE_adv_counter_player_crisis_done }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 1500
+				}
+			}
+		}
+		response_text = "EOE_leader.10.counter_player_crisis.response"
+		hidden_effect = {
+			change_variable = { which = adv_research_point value = -1500 }
+			set_country_flag = EOE_adv_counter_player_crisis_done
+			add_modifier = { modifier = EOE_adv_counter_player_crisis days = -1 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####已完成：天灾对策·希图化身天灾（不可选，保留在列表中）
+		name = EOE_leader.10.counter_player_crisis_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value = 1 }
+				has_country_flag = EOE_adv_counter_player_crisis_done
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####找寻先行者隐藏星系（未研究）
+		name = EOE_leader.10.a
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.a.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value < 2 }
+				EOE_adv_project_available = {
+					KEY = find_the_last_forerunner_system
+					BUSY = EOE_adv_busy_locate
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 500
+				}
+			}
+		}
+		response_text = "EOE_leader.10.a.response"
+		hidden_effect = {
+			change_variable = { which = adv_research_point value = -500 }
+			set_country_flag = EOE_adv_busy
+			set_country_flag = EOE_adv_busy_locate
+			country_event = { id = forerunner_event.24 days = 30 }
+			set_country_flag = find_the_last_forerunner_system
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：找寻先行者隐藏星系
+		name = EOE_leader.10.a_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value < 2 }
+				has_country_flag = EOE_adv_busy_locate
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：找寻先行者隐藏星系（不可选，保留在列表中）
+		name = EOE_leader.10.a_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value < 2 }
+				NOT = { has_country_flag = EOE_adv_busy_locate }
+				EOE_adv_project_completed = { KEY = find_the_last_forerunner_system }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####逆向母星盾世界的圣堂卫兵控制系统（未研究）
+		name = EOE_leader.10.sentinel_control
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.sentinel_control.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				EOE_adv_project_available = {
+					KEY = research_sentinel_control_system
+					BUSY = researching_sentinel_control_system
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 400
+				}
+			}
+		}
+		response_text = "EOE_leader.10.sentinel_control.response"
+		hidden_effect = {
+			set_country_flag = researching_sentinel_control_system
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -400 }
+			country_event = { id = EOE_leader.21 days = 180 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：逆向母星盾世界的圣堂卫兵控制系统
+		name = EOE_leader.10.sentinel_control_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				has_country_flag = researching_sentinel_control_system
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：逆向母星盾世界的圣堂卫兵控制系统（不可选，保留在列表中）
+		name = EOE_leader.10.sentinel_control_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				NOT = { has_country_flag = researching_sentinel_control_system }
+				EOE_adv_project_completed = { KEY = research_sentinel_control_system }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####先行者硬光火炮（未研究）
+		name = EOE_leader.10.cannon
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.cannon.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				has_country_flag = can_research_forerunner_hardlight_cannon
+				EOE_adv_project_available = {
+					KEY = research_forerunner_hardlight_cannon
+					BUSY = researching_forerunner_hardlight_cannon
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_adv_need_hardlight_industry_tt
+				EOE_adv_hardlight_industry_completed = yes
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 750
+				}
+			}
+		}
+		response_text = "EOE_leader.10.cannon.response"
+		hidden_effect = {
+			set_country_flag = researching_forerunner_hardlight_cannon
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -750 }
+			country_event = { id = EOE_leader.11 days = 720 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：先行者硬光火炮
+		name = EOE_leader.10.cannon_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				has_country_flag = researching_forerunner_hardlight_cannon
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：先行者硬光火炮（不可选，保留在列表中）
+		name = EOE_leader.10.cannon_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				NOT = { has_country_flag = researching_forerunner_hardlight_cannon }
+				EOE_adv_project_completed = { KEY = research_forerunner_hardlight_cannon }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####先行者计算机（未研究）
+		name = EOE_leader.10.computer
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.computer.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				has_country_flag = can_research_forerunner_computer
+				EOE_adv_project_available = {
+					KEY = research_forerunner_computer
+					BUSY = researching_forerunner_computer
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_adv_need_hardlight_industry_tt
+				EOE_adv_hardlight_industry_completed = yes
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 600
+				}
+			}
+		}
+		response_text = "EOE_leader.10.computer.response"
+		hidden_effect = {
+			set_country_flag = researching_forerunner_computer
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -600 }
+			country_event = { id = EOE_leader.12 days = 630 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：先行者计算机
+		name = EOE_leader.10.computer_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				has_country_flag = researching_forerunner_computer
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：先行者计算机（不可选，保留在列表中）
+		name = EOE_leader.10.computer_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				NOT = { has_country_flag = researching_forerunner_computer }
+				EOE_adv_project_completed = { KEY = research_forerunner_computer }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####先行者推进力场（未研究）
+		name = EOE_leader.10.thruster
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.thruster.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				has_country_flag = can_research_forerunner_thruster
+				EOE_adv_project_available = {
+					KEY = research_forerunner_thruster
+					BUSY = researching_forerunner_thruster
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_adv_need_hardlight_industry_tt
+				EOE_adv_hardlight_industry_completed = yes
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 700
+				}
+			}
+		}
+		response_text = "EOE_leader.10.thruster.response"
+		hidden_effect = {
+			set_country_flag = researching_forerunner_thruster
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -700 }
+			country_event = { id = EOE_leader.13 days = 690 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：先行者推进力场
+		name = EOE_leader.10.thruster_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				has_country_flag = researching_forerunner_thruster
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：先行者推进力场（不可选，保留在列表中）
+		name = EOE_leader.10.thruster_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				NOT = { has_country_flag = researching_forerunner_thruster }
+				EOE_adv_project_completed = { KEY = research_forerunner_thruster }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####先行者硬光装甲（未研究）
+		name = EOE_leader.10.hardlight_armor
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.hardlight_armor.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				has_country_flag = beat_didact
+				EOE_adv_project_available = {
+					KEY = research_EOE_forerunner_hardlight_armor
+					BUSY = researching_EOE_forerunner_hardlight_armor
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_adv_need_hardlight_industry_tt
+				EOE_adv_hardlight_industry_completed = yes
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 900
+				}
+			}
+		}
+		response_text = "EOE_leader.10.hardlight_armor.response"
+		hidden_effect = {
+			set_country_flag = researching_EOE_forerunner_hardlight_armor
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -900 }
+			country_event = { id = EOE_leader.20 days = 720 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：先行者硬光装甲
+		name = EOE_leader.10.hardlight_armor_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				has_country_flag = researching_EOE_forerunner_hardlight_armor
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：先行者硬光装甲（不可选，保留在列表中）
+		name = EOE_leader.10.hardlight_armor_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				OR = { has_country_flag = beat_didact has_country_flag = research_EOE_forerunner_hardlight_armor }
+				NOT = { has_country_flag = researching_EOE_forerunner_hardlight_armor }
+				EOE_adv_project_completed = { KEY = research_EOE_forerunner_hardlight_armor }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####先行者重组机（未研究，需击败宣教士且拥有巨像计划飞升）
+		name = EOE_leader.10.composer
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.composer.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				has_country_flag = beat_didact
+				has_ascension_perk = ap_colossus
+				EOE_adv_project_available = {
+					KEY = research_EOE_pk_composer
+					BUSY = researching_EOE_pk_composer
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_adv_need_hardlight_industry_tt
+				EOE_adv_hardlight_industry_completed = yes
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 1200
+				}
+			}
+		}
+		response_text = "EOE_leader.10.composer.response"
+		hidden_effect = {
+			set_country_flag = researching_EOE_pk_composer
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -1200 }
+			country_event = { id = EOE_leader.25 days = 900 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：先行者重组机
+		name = EOE_leader.10.composer_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				has_country_flag = researching_EOE_pk_composer
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：先行者重组机（不可选，保留在列表中）
+		name = EOE_leader.10.composer_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 2 }
+				OR = {
+					AND = {
+						has_country_flag = beat_didact
+						has_ascension_perk = ap_colossus
+					}
+					has_country_flag = research_EOE_pk_composer
+				}
+				NOT = { has_country_flag = researching_EOE_pk_composer }
+				EOE_adv_project_completed = { KEY = research_EOE_pk_composer }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####盾世界区划自动化（未研究）
+		name = EOE_leader.10.shieldworld_automation
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.shieldworld_automation.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 3 }
+				EOE_adv_project_available = {
+					KEY = research_shieldworld_automation
+					BUSY = researching_shieldworld_automation
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 2500
+				}
+			}
+		}
+		response_text = "EOE_leader.10.shieldworld_automation.response"
+		hidden_effect = {
+			set_country_flag = researching_shieldworld_automation
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -2500 }
+			country_event = { id = EOE_leader.14 days = 1800 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：盾世界区划自动化
+		name = EOE_leader.10.shieldworld_automation_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 3 }
+				has_country_flag = researching_shieldworld_automation
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：盾世界区划自动化（不可选，保留在列表中）
+		name = EOE_leader.10.shieldworld_automation_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 3 }
+				NOT = { has_country_flag = researching_shieldworld_automation }
+				EOE_adv_project_completed = { KEY = research_shieldworld_automation }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####灵能抽取机与灵能环境填充器（未研究）
+		name = EOE_leader.10.toxifier_generator_automation
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.toxifier_generator.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 3 }
+				EOE_adv_project_available = {
+					KEY = research_toxifier_generator
+					BUSY = researching_toxifier_generator
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 1000
+				}
+			}
+		}
+		response_text = "EOE_leader.10.toxifier_generator.response"
+		hidden_effect = {
+			set_country_flag = researching_toxifier_generator
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -1000 }
+			country_event = { id = EOE_leader.15 days = 360 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：灵能抽取机与灵能环境填充器
+		name = EOE_leader.10.toxifier_generator_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 3 }
+				has_country_flag = researching_toxifier_generator
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：灵能抽取机与灵能环境填充器（不可选，保留在列表中）
+		name = EOE_leader.10.toxifier_generator_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 3 }
+				NOT = { has_country_flag = researching_toxifier_generator }
+				EOE_adv_project_completed = { KEY = research_toxifier_generator }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####先行者硬光工业体系（未研究）
+		name = EOE_leader.10.hardlight_industry
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.hardlight_industry.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 3 }
+				EOE_adv_project_available = {
+					KEY = research_EOE_hardlight_industry
+					BUSY = researching_EOE_hardlight_industry
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 800
+				}
+			}
+		}
+		response_text = "EOE_leader.10.hardlight_industry.response"
+		hidden_effect = {
+			set_country_flag = researching_EOE_hardlight_industry
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -800 }
+			country_event = { id = EOE_leader.24 days = 360 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：先行者硬光工业体系
+		name = EOE_leader.10.hardlight_industry_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 3 }
+				has_country_flag = researching_EOE_hardlight_industry
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：先行者硬光工业体系（不可选，保留在列表中）
+		name = EOE_leader.10.hardlight_industry_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 3 }
+				NOT = { has_country_flag = researching_EOE_hardlight_industry }
+				EOE_adv_project_completed = { KEY = research_EOE_hardlight_industry }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####太空战斗生物（未研究）
+		name = EOE_leader.10.pokemonfleet
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.pokemonfleet.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				EOE_adv_project_available = {
+					KEY = research_pokemonfleet
+					BUSY = researching_pokemonfleet
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 1500
+				}
+			}
+		}
+		response_text = "EOE_leader.10.pokemonfleet.response"
+		hidden_effect = {
+			set_country_flag = researching_pokemonfleet
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -1500 }
+			country_event = { id = EOE_leader.16 days = 480 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：太空战斗生物
+		name = EOE_leader.10.pokemonfleet_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				has_country_flag = researching_pokemonfleet
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：太空战斗生物（不可选，保留在列表中）
+		name = EOE_leader.10.pokemonfleet_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				NOT = { has_country_flag = researching_pokemonfleet }
+				EOE_adv_project_completed = { KEY = research_pokemonfleet }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####启动斯巴达战士项目（未研究）
+		name = EOE_leader.10.spartan_program
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.spartan_program.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				EOE_adv_project_available = {
+					KEY = research_EOE_spartan_program
+					BUSY = researching_EOE_spartan_program
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 1200
+				}
+			}
+		}
+		response_text = "EOE_leader.10.spartan_program.response"
+		hidden_effect = {
+			set_country_flag = researching_EOE_spartan_program
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -1200 }
+			country_event = { id = EOE_leader.26 days = 720 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：启动斯巴达战士项目
+		name = EOE_leader.10.spartan_program_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				has_country_flag = researching_EOE_spartan_program
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：启动斯巴达战士项目（不可选，保留在列表中）
+		name = EOE_leader.10.spartan_program_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				NOT = { has_country_flag = researching_EOE_spartan_program }
+				EOE_adv_project_completed = { KEY = research_EOE_spartan_program }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####神经记忆锚定协议（未研究）
+		name = EOE_leader.10.memory_anchoring
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.memory_anchoring.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				EOE_adv_project_available = {
+					KEY = research_EOE_memory_anchoring
+					BUSY = researching_EOE_memory_anchoring
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 600
+				}
+			}
+		}
+		response_text = "EOE_leader.10.memory_anchoring.response"
+		hidden_effect = {
+			set_country_flag = researching_EOE_memory_anchoring
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -600 }
+			country_event = { id = EOE_leader.27 days = 360 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：神经记忆锚定协议
+		name = EOE_leader.10.memory_anchoring_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				has_country_flag = researching_EOE_memory_anchoring
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：神经记忆锚定协议
+		name = EOE_leader.10.memory_anchoring_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				NOT = { has_country_flag = researching_EOE_memory_anchoring }
+				EOE_adv_project_completed = { KEY = research_EOE_memory_anchoring }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####液化重塑庇护所（未研究）
+		name = EOE_leader.10.liquefaction_clinic
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.liquefaction_clinic.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				EOE_adv_project_available = {
+					KEY = research_EOE_liquefaction_clinic
+					BUSY = researching_EOE_liquefaction_clinic
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_leader.10.liquefaction_clinic.prereq
+				has_country_flag = research_EOE_memory_anchoring
+			}
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 800
+				}
+			}
+		}
+		response_text = "EOE_leader.10.liquefaction_clinic.response"
+		hidden_effect = {
+			set_country_flag = researching_EOE_liquefaction_clinic
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -800 }
+			country_event = { id = EOE_leader.28 days = 480 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：液化重塑庇护所
+		name = EOE_leader.10.liquefaction_clinic_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				has_country_flag = researching_EOE_liquefaction_clinic
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：液化重塑庇护所
+		name = EOE_leader.10.liquefaction_clinic_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				NOT = { has_country_flag = researching_EOE_liquefaction_clinic }
+				EOE_adv_project_completed = { KEY = research_EOE_liquefaction_clinic }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####温和线 A3：虚境隔绝胶质膜（未研究）
+		name = EOE_leader.10.shroud_insulation
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.shroud_insulation.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				has_country_flag = EOE_transfur_path_mantle
+				EOE_adv_project_available = {
+					KEY = research_EOE_shroud_insulation
+					BUSY = researching_EOE_shroud_insulation
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_leader.10.shroud_insulation.prereq
+				has_country_flag = research_EOE_memory_anchoring
+			}
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 1000
+				}
+			}
+		}
+		response_text = "EOE_leader.10.shroud_insulation.response"
+		hidden_effect = {
+			set_country_flag = researching_EOE_shroud_insulation
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -1000 }
+			country_event = { id = EOE_leader.29 days = 540 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：虚境隔绝胶质膜
+		name = EOE_leader.10.shroud_insulation_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				has_country_flag = researching_EOE_shroud_insulation
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：虚境隔绝胶质膜
+		name = EOE_leader.10.shroud_insulation_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				NOT = { has_country_flag = researching_EOE_shroud_insulation }
+				EOE_adv_project_completed = { KEY = research_EOE_shroud_insulation }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####激进线 B1：流态渗透作战学说（未研究）
+		name = EOE_leader.10.fluid_warfare
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.fluid_warfare.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				has_country_flag = EOE_transfur_path_radical
+				EOE_adv_project_available = {
+					KEY = research_EOE_fluid_warfare
+					BUSY = researching_EOE_fluid_warfare
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 1000
+				}
+			}
+		}
+		response_text = "EOE_leader.10.fluid_warfare.response"
+		hidden_effect = {
+			set_country_flag = researching_EOE_fluid_warfare
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -1000 }
+			country_event = { id = EOE_leader.30 days = 540 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：流态渗透作战学说
+		name = EOE_leader.10.fluid_warfare_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				has_country_flag = researching_EOE_fluid_warfare
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：流态渗透作战学说
+		name = EOE_leader.10.fluid_warfare_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				NOT = { has_country_flag = researching_EOE_fluid_warfare }
+				EOE_adv_project_completed = { KEY = research_EOE_fluid_warfare }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####激进线 B2：广谱基因胶质解析（未研究）
+		name = EOE_leader.10.gene_plunder
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.gene_plunder.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				has_country_flag = EOE_transfur_path_radical
+				has_country_flag = research_EOE_fluid_warfare
+				EOE_adv_project_available = {
+					KEY = research_EOE_gene_plunder
+					BUSY = researching_EOE_gene_plunder
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 1500
+				}
+			}
+		}
+		response_text = "EOE_leader.10.gene_plunder.response"
+		hidden_effect = {
+			set_country_flag = researching_EOE_gene_plunder
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -1500 }
+			country_event = { id = EOE_leader.32 days = 540 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：广谱基因胶质解析
+		name = EOE_leader.10.gene_plunder_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				has_country_flag = researching_EOE_gene_plunder
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：广谱基因胶质解析
+		name = EOE_leader.10.gene_plunder_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 4 }
+				NOT = { has_country_flag = researching_EOE_gene_plunder }
+				EOE_adv_project_completed = { KEY = research_EOE_gene_plunder }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####高级科研点采集加速协议（未研究）
+		name = EOE_leader.10.adv_point_boost
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.adv_point_boost.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 5 }
+				EOE_adv_project_available = {
+					KEY = research_EOE_adv_point_boost
+					BUSY = researching_EOE_adv_point_boost
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 300
+				}
+			}
+		}
+		response_text = "EOE_leader.10.adv_point_boost.response"
+		hidden_effect = {
+			set_country_flag = researching_EOE_adv_point_boost
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -300 }
+			country_event = { id = EOE_leader.31 days = 180 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：高级科研点采集加速协议
+		name = EOE_leader.10.adv_point_boost_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 5 }
+				has_country_flag = researching_EOE_adv_point_boost
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：高级科研点采集加速协议（不可选，保留在列表中）
+		name = EOE_leader.10.adv_point_boost_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 5 }
+				NOT = { has_country_flag = researching_EOE_adv_point_boost }
+				EOE_adv_project_completed = { KEY = research_EOE_adv_point_boost }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####科研数据归档系统（未研究）
+		name = EOE_leader.10.file_away
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.file_away.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 5 }
+				EOE_adv_project_available = {
+					KEY = research_file_away
+					BUSY = researching_file_away
+				}
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 500
+				}
+			}
+		}
+		response_text = "EOE_leader.10.file_away.response"
+		hidden_effect = {
+			set_country_flag = researching_file_away
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -500 }
+			country_event = { id = EOE_leader.17 days = 360 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：科研数据归档系统
+		name = EOE_leader.10.file_away_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 5 }
+				has_country_flag = researching_file_away
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：科研数据归档系统（不可选，保留在列表中）
+		name = EOE_leader.10.file_away_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 5 }
+				NOT = { has_country_flag = researching_file_away }
+				EOE_adv_project_completed = { KEY = research_file_away }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####ACOT兼容：自行组建先驱者数据库（未研究）
+		name = EOE_leader.10.acot_databank
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.acot_databank.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 5 }
+				EOE_acot_enabled = yes
+				NOT = { has_country_flag = researching_acot_precursor_databank }
+				NOT = { EOE_acot_databank_already_owned = yes }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_busy_tt
+				NOT = { has_country_flag = EOE_adv_busy }
+			}
+			custom_tooltip = {
+				fail_text = EOE_acot_databank_cosmo_forbid_tt
+				NOT = { has_ascension_perk = ap_cosmogenesis }
+			}
+			custom_tooltip = {
+				fail_text = EOE_acot_databank_need_delta_tt
+				EOE_has_acot_delta_tech = yes
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 2000
+				}
+			}
+			custom_tooltip = {
+				fail_text = EOE_acot_databank_need_artifacts_tt
+				has_resource = {
+					type = minor_artifacts
+					amount >= 2000
+				}
+			}
+		}
+		response_text = "EOE_leader.10.acot_databank.response"
+		hidden_effect = {
+			set_country_flag = researching_acot_precursor_databank
+			set_country_flag = EOE_adv_busy
+			change_variable = { which = adv_research_point value = -2000 }
+			add_resource = { minor_artifacts = -2000 }
+			country_event = { id = EOE_leader.22 days = 360 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####进行中：自行组建先驱者数据库
+		name = EOE_leader.10.acot_databank_busy
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 5 }
+				EOE_acot_enabled = yes
+				has_country_flag = researching_acot_precursor_databank
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_this_project_busy_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####已完成：自行组建先驱者数据库（不可选，保留在列表中）
+		name = EOE_leader.10.acot_databank_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 5 }
+				EOE_acot_enabled = yes
+				NOT = { has_country_flag = researching_acot_precursor_databank }
+				EOE_acot_databank_already_owned = yes
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####天灾对策：循环收集永世情报点（仅更多巨构启用）
+		name = EOE_leader.10.collect_aeternum_intel
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.collect_aeternum_intel.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value = 2 }
+				EOE_aeternum_bureau_ready = yes
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_leader.10.aeternum_intel_capped
+				EOE_aeternum_intel_not_capped = yes
+			}
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				OR = {
+					NOT = { EOE_aeternum_intel_not_capped = yes }
+					check_variable = {
+						which = adv_research_point
+						value >= 300
+					}
+				}
+			}
+		}
+		response_text = "EOE_leader.10.collect_aeternum_intel.response"
+		hidden_effect = {
+			change_variable = { which = adv_research_point value = -300 }
+			EOE_grant_aeternum_intel = yes
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####天灾对策：循环收集猫块知识点（仅更多巨构启用）
+		name = EOE_leader.10.collect_blokkat_knowledge
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.collect_blokkat_knowledge.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value = 2 }
+				EOE_blokkat_bureau_ready = yes
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 400
+				}
+			}
+		}
+		response_text = "EOE_leader.10.collect_blokkat_knowledge.response"
+		hidden_effect = {
+			change_variable = { which = adv_research_point value = -400 }
+			EOE_grant_blokkat_knowledge = { AMOUNT = 0.5 }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####天灾对策：跳过冗长链，直接解锁「时间回溯」科技（未研究）
+		name = EOE_leader.10.unlock_timetravel
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.unlock_timetravel.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value = 2 }
+				EOE_blokkat_bureau_ready = yes
+				NOT = { has_country_flag = blokkat_temporal_discrepancy_solved }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 3000
+				}
+			}
+		}
+		response_text = "EOE_leader.10.unlock_timetravel.response"
+		hidden_effect = {
+			change_variable = { which = adv_research_point value = -3000 }
+			EOE_unlock_blokkat_timetravel = yes
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####已完成：解析猫块时间旅行原理（不可选，保留在列表中）
+		name = EOE_leader.10.unlock_timetravel_done
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value = 2 }
+				EOE_blokkat_bureau_ready = yes
+				has_country_flag = blokkat_temporal_discrepancy_solved
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_adv_project_done_tt
+				always = no
+			}
+		}
+	}
+	option = {     #####天灾对策：更多巨构未启用时的提示条目（灰态，不可点）
+		name = EOE_leader.10.giga_missing
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value = 1 }
+				NOT = { has_global_flag = gigastructures_enabled }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_leader.10.giga_missing.tt
+				always = no
+			}
+		}
+	}
+	option = {     #####科研数据归档系统——物理学
+		name = EOE_leader.10.file_away_physics
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.file_away_physics.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 5 }
+				has_country_flag = research_file_away
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 500
+				}
+			}
+		}
+		response_text = "EOE_leader.10.file_away_physics.response"
+		hidden_effect = {
+			change_variable = { which = adv_research_point value = -500 }
+			add_random_research_option = { area = physics add_progress = 80.0 ignore_rare = no fail_effects = { add_monthly_resource_mult = { resource = physics_research value = 1 } } }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####科研数据归档系统——社会学
+		name = EOE_leader.10.file_away_society
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.file_away_physics.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 5 }
+				has_country_flag = research_file_away
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 500
+				}
+			}
+		}
+		response_text = "EOE_leader.10.file_away_physics.response"
+		hidden_effect = {
+			change_variable = { which = adv_research_point value = -500 }
+			add_random_research_option = { area = society add_progress = 80.0 ignore_rare = no fail_effects = { add_monthly_resource_mult = { resource = physics_research value = 1 } } }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####科研数据归档系统——工程学
+		name = EOE_leader.10.file_away_engineering
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.file_away_physics.require"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 5 }
+				has_country_flag = research_file_away
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = EOE_leader.10.a.condition
+				check_variable = {
+					which = adv_research_point
+					value >= 500
+				}
+			}
+		}
+		response_text = "EOE_leader.10.file_away_physics.response"
+		hidden_effect = {
+			change_variable = { which = adv_research_point value = -500 }
+			add_random_research_option = { area = engineering add_progress = 80.0 ignore_rare = no fail_effects = { add_monthly_resource_mult = { resource = physics_research value = 1 } } }
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+	option = {     #####分页：上一页（仅分类 6 且不在第 1 页时出现；永远可回到第 1 页）
+		name = EOE_leader.10.page_prev
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.page_prev.tt"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value > 1 }
+			}
+		}
+		hidden_effect = {
+			subtract_variable = { which = adv_ui_page value = 1 }
+			country_event = { id = EOE_leader.19 }
+		}
+	}
+	option = {     #####分页：下一页（仅当第 2 页确有内容时才出现，避免翻到空页）
+		name = EOE_leader.10.page_next
+		custom_gui = "EOE_adv_research_ui_option_tech"
+		custom_tooltip = "EOE_leader.10.page_next.tt"
+		trigger = {
+			AND = {
+				check_variable = { which = adv_ui_category value = 6 }
+				check_variable = { which = adv_ui_page value < 2 }
+				OR = {
+					EOE_aeternum_bureau_ready = yes
+					EOE_blokkat_bureau_ready = yes
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = adv_ui_page value = 1 }
+			country_event = { id = EOE_leader.19 }
+		}
+	}
+	option = {
+		name = EOE_leader.10.exit
+		custom_gui = "EOE_adv_research_ui_option"
+		default_hide_option = yes
+		hidden_effect = {
+			if = {
+				limit = { exists = event_target:EOE_research_contacting_country }
+				event_target:EOE_research_contacting_country = {
+					clear_global_event_target = EOE_research_contacting_country
+				}
+			}
+		}
+	}
+}
+country_event = {		#分类切换中转（隐藏窗口，防止同id自链导致窗口堆叠）
+	id = EOE_leader.18
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		set_variable = { which = adv_ui_page value = 1 }	#切分类一律回到第 1 页
+		country_event = { id = EOE_leader.10 }
+	}
+}
+country_event = {		#分页中转（与 .18 的唯一区别：不重置 adv_ui_page）
+	id = EOE_leader.19
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		country_event = { id = EOE_leader.10 }
+	}
+}
+country_event = {     #硬光装甲逆向工程完成；结算在 immediate 中，确认通知不影响项目状态
+	id = EOE_leader.20
+	custom_gui = "EOE_adv_research_ui"
+	custom_gui_option = "EOE_adv_research_ui_option"
+	title = EOE_leader.20.name
+	desc = EOE_leader.20.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	trigger = { has_country_flag = researching_EOE_forerunner_hardlight_armor }
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	immediate = {
+		give_technology = { tech = tech_EOE_forerunner_hardlight_armor message = no }
+		set_country_flag = research_EOE_forerunner_hardlight_armor
+		remove_country_flag = researching_EOE_forerunner_hardlight_armor
+		remove_country_flag = EOE_adv_busy
+		if = {
+			limit = {
+				NOT = { has_technology = tech_EOE_forerunner_hardlight }
+				NOT = { has_country_flag = researching_EOE_hardlight_industry }
+			}
+			give_technology = { tech = tech_EOE_forerunner_hardlight message = no }
+			set_country_flag = research_EOE_hardlight_industry
+			if = {
+				limit = { NOT = { has_country_flag = EOE_hardlight_starter_granted } }
+				set_country_flag = EOE_hardlight_starter_granted
+				add_resource = { sr_EOE_hardlight = 100 }
+			}
+		}
+	}
+	option = { name = EOE_leader.20.a }
+}
+
+country_event = {		#hezi提醒硬光炮逆向研究完毕
+	id = EOE_leader.11
+	custom_gui = "EOE_adv_research_ui"
+	immediate = {
+		give_technology = { tech = tech_forerunner_hardlight_cannon message = no }
+		set_country_flag = research_forerunner_hardlight_cannon
+		remove_country_flag = EOE_adv_busy
+		remove_country_flag = researching_forerunner_hardlight_cannon
+		if = {
+			limit = {
+				NOT = { has_technology = tech_EOE_forerunner_hardlight }
+				NOT = { has_country_flag = researching_EOE_hardlight_industry }
+			}
+			give_technology = { tech = tech_EOE_forerunner_hardlight message = no }
+			set_country_flag = research_EOE_hardlight_industry
+			if = {
+				limit = { NOT = { has_country_flag = EOE_hardlight_starter_granted } }
+				set_country_flag = EOE_hardlight_starter_granted
+				add_resource = { sr_EOE_hardlight = 100 }
+			}
+		}
+	}
+	title = "EOE_leader.11.name"
+	desc = "EOE_leader.11.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	option = {
+		name = EOE_leader.11.a
+		custom_gui = "EOE_adv_research_ui_option"
+	}
+}
+country_event = {		#hezi提醒先行者计算机逆向研究完毕
+	id = EOE_leader.12
+	custom_gui = "EOE_adv_research_ui"
+	immediate = {
+		give_technology = { tech = tech_forerunner_computer message = no }
+		set_country_flag = research_forerunner_computer
+		remove_country_flag = EOE_adv_busy
+		remove_country_flag = researching_forerunner_computer
+		if = {
+			limit = {
+				NOT = { has_technology = tech_EOE_forerunner_hardlight }
+				NOT = { has_country_flag = researching_EOE_hardlight_industry }
+			}
+			give_technology = { tech = tech_EOE_forerunner_hardlight message = no }
+			set_country_flag = research_EOE_hardlight_industry
+			if = {
+				limit = { NOT = { has_country_flag = EOE_hardlight_starter_granted } }
+				set_country_flag = EOE_hardlight_starter_granted
+				add_resource = { sr_EOE_hardlight = 100 }
+			}
+		}
+	}
+	title = "EOE_leader.12.name"
+	desc = "EOE_leader.12.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	option = {
+		name = EOE_leader.11.a
+		custom_gui = "EOE_adv_research_ui_option"
+	}
+}
+country_event = {		#hezi提醒先行者推进器逆向研究完毕
+	id = EOE_leader.13
+	custom_gui = "EOE_adv_research_ui"
+	immediate = {
+		give_technology = { tech = tech_research_forerunner_thruster message = no }
+		set_country_flag = research_forerunner_thruster
+		remove_country_flag = EOE_adv_busy
+		remove_country_flag = researching_forerunner_thruster
+		if = {
+			limit = {
+				NOT = { has_technology = tech_EOE_forerunner_hardlight }
+				NOT = { has_country_flag = researching_EOE_hardlight_industry }
+			}
+			give_technology = { tech = tech_EOE_forerunner_hardlight message = no }
+			set_country_flag = research_EOE_hardlight_industry
+			if = {
+				limit = { NOT = { has_country_flag = EOE_hardlight_starter_granted } }
+				set_country_flag = EOE_hardlight_starter_granted
+				add_resource = { sr_EOE_hardlight = 100 }
+			}
+		}
+	}
+	title = "EOE_leader.13.name"
+	desc = "EOE_leader.13.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	option = {
+		name = EOE_leader.11.a
+		custom_gui = "EOE_adv_research_ui_option"
+	}
+}
+country_event = {		#hezi提醒盾世界自动化研究完毕
+	id = EOE_leader.14
+	custom_gui = "EOE_adv_research_ui"
+	immediate = {
+		set_country_flag = research_shieldworld_automation
+		remove_country_flag = EOE_adv_busy
+		remove_country_flag = researching_shieldworld_automation
+		EOE_update_eng_research_produce_var = yes
+		if = {
+			limit = {
+				NOT = {
+					any_situation = {
+						is_situation_type = situation_EOE_automated_upgrade
+					}
+				}
+			}
+			start_situation = {
+				type = situation_EOE_automated_upgrade
+				target = this
+			}
+		}
+	}
+	title = "EOE_leader.14.name"
+	desc = "EOE_leader.14.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	option = {
+		name = EOE_leader.11.a
+		custom_gui = "EOE_adv_research_ui_option"
+		custom_tooltip = EOE_leader.14.tooltip
+	}
+}
+country_event = {		#hezi提醒毒化发电机和污染清理泵研究完毕
+	id = EOE_leader.15
+	custom_gui = "EOE_adv_research_ui"
+	immediate = {
+		set_country_flag = research_toxifier_generator
+		remove_country_flag = EOE_adv_busy
+		remove_country_flag = researching_toxifier_generator
+	}
+	title = "EOE_leader.15.name"
+	desc = "EOE_leader.15.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	option = {
+		name = EOE_leader.11.a
+		custom_gui = "EOE_adv_research_ui_option"
+	}
+}
+country_event = {		#hezi提醒宝可梦研究完毕
+	id = EOE_leader.16
+	custom_gui = "EOE_adv_research_ui"
+	immediate = {
+		set_country_flag = research_pokemonfleet
+		give_technology = { tech = tech_mega_evolution }
+		add_research_option = tech_EOE_Mew_weapon
+		remove_country_flag = EOE_adv_busy
+		remove_country_flag = researching_pokemonfleet
+	}
+	title = "EOE_leader.16.name"
+	desc = "EOE_leader.16.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	option = {
+		name = EOE_leader.11.a
+		custom_gui = "EOE_adv_research_ui_option"
+		custom_tooltip = EOE_leader.16.text
+	}
+}
+country_event = {		#hezi提醒归档系统研究完毕
+	id = EOE_leader.17
+	custom_gui = "EOE_adv_research_ui"
+	immediate = {
+		set_country_flag = research_file_away
+		remove_country_flag = EOE_adv_busy
+		remove_country_flag = researching_file_away
+	}
+	title = "EOE_leader.17.name"
+	desc = "EOE_leader.17.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	option = {
+		name = EOE_leader.11.a
+		custom_gui = "EOE_adv_research_ui_option"
+	}
+}
+country_event = {
+	id = EOE_leader.101
+	custom_gui = "EOE_adv_research_ui"
+	title = "EOE_leader.17.name"
+	desc = "EOE_leader.101.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	option = {
+		name = EOE_leader.101.a
+		custom_gui = "EOE_adv_research_ui_option"
+		hidden_effect = {
+			event_target:EOE_hezi = {
+				add_trait = { trait = leader_trait_maniacal }
+			}
+		}
+	}
+}
+country_event = {		#hezi提醒圣堂卫兵控制系统逆向完毕
+	id = EOE_leader.21
+	custom_gui = "EOE_adv_research_ui"
+	immediate = {
+		set_country_flag = research_sentinel_control_system
+		remove_country_flag = researching_sentinel_control_system
+		remove_country_flag = EOE_adv_busy
+	}
+	title = "EOE_leader.21.name"
+	desc = "EOE_leader.21.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	option = {
+		name = EOE_leader.21.a
+		custom_gui = "EOE_adv_research_ui_option"
+		custom_tooltip = EOE_leader.21.tooltip
+	}
+}
+
+country_event = {		#hezi提醒自行组建先驱者数据库完毕（3天后触发初次启动事件）
+	id = EOE_leader.22
+	custom_gui = "EOE_adv_research_ui"
+	trigger = {
+		has_country_flag = researching_acot_precursor_databank
+	}
+	immediate = {
+		set_country_flag = research_acot_precursor_databank
+		remove_country_flag = researching_acot_precursor_databank
+		remove_country_flag = EOE_adv_busy
+		if = {
+			limit = { EOE_acot_enabled = yes }
+			EOE_acquire_acot_databank_immediate = yes
+			country_event = { id = EOE_leader.23 days = 3 }
+		}
+	}
+	title = "EOE_leader.22.name"
+	desc = "EOE_leader.22.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	option = {
+		name = EOE_leader.22.a
+		custom_gui = "EOE_adv_research_ui_option"
+		custom_tooltip = EOE_leader.22.tooltip
+	}
+}
+
+country_event = {		#3天后补齐ACOT数据库前置并直接触发初次启动数据库事件
+	id = EOE_leader.23
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		EOE_acot_enabled = yes
+	}
+	immediate = {
+		EOE_prepare_and_boot_acot_databank = yes
+	}
+}
+
+country_event = {		#先行者硬光工业体系研究完毕
+	id = EOE_leader.24
+	custom_gui = "EOE_adv_research_ui"
+	title = "EOE_leader.24.name"
+	desc = "EOE_leader.24.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	trigger = {
+		has_country_flag = researching_EOE_hardlight_industry
+	}
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	immediate = {
+		give_technology = { tech = tech_EOE_forerunner_hardlight message = no }
+		set_country_flag = research_EOE_hardlight_industry
+		set_country_flag = EOE_hardlight_starter_granted
+		add_resource = { sr_EOE_hardlight = 200 }
+		remove_country_flag = researching_EOE_hardlight_industry
+		remove_country_flag = EOE_adv_busy
+	}
+	option = {
+		name = EOE_leader.24.a
+		custom_gui = "EOE_adv_research_ui_option"
+		custom_tooltip = EOE_leader.24.tooltip
+	}
+}
+
+country_event = {		#先行者重组机逆向工程完成
+	id = EOE_leader.25
+	custom_gui = "EOE_adv_research_ui"
+	title = "EOE_leader.25.name"
+	desc = "EOE_leader.25.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	trigger = {
+		has_country_flag = researching_EOE_pk_composer
+	}
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	immediate = {
+		give_technology = { tech = tech_EOE_pk_composer message = no }
+		set_country_flag = research_EOE_pk_composer
+		remove_country_flag = researching_EOE_pk_composer
+		remove_country_flag = EOE_adv_busy
+	}
+	option = {
+		name = EOE_leader.25.a
+		custom_gui = "EOE_adv_research_ui_option"
+		custom_tooltip = EOE_leader.25.tooltip
+	}
+}
+
+country_event = {		#斯巴达战士项目研发完成
+	id = EOE_leader.26
+	custom_gui = "EOE_adv_research_ui"
+	title = "EOE_leader.26.name"
+	desc = "EOE_leader.26.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	trigger = {
+		has_country_flag = researching_EOE_spartan_program
+	}
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	immediate = {
+		give_technology = { tech = tech_EOE_spartan_program message = no }
+		set_country_flag = research_EOE_spartan_program
+		remove_country_flag = researching_EOE_spartan_program
+		remove_country_flag = EOE_adv_busy
+	}
+	option = {
+		name = EOE_leader.26.a
+		custom_gui = "EOE_adv_research_ui_option"
+		custom_tooltip = EOE_leader.26.tooltip
+	}
+}
+
+country_event = {		#神经记忆锚定协议研发完成
+	id = EOE_leader.27
+	custom_gui = "EOE_adv_research_ui"
+	title = "EOE_leader.27.name"
+	desc = "EOE_leader.27.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	trigger = {
+		has_country_flag = researching_EOE_memory_anchoring
+	}
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	immediate = {
+		set_country_flag = research_EOE_memory_anchoring
+		remove_country_flag = researching_EOE_memory_anchoring
+		remove_country_flag = EOE_adv_busy
+	}
+	option = {
+		name = EOE_leader.27.a
+		custom_gui = "EOE_adv_research_ui_option"
+		custom_tooltip = EOE_leader.27.tooltip
+	}
+}
+
+country_event = {		#液化重塑庇护所研发完成
+	id = EOE_leader.28
+	custom_gui = "EOE_adv_research_ui"
+	title = "EOE_leader.28.name"
+	desc = "EOE_leader.28.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	trigger = {
+		has_country_flag = researching_EOE_liquefaction_clinic
+	}
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	immediate = {
+		set_country_flag = research_EOE_liquefaction_clinic
+		remove_country_flag = researching_EOE_liquefaction_clinic
+		remove_country_flag = EOE_adv_busy
+	}
+	option = {
+		name = EOE_leader.28.a
+		custom_gui = "EOE_adv_research_ui_option"
+		custom_tooltip = EOE_leader.28.tooltip
+	}
+}
+
+country_event = {		#温和线 A3：虚境隔绝胶质膜研发完成
+	id = EOE_leader.29
+	custom_gui = "EOE_adv_research_ui"
+	title = "EOE_leader.29.name"
+	desc = "EOE_leader.29.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	trigger = {
+		has_country_flag = researching_EOE_shroud_insulation
+	}
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	immediate = {
+		give_technology = { tech = tech_EOE_shroud_insulation message = no }
+		set_country_flag = research_EOE_shroud_insulation
+		remove_country_flag = researching_EOE_shroud_insulation
+		remove_country_flag = EOE_adv_busy
+		if = {
+			limit = { NOT = { has_modifier = EOE_shroud_insulation_doctrine } }
+			add_modifier = { modifier = EOE_shroud_insulation_doctrine days = -1 }
+		}
+		if = {
+			limit = {
+				OR = {
+					has_psionic_ascension = yes
+					is_psionic = yes
+				}
+			}
+			set_policy = {
+				policy = EOE_shroud_suppression_policy
+				option = EOE_shroud_suppression_disabled
+				cooldown = no
+			}
+		}
+		else = {
+			set_policy = {
+				policy = EOE_shroud_suppression_policy
+				option = EOE_shroud_suppression_enabled
+				cooldown = no
+			}
+			set_country_flag = has_encountered_psionic_auras
+		}
+	}
+	option = {
+		name = EOE_leader.29.a
+		custom_gui = "EOE_adv_research_ui_option"
+		custom_tooltip = EOE_leader.29.tooltip
+	}
+}
+
+country_event = {		#激进线 B1：流态渗透作战学说研发完成
+	id = EOE_leader.30
+	custom_gui = "EOE_adv_research_ui"
+	title = "EOE_leader.30.name"
+	desc = "EOE_leader.30.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	trigger = {
+		has_country_flag = researching_EOE_fluid_warfare
+	}
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	immediate = {
+		give_technology = { tech = tech_EOE_fluid_warfare message = no }
+		set_country_flag = research_EOE_fluid_warfare
+		remove_country_flag = researching_EOE_fluid_warfare
+		remove_country_flag = EOE_adv_busy
+		EOE_mark_bio_flood_crisis_eligible = yes
+	}
+	option = {
+		name = EOE_leader.30.a
+		custom_gui = "EOE_adv_research_ui_option"
+		custom_tooltip = EOE_leader.30.tooltip
+	}
+}
+
+country_event = {		#高级科研点采集加速协议研发完成
+	id = EOE_leader.31
+	custom_gui = "EOE_adv_research_ui"
+	title = "EOE_leader.31.name"
+	desc = "EOE_leader.31.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	trigger = {
+		has_country_flag = researching_EOE_adv_point_boost
+	}
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	immediate = {
+		set_country_flag = research_EOE_adv_point_boost
+		remove_country_flag = researching_EOE_adv_point_boost
+		remove_country_flag = EOE_adv_busy
+	}
+	option = {
+		name = EOE_leader.31.a
+		custom_gui = "EOE_adv_research_ui_option"
+		custom_tooltip = EOE_leader.31.tooltip
+	}
+}
+
+country_event = {		#激进线 B2：广谱基因胶质解析研发完成
+	id = EOE_leader.32
+	custom_gui = "EOE_adv_research_ui"
+	title = "EOE_leader.32.name"
+	desc = "EOE_leader.32.desc"
+	is_triggered_only = yes
+	diplomatic = yes
+	trigger = {
+		has_country_flag = researching_EOE_gene_plunder
+	}
+	picture_event_data = {
+		room = EOE_tomb_room
+		portrait = EOEHezi_test
+	}
+	immediate = {
+		set_country_flag = research_EOE_gene_plunder
+		remove_country_flag = researching_EOE_gene_plunder
+		remove_country_flag = EOE_adv_busy
+		change_variable = {
+			which = EOE_gene_codex_samples
+			value = 2
+		}
+		EOE_add_fluid_predation_progress = { AMOUNT = 100 }
+		country_event = { id = EOE_bf_codex.10 }
+	}
+	option = {
+		name = EOE_leader.32.a
+		custom_gui = "EOE_adv_research_ui_option"
+		custom_tooltip = EOE_leader.32.tooltip
+	}
+}

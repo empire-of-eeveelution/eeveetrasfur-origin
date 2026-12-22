@@ -1,0 +1,47 @@
+# ============================================================================
+# Phase 3 Wave A · 双线 Lv3 循环进化局势封顶兜底永久叠加修正（零 DLC 依赖）
+# 每个修正均通过 add_modifier 的 multiplier = <变量> 实现无限叠加
+# ============================================================================
+
+# --- 激进线「流态基因吞噬」满池兜底叠加修正 ---
+
+EOE_fp_soma_overdrive = {
+	icon = "gfx/interface/icons/modifiers/mod_army_damage_mult.dds"
+	army_damage_mult = 0.05
+	ship_weapon_damage = 0.03
+	logistic_growth_mult = 0.02
+}
+
+EOE_fp_metabolism_overdrive = {
+	icon = "gfx/interface/icons/modifiers/mod_alloys_produces_mult.dds"
+	planet_jobs_produces_mult = 0.03
+	country_alloys_produces_mult = 0.05
+}
+
+EOE_fp_neural_overdrive = {
+	icon = "gfx/interface/icons/modifiers/mod_country_society_tech_research_speed.dds"
+	all_technology_research_speed = 0.04
+	country_unity_produces_mult = 0.05
+}
+
+# --- 温和线「共鸣基因编织」满池兜底叠加修正 ---
+
+EOE_ms_intellect_overdrive = {
+	icon = "gfx/interface/icons/modifiers/mod_country_society_tech_research_speed.dds"
+	all_technology_research_speed = 0.04
+	country_society_tech_research_speed = 0.05
+}
+
+EOE_ms_longevity_overdrive = {
+	icon = "gfx/interface/icons/modifiers/mod_resource_unity_mult.dds"
+	leader_lifespan_add = 10
+	country_unity_produces_mult = 0.04
+	pop_happiness = 0.02
+}
+
+EOE_ms_harmony_overdrive = {
+	icon = "gfx/interface/icons/modifiers/mod_pop_happiness.dds"
+	planet_jobs_produces_mult = 0.03
+	planet_stability_add = 2
+	species_empire_size_mult = -0.02
+}

@@ -1,0 +1,332 @@
+guiTypes = {
+
+	### 高级科研系统 · 默认选项按钮（用于 .8/.11-.17/.101 等单选项通知事件，居中全宽按钮） ###
+	containerWindowType = {
+		name = "EOE_adv_research_ui_option"
+		position = { x = 0 y = 0 }
+		size = { width = 940 height = 36 }
+		moveable = no
+
+		buttonType = {
+			name = "option_button"
+			spriteType = "GFX_event_button_452"
+			position = { x = 244 y = 2 }
+			font = "cg_16b"
+			text = "OPTION_TEXT"
+		}
+
+		OverlappingElementsBoxType = {
+			name = "trigger_icons"
+			position = { x = 252 y = 4 }
+			size = { x = 65 y = 28 }
+		}
+
+		OverlappingElementsBoxType = {
+			name = "effect_icons"
+			position = { x = 612 y = 4 }
+			size = { x = 72 y = 28 }
+			format = right
+		}
+	}
+
+	### 高级科研系统 · 左栏分类按钮（窄条，240 宽） ###
+	containerWindowType = {
+		name = "EOE_adv_research_ui_option_cat"
+		position = { x = 0 y = 0 }
+		size = { width = 940 height = 32 }
+		moveable = no
+		clipping = no
+
+		buttonType = {
+			name = "option_button"
+			quadTextureSprite = "GFX_standard_button_142_34_button"
+			position = { x = 0 y = 0 }
+			size = { x = 240 y = 32 }
+			font = "cg_16b"
+			text = "OPTION_TEXT"
+		}
+
+		OverlappingElementsBoxType = {
+			name = "trigger_icons"
+			position = { x = 4 y = 2 }
+			size = { x = 65 y = 28 }
+		}
+	}
+
+	### 高级科研系统 · 右栏科技按钮（负偏移渲染：在列表第 6+j 行占位，实际绘制到右栏第 j 行；左栏共 6 行分类故偏移 -192 = 32px x 6） ###
+	containerWindowType = {
+		name = "EOE_adv_research_ui_option_tech"
+		position = { x = 0 y = 0 }
+		size = { width = 940 height = 32 }
+		moveable = no
+		clipping = no
+
+		buttonType = {
+			name = "option_button"
+			spriteType = "GFX_event_button_452"
+			position = { x = 384 y = -192 }
+			font = "cg_16b"
+			text = "OPTION_TEXT"
+		}
+
+		OverlappingElementsBoxType = {
+			name = "trigger_icons"
+			position = { x = 392 y = -188 }
+			size = { x = 65 y = 28 }
+		}
+
+		OverlappingElementsBoxType = {
+			name = "effect_icons"
+			position = { x = 752 y = -188 }
+			size = { x = 72 y = 28 }
+			format = right
+		}
+	}
+
+	### 高级科研系统 · 主事件窗口（结构对齐原版 4.x 外交事件窗口 enclave_curator_window） ###
+	containerWindowType = {
+		name = "EOE_adv_research_ui"
+		orientation = center
+		origo = center
+		moveable = yes
+		size = { width = 1000 height = 980 }
+
+		background = {
+			name = "background"
+			quadTextureSprite = "GFX_tile_outliner_bg"
+		}
+
+		# 不透明暗色衬底（遮挡银河地图，防止底层文字透过窗口）
+		containerWindowType = {
+			name = "bg_dark"
+			position = { x = 0 y = 0 }
+			size = { width = 1000 height = 980 }
+
+			background = {
+				name = "bg_dark_tile"
+				quadTextureSprite = "GFX_tiles_dark_area_cut_8"
+				alwaysTransparent = yes
+			}
+		}
+
+		# 全息元素①：六边形科技底纹（原版精灵）
+		iconType = {
+			name = "hex_bg"
+			spriteType = "GFX_hex_bg"
+			position = { x = -10 y = -14 }
+			alwaysTransparent = yes
+		}
+
+		# 标题分隔线
+		iconType = {
+			name = "empire_header_line"
+			quadTextureSprite = "GFX_line_long"
+			position = { x = 6 y = 25 }
+			alwaysTransparent = yes
+		}
+
+		# 事件标题（引擎填充，左上角）
+		instantTextBoxType = {
+			name = "heading"
+			font = "malgun_goth_24"
+			text = "EVENT_TITLE"
+			position = { x = 15 y = 5 }
+			maxWidth = 300
+			maxHeight = 22
+			fixedSize = yes
+			alwaysTransparent = yes
+		}
+
+		# 系统标识（静态，右上角短文本）
+		instantTextBoxType = {
+			name = "adv_ui_header"
+			font = "cg_16b"
+			text = "EOE_adv_ui_header"
+			position = { x = 700 y = 8 }
+			maxWidth = 240
+			maxHeight = 16
+			fixedSize = yes
+			format = right
+			alwaysTransparent = yes
+			text_color_code = "H"
+		}
+
+		buttonType = {
+			name = "focus_button"
+			position = { x = -80 y = 16 }
+			orientation = "UPPER_RIGHT"
+			spriteType = "GFX_fleetview_focus"
+			buttonFont = "cg_16b"
+			shortcut = "q"
+		}
+
+		buttonType = {
+			name = "close"
+			quadTextureSprite = "GFX_close"
+			position = { x = -45 y = 16 }
+			Orientation = "UPPER_RIGHT"
+			shortcut = "ESCAPE"
+			clicksound = "back_click"
+		}
+
+		### 画面区：EOE_tomb_room 房间背景 + 核子肖像（952x340，与原图 1:1 完整显示） ###
+
+		containerWindowType = {
+			name = "portrait_background"
+			position = { x = 24 y = 36 }
+			size = { width = 952 height = 340 }
+			clipping = yes
+
+			iconType = {
+				name = "event_picture"
+				spriteType = "GFX_diplomacy_portrait_frame"
+				position = { x = -6 y = -5 }
+			}
+
+			iconType = {
+				name = "portrait"
+				position = { x = 250 y = 0 }
+				spriteType = "GFX_portrait_character"
+			}
+		}
+
+		containerWindowType = {
+			name = "portrait"
+			position = { x = 18 y = 41 }
+			size = { width = 952 height = 340 }
+			clipping = yes
+
+			iconType = {
+				name = "portrait"
+				spriteType = "GFX_portrait_gamesetup_mask"
+				alwaysTransparent = yes
+			}
+
+			iconType = {
+				name = "black_frame"
+				spriteType = "GFX_diplomacy_portrait_shadow_frame"
+				position = { x = -4 y = -5 }
+				alwaysTransparent = yes
+			}
+
+			iconType = {
+				name = "stripes_1"
+				spriteType = "GFX_diplomacy_stripes_2"
+				alwaysTransparent = yes
+			}
+
+			iconType = {
+				name = "city_frame"
+				spriteType = "GFX_diplomacy_portrait_frame"
+				position = { x = -6 y = -5 }
+				alwaysTransparent = yes
+			}
+		}
+
+		### 系统输出：位于画面区正下方（事件正文，引擎填充 alien_message） ###
+
+		instantTextBoxType = { name = "terminal_label" font = "cg_16b" text = "EOE_adv_ui_terminal" position = { x = 30 y = 390 } maxWidth = 400 maxHeight = 16 fixedSize = yes alwaysTransparent = yes text_color_code = "H" }
+
+		buttonType = {
+			name = "alien_message_background"
+			size = { x = 958 y = 72 }
+			position = { x = 21 y = 408 }
+			spriteType = "GFX_tiles_dark_area_cut_8"
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "alien_message"
+			font = "cg_16b"
+			position = { x = 30 y = 412 }
+			maxWidth = 940
+			maxHeight = 60
+			format = left
+			scrollbartype = "standardtext_slider"
+		}
+
+		### 任务监控进度条已于用户要求下移除：它是纯装饰的全息扫描动画，
+		### 位置 y=526 正好压在列表区首行（y=508..540）上，导致第一个选项与它重叠。
+
+		### 功能区双栏标题（右栏标题与科技按钮同 x 同宽、居中对齐：按钮中心列 x=640） ###
+
+		instantTextBoxType = { name = "cat_header" font = "cg_16b" text = "EOE_adv_ui_cat_header" position = { x = 40 y = 482 } maxWidth = 220 maxHeight = 16 fixedSize = yes alwaysTransparent = yes text_color_code = "H" }
+		instantTextBoxType = { name = "tech_header" font = "cg_16b" text = "EOE_adv_ui_tech_header" position = { x = 414 y = 482 } maxWidth = 452 maxHeight = 16 fixedSize = yes format = center alwaysTransparent = yes text_color_code = "H" }
+
+		### 功能区：左栏分类 + 右栏科技（同一个 option_list，科技选项用负偏移绘制到右栏） ###
+		### clipping = yes：负偏移会把科技按钮画到容器内的负 y，若不裁剪，滚动时内容会溢出到上方状态条 ###
+		### 高度按「左栏 6 行分类 + 右栏最多 8 个项目 = 14 行 x 32px」核定，避免触发滚动 ###
+
+		containerWindowType = {
+			name = "EVENT_DIPLO"
+			position = { x = 30 y = 500 }
+			size = { width = 940 height = 460 }
+			moveable = no
+			clipping = yes
+
+			instantTextBoxType = {
+				name = "action_title"
+				font = "malgun_goth_24"
+				position = { x = -1200 y = -400 } # hidden：彻底移出屏幕，避免与标题重复
+				maxWidth = 450
+				alwaysTransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "action_desc"
+				font = "malgun_goth_24"
+				position = { x = -1200 y = -400 } # hidden
+				maxWidth = 500
+				maxHeight = 180
+				Orientation = "UPPER_LEFT"
+				format = center
+				alwaysTransparent = yes
+				text_color_code = "H"
+			}
+
+			listboxType = {
+				name = "option_list"
+				position = { x = 0 y = 8 }
+				backGround = ""
+				size = { x = 940 y = 452 }
+				spacing = 0
+				scrollbartype = "standardlistbox_slider"
+				borderSize = { x = 0 y = 0 }
+				Orientation = "UPPER_LEFT"
+			}
+		}
+
+		### 底部状态栏（左侧：神经矩阵核心运行状态文本；右侧：状态读数） ###
+		### 下移至 y=960：为上方功能区腾出行空间（功能区需 6 行分类 + 8 个项目） ###
+
+		instantTextBoxType = { name = "ai_core_label" font = "cg_16b" text = "EOE_adv_ui_core" position = { x = 30 y = 960 } maxWidth = 400 maxHeight = 16 fixedSize = yes alwaysTransparent = yes text_color_code = "H" }
+		instantTextBoxType = { name = "status_line" font = "cg_16b" text = "EOE_adv_ui_status" position = { x = 500 y = 960 } maxWidth = 470 maxHeight = 16 fixedSize = yes format = right alwaysTransparent = yes }
+
+		### 隐藏层：本窗口不使用的引擎元素，移出屏幕 ###
+
+		buttonType = { name = "confirm_button" quadTextureSprite = "GFX_standard_button_142_34_button" position = { x = -1175 y = -11634 } } # hidden
+		buttonType = { name = "tts_button" position = { x = -11466 y = -11639 } spriteType = "GFX_button_tts_start" buttonFont = "cg_16b" } # hidden
+		iconType = { name = "empire_info_bg" spriteType = "GFX_diplomacy_dark_fade_bg" position = { x = -1133 y = -1169 } } # hidden
+		instantTextBoxType = { name = "empire_name" font = "malgun_goth_24" position = { x = -1145 y = -1175 } } # hidden
+		instantTextBoxType = { name = "empire_government_type" font = "cg_16b" position = { x = -1145 y = -11138 } } # hidden
+		instantTextBoxType = { name = "empire_personality_type" font = "cg_16b" position = { x = -1145 y = -11138 } } # hidden
+		OverlappingElementsBoxType = { name = "empire_ethics_icons" position = { x = -1145 y = -11138 } } # hidden
+		buttonType = { name = "empire_flag" quadTextureSprite = "GFX_empire_flag_128" position = { x = -1125 y = -11205 } } # hidden
+		containerWindowType = {
+			name = "leader_details"
+			position = { x = -1125 y = -1175 } # hidden
+			containerWindowType = { name = "empire_traits_box" }
+			instantTextBoxType = { name = "empire_traits_label" font = "cg_16b" }
+			overlappingElementsBoxType = { name = "leader_traits" }
+			instantTextBoxType = { name = "leader_name" font = "cg_16b" }
+			instantTextBoxType = { name = "leader_species" font = "cg_16b" }
+		}
+		containerWindowType = {
+			name = "opinion_window"
+			position = { x = -1127 y = -11110 } # hidden
+			size = { width = 94 height = 30 }
+			iconType = { name = "their_opinion_icon" spriteType = "GFX_diplomacy_opinion" }
+			instantTextBoxType = { name = "their_opinion" font = "cg_16b" }
+		}
+	}
+}

@@ -1,0 +1,47 @@
+tenet_EOE_mantle_of_responsibility = {
+	priority = high
+	source_civic = origin_transfur_eevee
+	potential = {
+		has_origin = origin_transfur_eevee
+		NOT = { has_country_flag = EOE_transfur_path_radical }
+		OR = {
+			has_country_flag = EOE_storyline_completed
+			has_modifier = our_histroy
+		}
+	}
+
+	first_tier = 1
+	tier = {
+		triggered_country_modifier = {
+			diplo_weight_mult = 0.15
+			all_technology_research_speed = 0.05
+			country_unity_produces_mult = 0.10
+			planet_stability_add = 5
+			ship_weapon_damage = 0.05
+			ship_shield_mult = 0.05
+			pop_bonus_workforce_mult = 0.05
+		}
+	}
+	tier = {
+		triggered_country_modifier = {
+			diplo_weight_mult = 0.30
+			all_technology_research_speed = 0.10
+			country_unity_produces_mult = 0.20
+			planet_stability_add = 10
+			ship_weapon_damage = 0.10
+			ship_shield_mult = 0.10
+			pop_bonus_workforce_mult = 0.10
+		}
+	}
+	tier = {
+		triggered_country_modifier = {
+			diplo_weight_mult = 0.50
+			all_technology_research_speed = 0.15
+			country_unity_produces_mult = 0.30
+			planet_stability_add = 15
+			ship_weapon_damage = 0.15
+			ship_shield_mult = 0.15
+			pop_bonus_workforce_mult = 0.15
+		}
+	}
+}

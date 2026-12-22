@@ -1,0 +1,405 @@
+namespace = EOE_composer
+
+# Forerunner Composer Colossus weapon firing handler
+# Scope: This/Root = target planet (carrier), From = firing Colossus ship
+carrier_event = {
+	id = EOE_composer.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		save_event_target_as = EOE_composer_target
+		from.owner = {
+			save_event_target_as = EOE_composer_owner
+		}
+
+		# Ensure a single reusable Promethean Machine species per firing empire
+		event_target:EOE_composer_owner = {
+			random_galaxy_species = {
+				limit = {
+					has_species_flag = EOE_promethean_machine_species@prev
+				}
+				change_species_portrait = EOE_promethean_soldier
+				save_event_target_as = EOE_composed_species
+			}
+		}
+		if = {
+			limit = { NOT = { exists = event_target:EOE_composed_species } }
+			if = {
+				limit = {
+					event_target:EOE_composer_owner = { exists = capital_scope }
+				}
+				event_target:EOE_composer_owner.capital_scope = {
+					save_event_target_as = EOE_composer_species_home
+				}
+			}
+			else = {
+				save_event_target_as = EOE_composer_species_home
+			}
+			event_target:EOE_composer_owner = {
+				create_species = {
+					name = "NAME_EOE_Promethean_Machine"
+					plural = "NAME_EOE_Promethean_Machine_plural"
+					class = MACHINE
+					portrait = EOE_promethean_soldier
+					homeworld = event_target:EOE_composer_species_home
+					traits = {
+						trait = trait_machine_unit
+						trait = trait_EOE_promethean_essence
+					}
+					sapient = yes
+					immortal = yes
+					can_be_modified = yes
+				}
+				last_created_species = {
+					set_species_flag = EOE_promethean_machine_species@prev
+					save_event_target_as = EOE_composed_species
+				}
+			}
+		}
+
+		# Dismantle observation post if present
+		if = {
+			limit = { has_observation_outpost = yes }
+			observation_outpost_owner = {
+				country_event = { id = planet_destruction.1000 days = 1 }
+			}
+		}
+
+		# Prethoryn Scourge Situation Log counter
+		if = {
+			limit = {
+				exists = owner
+				owner = { is_country_type = swarm }
+			}
+			every_country = {
+				limit = { has_event_chain = "prethoryn_scourge_chain" }
+				add_event_chain_counter = {
+					event_chain = "prethoryn_scourge_chain"
+					counter = "infested_worlds_cleansed"
+					amount = 1
+				}
+			}
+		}
+
+		# Galactic Community Rules of War breach check
+		if = {
+			limit = {
+				OR = {
+					is_active_resolution = "resolution_rulesofwar_independent_tribunals"
+					is_active_resolution = "resolution_rulesofwar_last_resort_doctrine"
+					is_active_resolution = "resolution_rulesofwar_demobilization_initiative"
+				}
+			}
+			if = {
+				limit = {
+					event_target:EOE_composer_owner = { has_policy_flag = EOE_composer_mode_armies }
+				}
+				event_target:EOE_composer_owner = {
+					set_timed_country_flag = { flag = resolution_breached_fired_neutron days = 3600 }
+				}
+			}
+			else = {
+				event_target:EOE_composer_owner = {
+					set_timed_country_flag = { flag = resolution_breached_fired_assimilator days = 3600 }
+				}
+			}
+		}
+
+		# Threat, opinions, victim modifier, and war exhaustion before changing ownership or destroying colony
+		if = {
+			limit = {
+				exists = owner
+				owner = {
+					NOT = { is_same_value = event_target:EOE_composer_owner }
+				}
+			}
+			owner = {
+				save_event_target_as = EOE_composer_victim
+			}
+			if = {
+				limit = {
+					owner = {
+						OR = {
+							is_country_type = default
+							is_country_type = fallen_empire
+							is_country_type = awakened_fallen_empire
+						}
+					}
+				}
+				add_threat = { who = event_target:EOE_composer_owner amount = 3 }
+				every_country = {
+					limit = {
+						NOR = {
+							is_same_value = event_target:EOE_composer_owner
+							is_same_value = event_target:EOE_composer_victim
+							AND = {
+								has_federation = yes
+								is_in_federation_with = event_target:EOE_composer_owner
+							}
+						}
+						OR = {
+							has_communications = event_target:EOE_composer_owner
+							has_communications = event_target:EOE_composer_victim
+						}
+						OR = {
+							AND = {
+								has_federation = yes
+								is_in_federation_with = event_target:EOE_composer_victim
+							}
+							has_ai_personality = awakened_fallen_empire_xenophile
+							has_ai_personality = awakened_fallen_empire_spiritualist
+							AND = {
+								is_country_type = default
+								OR = {
+									is_egalitarian = yes
+									is_xenophile = yes
+									is_spiritualist = yes
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							event_target:EOE_composer_owner = { has_policy_flag = EOE_composer_mode_armies }
+						}
+						add_opinion_modifier = {
+							modifier = opinion_swept_a_world
+							who = event_target:EOE_composer_owner
+						}
+					}
+					else = {
+						add_opinion_modifier = {
+							modifier = opinion_assimilated_a_world
+							who = event_target:EOE_composer_owner
+						}
+					}
+				}
+				event_target:EOE_composer_victim = {
+					if = {
+						limit = {
+							event_target:EOE_composer_owner = { has_policy_flag = EOE_composer_mode_armies }
+						}
+						add_opinion_modifier = {
+							modifier = opinion_swept_my_world
+							who = event_target:EOE_composer_owner
+						}
+					}
+					else = {
+						add_opinion_modifier = {
+							modifier = opinion_assimilated_my_world
+							who = event_target:EOE_composer_owner
+						}
+					}
+					if = {
+						limit = { NOT = { has_ethic = ethic_gestalt_consciousness } }
+						add_modifier = {
+							modifier = colossus_victim
+							days = 10800
+						}
+					}
+				}
+			}
+			event_target:EOE_composer_victim = {
+				if = {
+					limit = { is_at_war_with = from.fleet.owner }
+					add_static_war_exhaustion = {
+						attacker = from.fleet.owner
+						location = root
+						value_for_planet_destruction = 1.0
+					}
+				}
+			}
+		}
+
+		# Execute Policy Mode
+		if = {
+			limit = {
+				event_target:EOE_composer_owner = {
+					has_policy_flag = EOE_composer_mode_armies
+				}
+			}
+			# Mode 2: Convert planet pops at 100:1 into Promethean Assault Armies (minimum 1 if populated)
+			set_variable = { which = EOE_composer_army_count value = 0 }
+			while = {
+				count = value:per_100_pop_amount
+				change_variable = { which = EOE_composer_army_count value = 1 }
+				event_target:EOE_composer_owner = {
+					if = {
+						limit = { has_ascension_perk = ap_become_the_crisis }
+						complete_crisis_objective = crisobj_purge_pops
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { which = EOE_composer_army_count value < 1 }
+				}
+				set_variable = { which = EOE_composer_army_count value = 1 }
+			}
+
+			create_fleet = {
+				name = "NAME_EOE_Promethean_Composed_Fleet"
+				effect = {
+					set_owner = event_target:EOE_composer_owner
+					while = {
+						limit = {
+							event_target:EOE_composer_target = {
+								check_variable = { which = EOE_composer_army_count value >= 1 }
+							}
+						}
+						event_target:EOE_composer_target = {
+							change_variable = { which = EOE_composer_army_count value = -1 }
+						}
+						create_army_transport = {
+							ship_name = "NAME_EOE_Promethean_Transport"
+							army_name = "NAME_EOE_Promethean_Composer_Army"
+							army_type = "EOE_promethean_composer_army"
+							species = event_target:EOE_composed_species
+						}
+					}
+					set_location = {
+						target = event_target:EOE_composer_target
+						distance = 20
+						angle = random
+					}
+				}
+			}
+			clear_variable = EOE_composer_army_count
+
+			destroy_colony = yes
+			if = {
+				limit = { is_planet_class = pc_habitat }
+				spawn_habitat_neutron_effect = yes
+			}
+			else_if = {
+				limit = { is_planet_class = pc_ringworld_habitable }
+				spawn_ringworld_neutron_effect = yes
+			}
+
+			event_target:EOE_composer_owner = {
+				country_event = { id = EOE_composer.3 }
+			}
+		}
+		else = {
+			# Mode 1 (Default): Transfer planet control directly to firing empire and compose all pops
+			every_planet_army = {
+				limit = {
+					exists = owner
+					owner = { NOT = { is_same_value = event_target:EOE_composer_owner } }
+				}
+				remove_army = yes
+			}
+
+			if = {
+				limit = {
+					NAND = {
+						exists = owner
+						owner = { is_same_value = event_target:EOE_composer_owner }
+					}
+				}
+				set_owner = event_target:EOE_composer_owner
+			}
+			set_controller = event_target:EOE_composer_owner
+
+			every_owned_pop_group = {
+				change_species = event_target:EOE_composed_species
+				if = {
+					limit = { has_modifier = pop_recently_conquered }
+					remove_modifier = pop_recently_conquered
+				}
+			}
+
+			if = {
+				limit = { event_target:EOE_composer_owner = { is_machine_empire = yes } }
+				event_target:EOE_composed_species = {
+					set_citizenship_type = {
+						country = event_target:EOE_composer_owner
+						type = citizenship_full_machine
+						cooldown = yes
+					}
+				}
+			}
+			else_if = {
+				limit = { event_target:EOE_composer_owner = { has_policy_flag = ai_full_rights } }
+				event_target:EOE_composed_species = {
+					set_citizenship_type = {
+						country = event_target:EOE_composer_owner
+						type = citizenship_full
+						cooldown = yes
+					}
+				}
+			}
+
+			check_planet_employment = yes
+
+			if = {
+				limit = { is_planet_class = pc_habitat }
+				spawn_habitat_nanobot_effect = yes
+			}
+			else_if = {
+				limit = { is_planet_class = pc_ringworld_habitable }
+				spawn_ringworld_nanobot_effect = yes
+			}
+			else = {
+				change_pc = this
+			}
+
+			event_target:EOE_composer_owner = {
+				country_event = { id = EOE_composer.2 }
+			}
+		}
+	}
+}
+
+# First-time narrative notification: Pop Conversion Mode
+country_event = {
+	id = EOE_composer.2
+	title = EOE_composer.2.name
+	desc = EOE_composer.2.desc
+	picture = GFX_evt_circuitry_modification
+	show_sound = event_mystic_reveal
+	location = from
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = EOE_fired_composer_pops }
+	}
+
+	immediate = {
+		set_country_flag = EOE_fired_composer_pops
+	}
+
+	option = {
+		name = EOE_composer.2.a
+		from = {
+			custom_tooltip = EOE_composer.2.tooltip
+		}
+	}
+}
+
+# First-time narrative notification: Army Conversion Mode
+country_event = {
+	id = EOE_composer.3
+	title = EOE_composer.3.name
+	desc = EOE_composer.3.desc
+	picture = GFX_evt_planet_beam
+	show_sound = event_mystic_reveal
+	location = from
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = EOE_fired_composer_armies }
+	}
+
+	immediate = {
+		set_country_flag = EOE_fired_composer_armies
+	}
+
+	option = {
+		name = EOE_composer.3.a
+		from = {
+			custom_tooltip = EOE_composer.3.tooltip
+		}
+	}
+}

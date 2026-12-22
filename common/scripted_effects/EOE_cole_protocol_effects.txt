@@ -1,0 +1,318 @@
+# Executes the UNSC Cole Protocol on the scoped colony:
+# 1. Relocates capital if needed
+# 2. Evacuates all pop groups to other owned colonies (prioritizing colonies with free_jobs > 0)
+# 3. Demolishes all buildings, districts, armies, and destroys the colony
+# 4. Converts natural/urban planets to pc_nuked and clears + rerolls deposits
+EOE_execute_cole_protocol = {
+	remove_planet_flag = EOE_cole_protocol_active
+	save_event_target_as = EOE_cole_source_planet
+	owner = {
+		save_event_target_as = EOE_cole_owner
+	}
+
+	# Relocate capital before evacuating & destroying the colony
+	if = {
+		limit = { is_capital = yes }
+		event_target:EOE_cole_owner = {
+			if = {
+				limit = {
+					any_owned_colony = {
+						NOT = { is_same_value = event_target:EOE_cole_source_planet }
+						is_under_colonization = no
+						NOT = { has_planet_flag = EOE_cole_protocol_active }
+					}
+				}
+				ordered_owned_colony = {
+					limit = {
+						NOT = { is_same_value = event_target:EOE_cole_source_planet }
+						is_under_colonization = no
+						NOT = { has_planet_flag = EOE_cole_protocol_active }
+					}
+					position = 0
+					order_by = trigger:pop_amount
+					set_capital = yes
+				}
+			}
+			else_if = {
+				limit = {
+					any_owned_colony = {
+						NOT = { is_same_value = event_target:EOE_cole_source_planet }
+					}
+				}
+				ordered_owned_colony = {
+					limit = {
+						NOT = { is_same_value = event_target:EOE_cole_source_planet }
+					}
+					position = 0
+					order_by = trigger:pop_amount
+					set_capital = yes
+				}
+			}
+		}
+	}
+
+	# Snapshot available free jobs on all eligible destination colonies
+	event_target:EOE_cole_owner = {
+		every_owned_colony = {
+			limit = {
+				NOT = { is_same_value = event_target:EOE_cole_source_planet }
+				is_under_colonization = no
+				NOT = { has_planet_flag = EOE_cole_protocol_active }
+			}
+			export_trigger_value_to_variable = {
+				trigger = free_jobs
+				variable = EOE_cole_free_jobs
+				rounded = yes
+			}
+			if = {
+				limit = { check_variable = { which = EOE_cole_free_jobs value < 0 } }
+				set_variable = { which = EOE_cole_free_jobs value = 0 }
+			}
+		}
+	}
+
+	# Evacuate every pop group, filling free-job colonies first then spilling over to free housing
+	every_owned_pop_group = {
+		save_event_target_as = EOE_cole_cur_pg
+		export_trigger_value_to_variable = {
+			trigger = pop_group_size
+			variable = EOE_cole_pg_size_tmp
+			rounded = yes
+		}
+		event_target:EOE_cole_owner = {
+			set_variable = {
+				which = EOE_cole_pg_rem
+				value = prev.EOE_cole_pg_size_tmp
+			}
+		}
+		clear_variable = EOE_cole_pg_size_tmp
+
+		# Phase A: Fill colonies with positive free job capacity
+		while = {
+			count = 64
+			limit = {
+				pop_group_size > 0
+				event_target:EOE_cole_owner = {
+					check_variable = { which = EOE_cole_pg_rem value > 0 }
+					any_owned_colony = {
+						NOT = { is_same_value = event_target:EOE_cole_source_planet }
+						is_under_colonization = no
+						NOT = { has_planet_flag = EOE_cole_protocol_active }
+						check_variable = { which = EOE_cole_free_jobs value > 0 }
+					}
+				}
+			}
+			event_target:EOE_cole_owner = {
+				ordered_owned_colony = {
+					limit = {
+						NOT = { is_same_value = event_target:EOE_cole_source_planet }
+						is_under_colonization = no
+						NOT = { has_planet_flag = EOE_cole_protocol_active }
+						check_variable = { which = EOE_cole_free_jobs value > 0 }
+					}
+					position = 0
+					order_by = EOE_cole_free_jobs
+					save_event_target_as = EOE_cole_dest
+				}
+				if = {
+					limit = {
+						check_variable = {
+							which = EOE_cole_pg_rem
+							value <= event_target:EOE_cole_dest.EOE_cole_free_jobs
+						}
+					}
+					set_variable = {
+						which = EOE_cole_move
+						value = EOE_cole_pg_rem
+					}
+				}
+				else = {
+					set_variable = {
+						which = EOE_cole_move
+						value = event_target:EOE_cole_dest.EOE_cole_free_jobs
+					}
+				}
+			}
+			if = {
+				limit = {
+					event_target:EOE_cole_owner = {
+						check_variable = { which = EOE_cole_move value > 0 }
+					}
+				}
+				resettle_pop_group = {
+					POP_GROUP = event_target:EOE_cole_cur_pg
+					PLANET = event_target:EOE_cole_dest
+					AMOUNT = event_target:EOE_cole_owner.value:EOE_cole_move_val
+				}
+				event_target:EOE_cole_owner = {
+					subtract_variable = { which = EOE_cole_pg_rem value = EOE_cole_move }
+				}
+				event_target:EOE_cole_dest = {
+					subtract_variable = { which = EOE_cole_free_jobs value = event_target:EOE_cole_owner.EOE_cole_move }
+					if = {
+						limit = { check_variable = { which = EOE_cole_free_jobs value < 0 } }
+						set_variable = { which = EOE_cole_free_jobs value = 0 }
+					}
+				}
+			}
+		}
+
+		# Phase B: Move any overflow (or fractional remainder) to the colony with highest free housing
+		if = {
+			limit = { pop_group_size > 0 }
+			event_target:EOE_cole_owner = {
+				if = {
+					limit = {
+						any_owned_colony = {
+							NOT = { is_same_value = event_target:EOE_cole_source_planet }
+							is_under_colonization = no
+							NOT = { has_planet_flag = EOE_cole_protocol_active }
+						}
+					}
+					ordered_owned_colony = {
+						limit = {
+							NOT = { is_same_value = event_target:EOE_cole_source_planet }
+							is_under_colonization = no
+							NOT = { has_planet_flag = EOE_cole_protocol_active }
+						}
+						position = 0
+						order_by = trigger:free_housing
+						save_event_target_as = EOE_cole_dest
+					}
+				}
+				else_if = {
+					limit = {
+						any_owned_colony = {
+							NOT = { is_same_value = event_target:EOE_cole_source_planet }
+						}
+					}
+					ordered_owned_colony = {
+						limit = {
+							NOT = { is_same_value = event_target:EOE_cole_source_planet }
+						}
+						position = 0
+						order_by = trigger:free_housing
+						save_event_target_as = EOE_cole_dest
+					}
+				}
+			}
+			if = {
+				limit = { exists = event_target:EOE_cole_dest }
+				resettle_pop_group = {
+					POP_GROUP = event_target:EOE_cole_cur_pg
+					PLANET = event_target:EOE_cole_dest
+					PERCENTAGE = 1
+				}
+			}
+		}
+	}
+
+	# Final safety sweep in case any pop group remains
+	every_owned_pop_group = {
+		save_event_target_as = EOE_cole_cur_pg
+		event_target:EOE_cole_owner = {
+			if = {
+				limit = {
+					any_owned_colony = {
+						NOT = { is_same_value = event_target:EOE_cole_source_planet }
+					}
+				}
+				ordered_owned_colony = {
+					limit = {
+						NOT = { is_same_value = event_target:EOE_cole_source_planet }
+					}
+					position = 0
+					order_by = trigger:free_housing
+					save_event_target_as = EOE_cole_dest
+				}
+			}
+		}
+		if = {
+			limit = { exists = event_target:EOE_cole_dest }
+			resettle_pop_group = {
+				POP_GROUP = event_target:EOE_cole_cur_pg
+				PLANET = event_target:EOE_cole_dest
+				PERCENTAGE = 1
+			}
+		}
+	}
+
+	# Clean up temporary variables and refresh job assignments on destinations
+	event_target:EOE_cole_owner = {
+		clear_variable = EOE_cole_pg_rem
+		clear_variable = EOE_cole_move
+		every_owned_colony = {
+			limit = {
+				NOT = { is_same_value = event_target:EOE_cole_source_planet }
+			}
+			clear_variable = EOE_cole_free_jobs
+			check_planet_employment = yes
+		}
+	}
+
+	# Scorched-earth demolition before destroying the colony
+	remove_all_buildings = yes
+	remove_all_districts = yes
+	every_planet_army = {
+		remove_army = yes
+	}
+	if = {
+		limit = { is_colony = yes }
+		destroy_colony = yes
+	}
+
+	# Convert natural and urban worlds to Tomb World, then reset deposits/features
+	if = {
+		limit = { EOE_cole_protocol_turns_tomb_world = yes }
+		change_pc = pc_nuked
+	}
+	clear_deposits = yes
+	reroll_deposits = yes
+
+	# Refresh Cole Protocol state & notify the empire
+	event_target:EOE_cole_owner = {
+		EOE_refresh_cole_protocol_state = yes
+		country_event = { id = EOE_cole_protocol.1 }
+	}
+}
+
+# Country scope: idempotently syncs Cole Protocol intact bonus vs breach stability penalty
+EOE_refresh_cole_protocol_state = {
+	if = {
+		limit = {
+			has_origin = origin_transfur_eevee
+			has_policy_flag = EOE_cole_protocol_enabled
+		}
+		if = {
+			limit = { EOE_has_occupied_colony = yes }
+			if = {
+				limit = { has_modifier = EOE_cole_protocol_intact }
+				remove_modifier = EOE_cole_protocol_intact
+			}
+			if = {
+				limit = { NOT = { has_modifier = EOE_cole_protocol_breach } }
+				add_modifier = { modifier = EOE_cole_protocol_breach days = -1 }
+			}
+		}
+		else = {
+			if = {
+				limit = { has_modifier = EOE_cole_protocol_breach }
+				remove_modifier = EOE_cole_protocol_breach
+			}
+			if = {
+				limit = { NOT = { has_modifier = EOE_cole_protocol_intact } }
+				add_modifier = { modifier = EOE_cole_protocol_intact days = -1 }
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { has_modifier = EOE_cole_protocol_intact }
+			remove_modifier = EOE_cole_protocol_intact
+		}
+		if = {
+			limit = { has_modifier = EOE_cole_protocol_breach }
+			remove_modifier = EOE_cole_protocol_breach
+		}
+	}
+}

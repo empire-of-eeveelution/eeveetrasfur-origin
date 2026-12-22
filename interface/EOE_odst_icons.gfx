@@ -1,0 +1,21 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_ship_part_EOE_odst_drop_pod"
+		texturefile = "gfx/interface/icons/ship_parts/EOE_odst_drop_pod.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_odst_army_icons"
+		textureFile = "gfx/interface/planetview/EOE_odst_army_icons.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_army_type_EOE_odst"
+		sprite_sheet_sprite_type = "GFX_EOE_odst_army_icons"
+		default_frame = 1
+	}
+	spriteType = {
+		name = "GFX_army_type_EOE_odst_peacekeeper"
+		sprite_sheet_sprite_type = "GFX_EOE_odst_army_icons"
+		default_frame = 2
+	}
+}

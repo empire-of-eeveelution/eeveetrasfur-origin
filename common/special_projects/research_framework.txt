@@ -1,0 +1,47 @@
+special_project = {			#高级科研系统
+	key = "research_framework"
+	picture = GFX_evt_ancient_databank
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	event_scope = country_event
+	cost = 7500
+	tech_department = physics_technology
+	on_success = { 
+		country_event = { id = EOE_leader.8 }
+	}
+}
+special_project = {
+	key = "Deploy_the_Nova_Nuke"
+	days_to_research = 30
+	tech_department = society_technology
+	timelimit = -1
+	picture = GFX_evt_EOE_event1
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	
+	event_scope = ship_event
+	
+	requirements = {
+		shipclass_transport = 1
+	}
+	
+	on_success = {
+		ship_event = { id = didactevent.49 }
+	}
+}
+special_project = {
+	key = "Find_our_histroy"
+	days_to_research = 1080
+	tech_department = physics_technology
+	timelimit = -1
+	picture = GFX_evt_EOE_event1
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	
+	event_scope = country_event
+	
+	on_progress_25 = { country_event = { id = didactevent.38 } }
+	on_progress_50 = { country_event = { id = didactevent.39 } }
+	on_progress_75 = { country_event = { id = didactevent.40 } }
+	
+	on_success = {
+		country_event = { id = didactevent.41 }
+	}
+}

@@ -1,0 +1,69 @@
+objectTypes = {
+	pdxmesh = {
+		name = "EOE_mantles_approach_mesh"
+		file = "gfx/models/ships/EOE_mantles_approach/EOE_mantles_approach.mesh"
+
+		scale = 2.0
+
+		meshsettings = {
+			name = "EOE_mantles_approachShape"
+			index = 0
+			texture_diffuse = "EOE_mantle_core_black_diff.dds"
+			texture_normal = "EOE_mantle_core_black_norm.dds"
+			texture_specular = "EOE_mantle_core_black_spec.dds"
+			shader = "PdxMeshShip"
+		}
+
+		meshsettings = {
+			name = "EOE_mantles_approachShape"
+			index = 1
+			texture_diffuse = "EOE_mantle_emissive_main_diff.dds"
+			texture_normal = "EOE_mantle_emissive_main_norm.dds"
+			texture_specular = "EOE_mantle_emissive_main_spec.dds"
+			shader = "PdxMeshShip"
+		}
+
+		meshsettings = {
+			name = "EOE_mantles_approachShape"
+			index = 2
+			texture_diffuse = "EOE_mantle_front_diff.dds"
+			texture_normal = "EOE_mantle_front_norm.dds"
+			texture_specular = "EOE_mantle_front_spec.dds"
+			shader = "PdxMeshShip"
+		}
+
+		meshsettings = {
+			name = "EOE_mantles_approachShape"
+			index = 3
+			texture_diffuse = "EOE_mantle_plates_diff.dds"
+			texture_normal = "EOE_mantle_plates_norm.dds"
+			texture_specular = "EOE_mantle_plates_spec.dds"
+			shader = "PdxMeshShip"
+		}
+
+		meshsettings = {
+			name = "EOE_mantles_approachShape"
+			index = 4
+			texture_diffuse = "EOE_mantle_emissive_small_diff.dds"
+			texture_normal = "EOE_mantle_emissive_small_norm.dds"
+			texture_specular = "EOE_mantle_emissive_small_spec.dds"
+			shader = "PdxMeshShip"
+		}
+
+		meshsettings = {
+			name = "EOE_mantles_approachShape"
+			index = 5
+			texture_diffuse = "EOE_mantle_top_black_diff.dds"
+			texture_normal = "EOE_mantle_top_black_norm.dds"
+			texture_specular = "EOE_mantle_top_black_spec.dds"
+			shader = "PdxMeshShip"
+		}
+	}
+
+	pdxmesh = {
+		name = "EOE_mantles_approach_frame_mesh"
+		file = "gfx/models/ships/EOE_mantles_approach/EOE_mantles_approach_frame.mesh"
+
+		scale = 2.0
+	}
+}

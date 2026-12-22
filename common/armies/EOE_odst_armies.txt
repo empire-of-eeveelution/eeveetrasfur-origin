@@ -1,0 +1,41 @@
+# 轨道空降突击队（ODST）：仅能通过 A 槽部件「空投ODST」行动投放
+EOE_odst_army = {
+	defensive = no
+	damage = 6.00
+	health = 6.00
+	morale = 6.00
+	morale_damage = 3.5
+	collateral_damage = 1.5
+	war_exhaustion = 0.50
+	icon = GFX_army_type_EOE_odst
+	has_species = yes
+
+	resources = {
+		category = armies
+	}
+
+	potential_country = {
+		always = no
+	}
+}
+
+# ODST治安维持部队：ODST 击败敌军后自动转化的驻防防御类部队，无法返回轨道
+EOE_marine_peacekeeper_army = {
+	defensive = yes
+	damage = 5.5
+	health = 6.00
+	morale = 6.00
+	morale_damage = 4.5
+	collateral_damage = 0.0
+	war_exhaustion = 0.0
+	icon = GFX_army_type_EOE_odst_peacekeeper
+	has_species = yes
+
+	resources = {
+		category = armies
+	}
+
+	potential_country = {
+		always = no
+	}
+}

@@ -1,0 +1,8 @@
+planet_EOE_hardlight_engineers = {
+	parent = planet_jobs_specialist
+	generate_mult_modifiers = {
+		produces
+		upkeep
+	}
+	modifier_category = colony
+}

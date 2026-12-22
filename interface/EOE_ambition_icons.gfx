@@ -1,0 +1,470 @@
+# ============================================================================
+# Phase 3 双轨野望路线全套定制图标注册（生物洪流 + 万物衣钵）
+# 涵盖：飞升图标（2）+ 阶段等级徽章 I~V 含小尺寸（20）+ 阶段特权加成图标（31）+ 原生 4.6 面板主题框
+# ============================================================================
+
+spriteTypes = {
+	# ------------------------------------------------------------------------
+	# 1. 专属飞升天赋图标（52x60 六边形）
+	# ------------------------------------------------------------------------
+	spriteType = {
+		name = "GFX_ap_EOE_bio_flood"
+		texturefile = "gfx/interface/icons/ascension_perks/ap_EOE_bio_flood.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_ap_EOE_mantle_reclaimer"
+		texturefile = "gfx/interface/icons/ascension_perks/ap_EOE_mantle_reclaimer.dds"
+		alwaystransparent = yes
+	}
+
+	# ------------------------------------------------------------------------
+	# 2. 激进线「生物洪流」5 阶阶段徽章按钮（108x58 + 76x40，双帧已解锁/未解锁）
+	# ------------------------------------------------------------------------
+	spriteType = {
+		name = "GFX_crisis_EOE_bio_flood_level_1_btn"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_lvl1_btn.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_bio_flood_level_2_btn"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_lvl2_btn.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_bio_flood_level_3_btn"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_lvl3_btn.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_bio_flood_level_4_btn"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_lvl4_btn.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_bio_flood_level_5_btn"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_lvl5_btn.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_bio_flood_level_1_btn_small"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_lvl1_btn_small.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_bio_flood_level_2_btn_small"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_lvl2_btn_small.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_bio_flood_level_3_btn_small"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_lvl3_btn_small.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_bio_flood_level_4_btn_small"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_lvl4_btn_small.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_bio_flood_level_5_btn_small"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_lvl5_btn_small.dds"
+		noOfFrames = 2
+	}
+
+	# ------------------------------------------------------------------------
+	# 3. 温和线「万物衣钵」5 阶阶段徽章按钮（108x58 + 76x40，双帧已解锁/未解锁）
+	# ------------------------------------------------------------------------
+	spriteType = {
+		name = "GFX_crisis_EOE_mantle_level_1_btn"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_lvl1_btn.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_mantle_level_2_btn"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_lvl2_btn.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_mantle_level_3_btn"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_lvl3_btn.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_mantle_level_4_btn"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_lvl4_btn.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_mantle_level_5_btn"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_lvl5_btn.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_mantle_level_1_btn_small"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_lvl1_btn_small.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_mantle_level_2_btn_small"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_lvl2_btn_small.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_mantle_level_3_btn_small"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_lvl3_btn_small.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_mantle_level_4_btn_small"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_lvl4_btn_small.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_EOE_mantle_level_5_btn_small"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_lvl5_btn_small.dds"
+		noOfFrames = 2
+	}
+
+	# ------------------------------------------------------------------------
+	# 4. 激进线「生物洪流」15 项阶段特权加成图标（144x72 六边形双帧）
+	# ------------------------------------------------------------------------
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_bf_objectives"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_objectives.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_bf_tide_1"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_tide_1.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_bf_metabolism"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_metabolism.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_bf_infiltration"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_infiltration.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_bf_espionage"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_espionage.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_bf_bio_armor"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_bio_armor.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_bf_fluid_predation"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_fluid_predation.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_bf_colossus_rain"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_colossus_rain.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_bf_colossus_weapon"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_colossus_weapon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_bf_array_blueprint"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_array_blueprint.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_bf_hive_mobilization"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_hive_mobilization.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_bf_biomass_grid"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_biomass_grid.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_bf_apotheosis"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_apotheosis.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_bf_final_array"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_final_array.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_bf_endless_tide"
+		texturefile = "gfx/interface/icons/crisis/EOE_bf_endless_tide.dds"
+		noOfFrames = 2
+	}
+
+	# ------------------------------------------------------------------------
+	# 5. 温和线「万物衣钵」16 项阶段特权加成图标（144x72 六边形双帧）
+	# ------------------------------------------------------------------------
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_mt_objectives"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_objectives.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_mt_harmony_1"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_harmony_1.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_mt_sanctuary_net"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_sanctuary_net.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_mt_synergy"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_synergy.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_mt_hardlight_infra"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_hardlight_infra.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_mt_harrier_ship"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_harrier_ship.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_mt_symbiosis"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_symbiosis.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_mt_shield_world"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_shield_world.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_mt_approach_flagship"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_approach_flagship.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_mt_sojourner_ship"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_sojourner_ship.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_mt_bulwark"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_bulwark.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_mt_fortress_ship"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_fortress_ship.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_mt_ark_blueprint"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_ark_blueprint.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_mt_eternal"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_eternal.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_mt_ark_awakening"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_ark_awakening.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_crisis_icon_mt_eternal_aegis"
+		texturefile = "gfx/interface/icons/crisis/EOE_mt_eternal_aegis.dds"
+		noOfFrames = 2
+	}
+
+	# ------------------------------------------------------------------------
+	# 6. 原生 4.6 危机/野望面板路径主题框架（确保双轨面板背景与进度条完整渲染）
+	# ------------------------------------------------------------------------
+	progressbarType = {
+		name = "GFX_EOE_bio_flood_path_progressbar"
+		color = { 1.0 1.0 1.0 }
+		colorTwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/crisis/behemoth_crisis_progress_bar.dds"
+		textureFile2 = "gfx/interface/crisis/Crisis_progressBar_BG.dds"
+		size = { x = 10 y = 432 }
+		effectFile = "gfx/FX/progress.shader"
+		horizontal = no
+		flipdirection = yes
+	}
+	spriteType = {
+		name = "GFX_EOE_bio_flood_path_level_boxes"
+		texturefile = "gfx/interface/crisis/behemoth_crisis_levelboxes.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_bio_flood_path_levels_frame"
+		texturefile = "gfx/interface/crisis/behemoth_crisis_levels_frame.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_bio_flood_path_title_box"
+		texturefile = "gfx/interface/crisis/behemoth_crisis_title2.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_bio_flood_path_bg"
+		texturefile = "gfx/interface/crisis/behemoth_crisisBG.dds"
+	}
+
+	progressbarType = {
+		name = "GFX_EOE_mantle_reclaimer_path_progressbar"
+		color = { 1.0 1.0 1.0 }
+		colorTwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/crisis/defender_crisis_progress_bar.dds"
+		textureFile2 = "gfx/interface/crisis/Crisis_progressBar_BG.dds"
+		size = { x = 10 y = 432 }
+		effectFile = "gfx/FX/progress.shader"
+		horizontal = no
+		flipdirection = yes
+	}
+	spriteType = {
+		name = "GFX_EOE_mantle_reclaimer_path_level_boxes"
+		texturefile = "gfx/interface/crisis/Defender_LevelBoxes.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_EOE_mantle_reclaimer_path_levels_frame"
+		texturefile = "gfx/interface/crisis/Defender_Levels_frame.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_mantle_reclaimer_path_title_box"
+		texturefile = "gfx/interface/crisis/Defender_Crisis_Title2.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_mantle_reclaimer_path_bg"
+		texturefile = "gfx/interface/crisis/Defender_crisisBG.dds"
+	}
+
+	# ------------------------------------------------------------------------
+	# 7. 先行者方舟五段式巨构大纲图标（定制 33x37 方舟大纲图标）
+	# ------------------------------------------------------------------------
+	spriteType = {
+		name = "GFX_EOE_forerunner_ark_0_outliner_icon"
+		texturefile = "gfx/interface/icons/megastructures/EOE_forerunner_ark_outliner.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_forerunner_ark_1_outliner_icon"
+		texturefile = "gfx/interface/icons/megastructures/EOE_forerunner_ark_outliner.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_forerunner_ark_2_outliner_icon"
+		texturefile = "gfx/interface/icons/megastructures/EOE_forerunner_ark_outliner.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_forerunner_ark_3_outliner_icon"
+		texturefile = "gfx/interface/icons/megastructures/EOE_forerunner_ark_outliner.dds"
+	}
+
+	# ------------------------------------------------------------------------
+	# 8. 先行者战舰 / 方舟 / 衣钵临世号专属核心组件图标（58x58）
+	# ------------------------------------------------------------------------
+	spriteType = {
+		name = "GFX_EOE_forerunner_reactor"
+		texturefile = "gfx/interface/icons/ship_parts/EOE_forerunner_reactor.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_forerunner_jump_drive"
+		texturefile = "gfx/interface/icons/ship_parts/EOE_forerunner_jump_drive.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_forerunner_sensor"
+		texturefile = "gfx/interface/icons/ship_parts/EOE_forerunner_sensor.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_forerunner_computer_swarm"
+		texturefile = "gfx/interface/icons/ship_parts/EOE_forerunner_computer_swarm.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_forerunner_computer_artillery"
+		texturefile = "gfx/interface/icons/ship_parts/EOE_forerunner_computer_artillery.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_forerunner_computer_carrier"
+		texturefile = "gfx/interface/icons/ship_parts/EOE_forerunner_computer_carrier.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_forerunner_mantle_aura"
+		texturefile = "gfx/interface/icons/ship_parts/EOE_forerunner_mantle_aura.dds"
+	}
+
+	# ------------------------------------------------------------------------
+	# 9. 液化扩展专属星港建筑模块图标（58x58）
+	# ------------------------------------------------------------------------
+	spriteType = {
+		name = "GFX_EOE_starbase_shroud_gel_relay"
+		texturefile = "gfx/interface/icons/modules/EOE_starbase_shroud_gel_relay.dds"
+	}
+
+	# ------------------------------------------------------------------------
+	# 10. 先行者方舟硬光铸造熔炉区划专属背景（279x165）与三帧格子条（60x8）
+	# ------------------------------------------------------------------------
+	spriteType = {
+		name = "GFX_district_EOE_ark_hardlight_foundry_bg"
+		textureFile = "gfx/interface/planetview/district_backgrounds/district_EOE_ark_hardlight_foundry_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_district_EOE_ark_hardlight_foundry_box_icon_rectangle"
+		texturefile = "gfx/interface/icons/districts/grid_box/district_EOE_ark_hardlight_foundry_rectangle.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/icons/districts/grid_box/default_animated_mask.dds"
+			animationtexturefile = "gfx/interface/icons/districts/grid_box/default_animated_texture.dds"
+			animationrotation = 90.0
+			animationlooping = yes
+			animationtime = 2.0
+			animationdelay = 0.0
+			animationblendmode = "add"
+			animationtype = "pulsing"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+	}
+
+	# ------------------------------------------------------------------------
+	# 11. Wave B 生物洪流专属图标（生物巨像武器、泛银河播撒阵列大纲、基因掠夺图鉴）
+	# ------------------------------------------------------------------------
+	spriteType = {
+		name = "GFX_ship_part_EOE_pk_bio_flood_rain"
+		texturefile = "gfx/interface/icons/ship_parts/EOE_pk_bio_flood_rain.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_bio_flood_gene_codex"
+		texturefile = "gfx/interface/icons/modules/EOE_bio_flood_gene_codex.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_bio_flood_array_0_outliner_icon"
+		texturefile = "gfx/interface/icons/megastructures/EOE_bio_flood_array_outliner.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_bio_flood_array_1_outliner_icon"
+		texturefile = "gfx/interface/icons/megastructures/EOE_bio_flood_array_outliner.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_bio_flood_array_2_outliner_icon"
+		texturefile = "gfx/interface/icons/megastructures/EOE_bio_flood_array_outliner.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_bio_flood_array_3_outliner_icon"
+		texturefile = "gfx/interface/icons/megastructures/EOE_bio_flood_array_outliner.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_bio_flood_array_4_outliner_icon"
+		texturefile = "gfx/interface/icons/megastructures/EOE_bio_flood_array_outliner.dds"
+	}
+}

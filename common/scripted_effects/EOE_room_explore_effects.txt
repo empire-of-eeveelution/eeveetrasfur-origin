@@ -1,0 +1,1087 @@
+# 5x5 Room Exploration & Keyship Boarding Scripted Effects
+# Scope: country (unless otherwise noted)
+
+EOE_room_clear_all_state = {
+	optimize_memory
+	hidden_effect = {
+		remove_country_flag = EOE_room_grid_initialized
+		remove_country_flag = EOE_room_just_discovered
+		remove_country_flag = EOE_keyship_didact_defeated
+		remove_country_flag = EOE_room_visited_1
+		remove_country_flag = EOE_room_visited_2
+		remove_country_flag = EOE_room_visited_3
+		remove_country_flag = EOE_room_visited_4
+		remove_country_flag = EOE_room_visited_5
+		remove_country_flag = EOE_room_visited_6
+		remove_country_flag = EOE_room_visited_7
+		remove_country_flag = EOE_room_visited_8
+		remove_country_flag = EOE_room_visited_9
+		remove_country_flag = EOE_room_visited_10
+		remove_country_flag = EOE_room_visited_11
+		remove_country_flag = EOE_room_visited_12
+		remove_country_flag = EOE_room_visited_13
+		remove_country_flag = EOE_room_visited_14
+		remove_country_flag = EOE_room_visited_15
+		remove_country_flag = EOE_room_visited_16
+		remove_country_flag = EOE_room_visited_17
+		remove_country_flag = EOE_room_visited_18
+		remove_country_flag = EOE_room_visited_19
+		remove_country_flag = EOE_room_visited_20
+		remove_country_flag = EOE_room_visited_21
+		remove_country_flag = EOE_room_visited_22
+		remove_country_flag = EOE_room_visited_23
+		remove_country_flag = EOE_room_visited_24
+		remove_country_flag = EOE_room_visited_25
+		set_variable = { which = EOE_room_current value = 0 }
+		set_variable = { which = EOE_room_current_row value = 0 }
+		set_variable = { which = EOE_room_current_col value = 0 }
+		set_variable = { which = EOE_room_visited_count value = 0 }
+		set_variable = { which = EOE_room_steps_taken value = 0 }
+		set_variable = { which = EOE_room_last_event_room value = 0 }
+	}
+}
+
+# Initialize at one of the 16 edge rooms at random without triggering an event
+EOE_room_init_random_edge = {
+	optimize_memory
+	hidden_effect = {
+		EOE_room_clear_all_state = yes
+		random_list = {
+			10 = {
+				set_variable = { which = EOE_room_current value = 1 }
+				set_variable = { which = EOE_room_current_row value = 1 }
+				set_variable = { which = EOE_room_current_col value = 1 }
+				set_country_flag = EOE_room_visited_1
+			}
+			10 = {
+				set_variable = { which = EOE_room_current value = 2 }
+				set_variable = { which = EOE_room_current_row value = 1 }
+				set_variable = { which = EOE_room_current_col value = 2 }
+				set_country_flag = EOE_room_visited_2
+			}
+			10 = {
+				set_variable = { which = EOE_room_current value = 3 }
+				set_variable = { which = EOE_room_current_row value = 1 }
+				set_variable = { which = EOE_room_current_col value = 3 }
+				set_country_flag = EOE_room_visited_3
+			}
+			10 = {
+				set_variable = { which = EOE_room_current value = 4 }
+				set_variable = { which = EOE_room_current_row value = 1 }
+				set_variable = { which = EOE_room_current_col value = 4 }
+				set_country_flag = EOE_room_visited_4
+			}
+			10 = {
+				set_variable = { which = EOE_room_current value = 5 }
+				set_variable = { which = EOE_room_current_row value = 1 }
+				set_variable = { which = EOE_room_current_col value = 5 }
+				set_country_flag = EOE_room_visited_5
+			}
+			10 = {
+				set_variable = { which = EOE_room_current value = 6 }
+				set_variable = { which = EOE_room_current_row value = 2 }
+				set_variable = { which = EOE_room_current_col value = 1 }
+				set_country_flag = EOE_room_visited_6
+			}
+			10 = {
+				set_variable = { which = EOE_room_current value = 10 }
+				set_variable = { which = EOE_room_current_row value = 2 }
+				set_variable = { which = EOE_room_current_col value = 5 }
+				set_country_flag = EOE_room_visited_10
+			}
+			10 = {
+				set_variable = { which = EOE_room_current value = 11 }
+				set_variable = { which = EOE_room_current_row value = 3 }
+				set_variable = { which = EOE_room_current_col value = 1 }
+				set_country_flag = EOE_room_visited_11
+			}
+			10 = {
+				set_variable = { which = EOE_room_current value = 15 }
+				set_variable = { which = EOE_room_current_row value = 3 }
+				set_variable = { which = EOE_room_current_col value = 5 }
+				set_country_flag = EOE_room_visited_15
+			}
+			10 = {
+				set_variable = { which = EOE_room_current value = 16 }
+				set_variable = { which = EOE_room_current_row value = 4 }
+				set_variable = { which = EOE_room_current_col value = 1 }
+				set_country_flag = EOE_room_visited_16
+			}
+			10 = {
+				set_variable = { which = EOE_room_current value = 20 }
+				set_variable = { which = EOE_room_current_row value = 4 }
+				set_variable = { which = EOE_room_current_col value = 5 }
+				set_country_flag = EOE_room_visited_20
+			}
+			10 = {
+				set_variable = { which = EOE_room_current value = 21 }
+				set_variable = { which = EOE_room_current_row value = 5 }
+				set_variable = { which = EOE_room_current_col value = 1 }
+				set_country_flag = EOE_room_visited_21
+			}
+			10 = {
+				set_variable = { which = EOE_room_current value = 22 }
+				set_variable = { which = EOE_room_current_row value = 5 }
+				set_variable = { which = EOE_room_current_col value = 2 }
+				set_country_flag = EOE_room_visited_22
+			}
+			10 = {
+				set_variable = { which = EOE_room_current value = 23 }
+				set_variable = { which = EOE_room_current_row value = 5 }
+				set_variable = { which = EOE_room_current_col value = 3 }
+				set_country_flag = EOE_room_visited_23
+			}
+			10 = {
+				set_variable = { which = EOE_room_current value = 24 }
+				set_variable = { which = EOE_room_current_row value = 5 }
+				set_variable = { which = EOE_room_current_col value = 4 }
+				set_country_flag = EOE_room_visited_24
+			}
+			10 = {
+				set_variable = { which = EOE_room_current value = 25 }
+				set_variable = { which = EOE_room_current_row value = 5 }
+				set_variable = { which = EOE_room_current_col value = 5 }
+				set_country_flag = EOE_room_visited_25
+			}
+		}
+		set_variable = { which = EOE_room_visited_count value = 1 }
+		set_variable = { which = EOE_room_steps_taken value = 0 }
+		set_country_flag = EOE_room_grid_initialized
+	}
+}
+
+# Severs any hyperlane connected to the off-map Keyship Interior system
+EOE_sever_keyship_interior_system_connections = {
+	optimize_memory
+	hidden_effect = {
+		if = {
+			limit = { exists = event_target:EOE_keyship_interior_system }
+			event_target:EOE_keyship_interior_system = {
+				every_neighbor_system = {
+					remove_hyperlane = {
+						from = this
+						to = prev
+					}
+				}
+			}
+		}
+	}
+}
+
+# Unmarks the current room as visited (while a room battle is pending resolution)
+EOE_unmark_current_room_visited = {
+	optimize_memory
+	hidden_effect = {
+		if = { limit = { check_variable = { which = EOE_room_current value = 1 } } remove_country_flag = EOE_room_visited_1 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 2 } } remove_country_flag = EOE_room_visited_2 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 3 } } remove_country_flag = EOE_room_visited_3 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 4 } } remove_country_flag = EOE_room_visited_4 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 5 } } remove_country_flag = EOE_room_visited_5 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 6 } } remove_country_flag = EOE_room_visited_6 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 7 } } remove_country_flag = EOE_room_visited_7 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 8 } } remove_country_flag = EOE_room_visited_8 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 9 } } remove_country_flag = EOE_room_visited_9 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 10 } } remove_country_flag = EOE_room_visited_10 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 11 } } remove_country_flag = EOE_room_visited_11 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 12 } } remove_country_flag = EOE_room_visited_12 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 13 } } remove_country_flag = EOE_room_visited_13 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 14 } } remove_country_flag = EOE_room_visited_14 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 15 } } remove_country_flag = EOE_room_visited_15 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 16 } } remove_country_flag = EOE_room_visited_16 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 17 } } remove_country_flag = EOE_room_visited_17 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 18 } } remove_country_flag = EOE_room_visited_18 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 19 } } remove_country_flag = EOE_room_visited_19 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 20 } } remove_country_flag = EOE_room_visited_20 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 21 } } remove_country_flag = EOE_room_visited_21 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 22 } } remove_country_flag = EOE_room_visited_22 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 23 } } remove_country_flag = EOE_room_visited_23 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 24 } } remove_country_flag = EOE_room_visited_24 }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 25 } } remove_country_flag = EOE_room_visited_25 }
+		if = {
+			limit = { check_variable = { which = EOE_room_visited_count value > 1 } }
+			subtract_variable = { which = EOE_room_visited_count value = 1 }
+		}
+	}
+}
+
+# Marks the current room as visited upon winning a room battle
+EOE_mark_current_room_visited = {
+	optimize_memory
+	hidden_effect = {
+		if = { limit = { check_variable = { which = EOE_room_current value = 1 } NOT = { has_country_flag = EOE_room_visited_1 } } set_country_flag = EOE_room_visited_1 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 2 } NOT = { has_country_flag = EOE_room_visited_2 } } set_country_flag = EOE_room_visited_2 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 3 } NOT = { has_country_flag = EOE_room_visited_3 } } set_country_flag = EOE_room_visited_3 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 4 } NOT = { has_country_flag = EOE_room_visited_4 } } set_country_flag = EOE_room_visited_4 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 5 } NOT = { has_country_flag = EOE_room_visited_5 } } set_country_flag = EOE_room_visited_5 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 6 } NOT = { has_country_flag = EOE_room_visited_6 } } set_country_flag = EOE_room_visited_6 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 7 } NOT = { has_country_flag = EOE_room_visited_7 } } set_country_flag = EOE_room_visited_7 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 8 } NOT = { has_country_flag = EOE_room_visited_8 } } set_country_flag = EOE_room_visited_8 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 9 } NOT = { has_country_flag = EOE_room_visited_9 } } set_country_flag = EOE_room_visited_9 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 10 } NOT = { has_country_flag = EOE_room_visited_10 } } set_country_flag = EOE_room_visited_10 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 11 } NOT = { has_country_flag = EOE_room_visited_11 } } set_country_flag = EOE_room_visited_11 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 12 } NOT = { has_country_flag = EOE_room_visited_12 } } set_country_flag = EOE_room_visited_12 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 13 } NOT = { has_country_flag = EOE_room_visited_13 } } set_country_flag = EOE_room_visited_13 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 14 } NOT = { has_country_flag = EOE_room_visited_14 } } set_country_flag = EOE_room_visited_14 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 15 } NOT = { has_country_flag = EOE_room_visited_15 } } set_country_flag = EOE_room_visited_15 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 16 } NOT = { has_country_flag = EOE_room_visited_16 } } set_country_flag = EOE_room_visited_16 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 17 } NOT = { has_country_flag = EOE_room_visited_17 } } set_country_flag = EOE_room_visited_17 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 18 } NOT = { has_country_flag = EOE_room_visited_18 } } set_country_flag = EOE_room_visited_18 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 19 } NOT = { has_country_flag = EOE_room_visited_19 } } set_country_flag = EOE_room_visited_19 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 20 } NOT = { has_country_flag = EOE_room_visited_20 } } set_country_flag = EOE_room_visited_20 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 21 } NOT = { has_country_flag = EOE_room_visited_21 } } set_country_flag = EOE_room_visited_21 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 22 } NOT = { has_country_flag = EOE_room_visited_22 } } set_country_flag = EOE_room_visited_22 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 23 } NOT = { has_country_flag = EOE_room_visited_23 } } set_country_flag = EOE_room_visited_23 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 24 } NOT = { has_country_flag = EOE_room_visited_24 } } set_country_flag = EOE_room_visited_24 change_variable = { which = EOE_room_visited_count value = 1 } }
+		else_if = { limit = { check_variable = { which = EOE_room_current value = 25 } NOT = { has_country_flag = EOE_room_visited_25 } } set_country_flag = EOE_room_visited_25 change_variable = { which = EOE_room_visited_count value = 1 } }
+	}
+}
+
+# Clones a single scoped army onto $TARGET_PLANET$ for $OWNER_COUNTRY$ preserving army_type
+# Scope: army
+EOE_clone_scoped_army_to_target_planet = {
+	optimize_memory
+	hidden_effect = {
+		if = {
+			limit = { exists = species }
+			species = { save_event_target_as = EOE_temp_army_species }
+		}
+		else = {
+			$OWNER_COUNTRY$ = { owner_main_species = { save_event_target_as = EOE_temp_army_species } }
+		}
+		if = {
+			limit = {
+				$TARGET_PLANET$ = { has_planet_flag = EOE_keyship_interior_planet }
+			}
+			switch = {
+				trigger = army_type
+				nova_nuke_deployment_squad = {
+					$TARGET_PLANET$ = {
+						create_army = {
+							owner = $OWNER_COUNTRY$
+							species = event_target:EOE_temp_army_species
+							type = EOE_keyship_nova_nuke_army
+						}
+					}
+				}
+				EOE_keyship_nova_nuke_army = {
+					$TARGET_PLANET$ = {
+						create_army = {
+							owner = $OWNER_COUNTRY$
+							species = event_target:EOE_temp_army_species
+							type = EOE_keyship_nova_nuke_army
+						}
+					}
+				}
+				default = {
+					$TARGET_PLANET$ = {
+						create_army = {
+							owner = $OWNER_COUNTRY$
+							species = event_target:EOE_temp_army_species
+							type = EOE_keyship_boarding_army
+						}
+					}
+				}
+			}
+		}
+		else = {
+			switch = {
+				trigger = army_type
+				EOE_keyship_nova_nuke_army = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = nova_nuke_deployment_squad } } }
+				EOE_keyship_boarding_army = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = assault_army } } }
+				EOE_shield_world_sentinel_army = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ type = EOE_shield_world_sentinel_army } } }
+				assault_army = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = assault_army } } }
+				slave_army = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = slave_army } } }
+				clone_army = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = clone_army } } }
+				robotic_army = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = robotic_army } } }
+				psionic_army = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = psionic_army } } }
+				xenomorph_army = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = xenomorph_army } } }
+				gene_warrior_army = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = gene_warrior_army } } }
+				machine_assault_1 = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = machine_assault_1 } } }
+				machine_assault_2 = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = machine_assault_2 } } }
+				machine_assault_3 = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = machine_assault_3 } } }
+				undead_army = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = undead_army } } }
+				individual_machine_assault_1 = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = individual_machine_assault_1 } } }
+				individual_machine_assault_2 = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = individual_machine_assault_2 } } }
+				individual_machine_assault_3 = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = individual_machine_assault_3 } } }
+				perfected_clone_army = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = perfected_clone_army } } }
+				cybrex_warform = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = cybrex_warform } } }
+				imperial_legion = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = imperial_legion } } }
+				titanic_assault_army = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = titanic_assault_army } } }
+				mercenary_army = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = mercenary_army } } }
+				shroud_army = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = shroud_army } } }
+				nova_nuke_deployment_squad = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = nova_nuke_deployment_squad } } }
+				default = { $TARGET_PLANET$ = { create_army = { owner = $OWNER_COUNTRY$ species = event_target:EOE_temp_army_species type = assault_army } } }
+			}
+		}
+	}
+}
+
+# Transfers all armies in scoped transport fleet into the player's Keyship boarding army pool
+# Scope: fleet
+EOE_transfer_boarding_fleet_to_keyship_planet = {
+	optimize_memory
+	hidden_effect = {
+		save_event_target_as = EOE_current_boarding_fleet
+		if = {
+			limit = { exists = leader }
+			leader = {
+				save_global_event_target_as = EOE_boarding_general
+				unassign_leader = this
+			}
+		}
+		owner = {
+			if = {
+				limit = { NOT = { is_variable_set = EOE_keyship_boarding_army_count } }
+				set_variable = { which = EOE_keyship_boarding_army_count value = 0 }
+			}
+			if = {
+				limit = { NOT = { is_variable_set = EOE_keyship_nova_nuke_army_count } }
+				set_variable = { which = EOE_keyship_nova_nuke_army_count value = 0 }
+			}
+			if = {
+				limit = { NOT = { is_variable_set = EOE_transferred_armies_count } }
+				set_variable = { which = EOE_transferred_armies_count value = 0 }
+			}
+			every_owned_army = {
+				limit = {
+					exists = fleet
+					fleet = { is_same_value = event_target:EOE_current_boarding_fleet }
+				}
+				switch = {
+					trigger = army_type
+					nova_nuke_deployment_squad = {
+						prev = {
+							change_variable = { which = EOE_keyship_nova_nuke_army_count value = 1 }
+							change_variable = { which = EOE_transferred_armies_count value = 1 }
+						}
+					}
+					EOE_keyship_nova_nuke_army = {
+						prev = {
+							change_variable = { which = EOE_keyship_nova_nuke_army_count value = 1 }
+							change_variable = { which = EOE_transferred_armies_count value = 1 }
+						}
+					}
+					default = {
+						prev = {
+							change_variable = { which = EOE_keyship_boarding_army_count value = 1 }
+							change_variable = { which = EOE_transferred_armies_count value = 1 }
+						}
+					}
+				}
+				remove_army = yes
+			}
+		}
+		if = {
+			limit = {
+				exists = this
+				num_ships > 0
+			}
+			every_owned_ship = {
+				limit = { is_ship_class = shipclass_transport }
+				event_target:EOE_keyship_boarder = {
+					change_variable = { which = EOE_keyship_boarding_army_count value = 1 }
+					change_variable = { which = EOE_transferred_armies_count value = 1 }
+				}
+				delete_ship = this
+			}
+		}
+		if = {
+			limit = { exists = this }
+			delete_fleet = this
+		}
+	}
+}
+
+# Absorbs any player armies currently standing on EOE_keyship_interior_planet into the variable pool
+# and immediately revokes player ownership/control of EOE_keyship_interior_planet.
+# Scope: country (player / EOE_keyship_boarder)
+EOE_revoke_keyship_planet_control_immediately = {
+	optimize_memory
+	hidden_effect = {
+		if = {
+			limit = { NOT = { is_variable_set = EOE_keyship_boarding_army_count } }
+			set_variable = { which = EOE_keyship_boarding_army_count value = 0 }
+		}
+		if = {
+			limit = { NOT = { is_variable_set = EOE_keyship_nova_nuke_army_count } }
+			set_variable = { which = EOE_keyship_nova_nuke_army_count value = 0 }
+		}
+		if = {
+			limit = { exists = event_target:EOE_keyship_interior_planet }
+			event_target:EOE_keyship_interior_planet = {
+				if = {
+					limit = { exists = leader }
+					leader = {
+						if = {
+							limit = {
+								prev.prev = {
+									NOT = { has_country_flag = EOE_keyship_didact_defeated }
+								}
+							}
+							save_global_event_target_as = EOE_boarding_general
+						}
+						unassign_leader = this
+					}
+				}
+				if = {
+					limit = {
+						any_planet_army = { is_owned_by = prev }
+					}
+					prev = {
+						set_variable = { which = EOE_keyship_boarding_army_count value = 0 }
+						set_variable = { which = EOE_keyship_nova_nuke_army_count value = 0 }
+					}
+					every_planet_army = {
+						limit = { is_owned_by = prev }
+						switch = {
+							trigger = army_type
+							EOE_keyship_nova_nuke_army = {
+								prev.prev = {
+									change_variable = { which = EOE_keyship_nova_nuke_army_count value = 1 }
+								}
+							}
+							nova_nuke_deployment_squad = {
+								prev.prev = {
+									change_variable = { which = EOE_keyship_nova_nuke_army_count value = 1 }
+								}
+							}
+							default = {
+								prev.prev = {
+									change_variable = { which = EOE_keyship_boarding_army_count value = 1 }
+								}
+							}
+						}
+						remove_army = yes
+					}
+				}
+				every_planet_army = {
+					remove_army = yes
+				}
+				if = {
+					limit = { has_owner = yes }
+					if = {
+						limit = { NOT = { exists = event_target:EOE_keyship_interior_owner } }
+						create_country = {
+							name = "NAME_EOE_Keyship_Interior_Planet"
+							type = EOE_KEYSHIP_INTERIOR
+							species = prev.owner_main_species
+							effect = {
+								set_country_flag = EOE_keyship_interior_owner
+								save_global_event_target_as = EOE_keyship_interior_owner
+							}
+						}
+					}
+					set_owner = event_target:EOE_keyship_interior_owner
+					set_controller = event_target:EOE_keyship_interior_owner
+					if = {
+						limit = {
+							prev = {
+								NOT = { has_country_flag = EOE_keyship_didact_defeated }
+							}
+						}
+						planet_event = { id = didactevent.70 days = 1 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Right before a battle room starts: temporarily grants player control of EOE_keyship_interior_planet
+# and spawns the player's stored boarding armies onto the surface.
+# Scope: country (player / root)
+EOE_prepare_keyship_planet_for_battle = {
+	optimize_memory
+	hidden_effect = {
+		if = {
+			limit = { NOT = { is_variable_set = EOE_keyship_boarding_army_count } }
+			set_variable = { which = EOE_keyship_boarding_army_count value = 0 }
+		}
+		if = {
+			limit = { NOT = { is_variable_set = EOE_keyship_nova_nuke_army_count } }
+			set_variable = { which = EOE_keyship_nova_nuke_army_count value = 0 }
+		}
+		# Mid-save safety: if player armies are already on the planet surface, absorb them into the counter first
+		if = {
+			limit = {
+				exists = event_target:EOE_keyship_interior_planet
+				event_target:EOE_keyship_interior_planet = {
+					any_planet_army = { is_owned_by = root }
+				}
+			}
+			set_variable = { which = EOE_keyship_boarding_army_count value = 0 }
+			set_variable = { which = EOE_keyship_nova_nuke_army_count value = 0 }
+			event_target:EOE_keyship_interior_planet = {
+				every_planet_army = {
+					limit = { is_owned_by = root }
+					switch = {
+						trigger = army_type
+						EOE_keyship_nova_nuke_army = {
+							root = { change_variable = { which = EOE_keyship_nova_nuke_army_count value = 1 } }
+						}
+						nova_nuke_deployment_squad = {
+							root = { change_variable = { which = EOE_keyship_nova_nuke_army_count value = 1 } }
+						}
+						default = {
+							root = { change_variable = { which = EOE_keyship_boarding_army_count value = 1 } }
+						}
+					}
+					remove_army = yes
+				}
+			}
+		}
+		# Also absorb any transport fleets inside EOE_keyship_interior_system
+		if = {
+			limit = { exists = event_target:EOE_keyship_interior_system }
+			every_owned_fleet = {
+				limit = {
+					is_ship_class = shipclass_transport
+					exists = solar_system
+					solar_system = { is_same_value = event_target:EOE_keyship_interior_system }
+				}
+				EOE_transfer_boarding_fleet_to_keyship_planet = yes
+			}
+		}
+		if = {
+			limit = {
+				exists = event_target:EOE_keyship_interior_planet
+				OR = {
+					check_variable = { which = EOE_keyship_boarding_army_count value > 0 }
+					check_variable = { which = EOE_keyship_nova_nuke_army_count value > 0 }
+				}
+			}
+			event_target:EOE_keyship_interior_planet = {
+				clear_deposits = yes
+				set_owner = root
+				set_controller = root
+				if = {
+					limit = { pop_amount < 1 }
+					create_pop_group = {
+						species = root.owner_main_species
+					}
+				}
+				remove_all_buildings = yes
+				every_planet_army = {
+					remove_army = yes
+				}
+				if = {
+					limit = {
+						root = { check_variable = { which = EOE_keyship_boarding_army_count value > 0 } }
+					}
+					while = {
+						count = root.EOE_keyship_boarding_army_count
+						create_army = {
+							owner = root
+							species = root.owner_main_species
+							type = EOE_keyship_boarding_army
+						}
+					}
+				}
+				if = {
+					limit = {
+						root = { check_variable = { which = EOE_keyship_nova_nuke_army_count value > 0 } }
+					}
+					while = {
+						count = root.EOE_keyship_nova_nuke_army_count
+						create_army = {
+							owner = root
+							species = root.owner_main_species
+							type = EOE_keyship_nova_nuke_army
+						}
+					}
+				}
+				if = {
+					limit = { exists = event_target:EOE_boarding_general }
+					assign_leader = event_target:EOE_boarding_general
+				}
+			}
+		}
+	}
+}
+
+# Returns surviving boarding armies from the off-map Keyship back to the player's homeworld
+# Scope: country
+EOE_return_surviving_keyship_armies_home = {
+	optimize_memory
+	hidden_effect = {
+		EOE_revoke_keyship_planet_control_immediately = yes
+		if = {
+			limit = { exists = event_target:forerunner_archaeological }
+			if = {
+				limit = {
+					is_variable_set = EOE_keyship_boarding_army_count
+					check_variable = { which = EOE_keyship_boarding_army_count value > 0 }
+				}
+				event_target:forerunner_archaeological = {
+					while = {
+						count = prev.EOE_keyship_boarding_army_count
+						create_army = {
+							owner = prev
+							species = prev.owner_main_species
+							type = assault_army
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_variable_set = EOE_keyship_nova_nuke_army_count
+					check_variable = { which = EOE_keyship_nova_nuke_army_count value > 0 }
+				}
+				event_target:forerunner_archaeological = {
+					while = {
+						count = prev.EOE_keyship_nova_nuke_army_count
+						create_army = {
+							owner = prev
+							species = prev.owner_main_species
+							type = nova_nuke_deployment_squad
+						}
+					}
+				}
+			}
+			set_variable = { which = EOE_keyship_boarding_army_count value = 0 }
+			set_variable = { which = EOE_keyship_nova_nuke_army_count value = 0 }
+		}
+		else_if = {
+			limit = { exists = capital_scope }
+			if = {
+				limit = {
+					is_variable_set = EOE_keyship_boarding_army_count
+					check_variable = { which = EOE_keyship_boarding_army_count value > 0 }
+				}
+				capital_scope = {
+					while = {
+						count = prev.EOE_keyship_boarding_army_count
+						create_army = {
+							owner = prev
+							species = prev.owner_main_species
+							type = assault_army
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_variable_set = EOE_keyship_nova_nuke_army_count
+					check_variable = { which = EOE_keyship_nova_nuke_army_count value > 0 }
+				}
+				capital_scope = {
+					while = {
+						count = prev.EOE_keyship_nova_nuke_army_count
+						create_army = {
+							owner = prev
+							species = prev.owner_main_species
+							type = nova_nuke_deployment_squad
+						}
+					}
+				}
+			}
+			set_variable = { which = EOE_keyship_boarding_army_count value = 0 }
+			set_variable = { which = EOE_keyship_nova_nuke_army_count value = 0 }
+		}
+		if = {
+			limit = { exists = event_target:EOE_keyship_interior_planet }
+			event_target:EOE_keyship_interior_planet = {
+				if = {
+					limit = { exists = leader }
+					leader = { unassign_leader = this }
+				}
+				every_planet_army = {
+					remove_army = yes
+				}
+				if = {
+					limit = {
+						OR = {
+							has_owner = yes
+							is_colony = yes
+						}
+					}
+					destroy_colony = yes
+				}
+			}
+		}
+	}
+}
+
+# Purges all objects, colonies, fleets, hyperlanes, flags, dummy owner, and global event targets
+# referencing the scoped Keyship Interior system, then immediately calls remove_system = { }.
+# Scope: galactic_object
+EOE_finalize_and_remove_scoped_keyship_system = {
+	optimize_memory
+	hidden_effect = {
+		# 1. Sever all hyperlane connections first
+		every_neighbor_system = {
+			remove_hyperlane = {
+				from = this
+				to = prev
+			}
+		}
+		# 2. Clear any psionic aura or cosmic storm on the system
+		if = {
+			limit = { has_psionic_aura = yes }
+			destroy_psionic_aura = yes
+		}
+		if = {
+			limit = { is_inside_storm = yes }
+			unset_cosmic_storm = yes
+		}
+		# 3. Remove any megastructures & ambient objects
+		every_system_megastructure = {
+			remove_megastructure = this
+		}
+		every_system_ambient_object = {
+			destroy_ambient_object = this
+		}
+		# 4. Evacuate mobile default-empire fleets safely; delete all remaining fleets & starbases
+		every_fleet_in_system = {
+			if = {
+				limit = {
+					is_mobile = yes
+					exists = owner
+					owner = {
+						is_country_type = default
+						exists = capital_scope
+					}
+				}
+				set_location = owner.capital_scope
+			}
+			else = {
+				delete_fleet = {
+					target = this
+					kill_leader = no
+				}
+			}
+		}
+		every_starbase_in_system = {
+			if = {
+				limit = { exists = fleet }
+				fleet = {
+					delete_fleet = {
+						target = this
+						kill_leader = no
+					}
+				}
+			}
+		}
+		# 5. Purge every planet in the system (leaders, stations, armies, pops, colonies, flags)
+		every_system_planet = {
+			if = {
+				limit = { exists = leader }
+				leader = { unassign_leader = this }
+			}
+			if = {
+				limit = { exists = orbital_station }
+				orbital_station = { dismantle = yes }
+			}
+			if = {
+				limit = { exists = orbital_defence }
+				delete_fleet = {
+					target = orbital_defence
+					kill_leader = no
+				}
+			}
+			if = {
+				limit = { exists = archaeological_site }
+				archaeological_site = {
+					destroy_archaeological_site = this
+				}
+			}
+			every_planet_army = {
+				remove_army = yes
+			}
+			if = {
+				limit = {
+					OR = {
+						is_colony = yes
+						has_owner = yes
+					}
+				}
+				remove_all_armies = yes
+				every_owned_pop_group = {
+					kill_all_pop = yes
+				}
+				remove_all_buildings = yes
+				remove_all_districts = yes
+				destroy_colony = yes
+			}
+			clear_deposits = yes
+			clear_planet_modifiers = yes
+			prevent_anomaly = yes
+			remove_planet_flag = EOE_keyship_interior_planet
+			remove_planet_flag = bravetroop_power_target
+		}
+		# 6. Remove all star flags placed on the system
+		remove_star_flag = EOE_keyship_interior_system
+		remove_star_flag = sealed_system
+		remove_star_flag = lcluster
+		remove_star_flag = formless_system
+		remove_star_flag = crisis_spawn_exclude
+		remove_star_flag = antique_threat_system
+		remove_star_flag = outer_system
+		# 7. Destroy the dummy interior owner country and clear its flag + global target
+		if = {
+			limit = { exists = event_target:EOE_keyship_interior_owner }
+			event_target:EOE_keyship_interior_owner = {
+				remove_country_flag = EOE_keyship_interior_owner
+				clear_global_event_target = EOE_keyship_interior_owner
+				destroy_country = yes
+			}
+		}
+		every_country = {
+			limit = { is_country_type = EOE_KEYSHIP_INTERIOR }
+			remove_country_flag = EOE_keyship_interior_owner
+			destroy_country = yes
+		}
+		# 8. Clear all remaining global event targets referencing the system / planet / boarding battle
+		if = {
+			limit = { exists = event_target:EOE_keyship_interior_planet }
+			clear_global_event_target = EOE_keyship_interior_planet
+		}
+		if = {
+			limit = { exists = event_target:EOE_keyship_boarder }
+			clear_global_event_target = EOE_keyship_boarder
+		}
+		if = {
+			limit = { exists = event_target:EOE_boarding_general }
+			clear_global_event_target = EOE_boarding_general
+		}
+		if = {
+			limit = { exists = event_target:EOE_keyship_interior_system }
+			clear_global_event_target = EOE_keyship_interior_system
+		}
+		# 9. All flags, variables, entities, and event_targets are now clean: remove the system immediately
+		remove_system = { }
+	}
+}
+
+# Safely cleans up all flags, variables, event_targets, and entities tied to the Keyship Interior
+# combat resolution system after defeating the Ur-Didact, then removes the system immediately.
+# Idempotent; safe to call multiple times.
+# Scope: country
+EOE_cleanup_and_remove_keyship_interior_system = {
+	optimize_memory
+	hidden_effect = {
+		# 1. Ensure any surviving boarding armies have been returned home before deleting the arena
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						is_variable_set = EOE_keyship_boarding_army_count
+						check_variable = { which = EOE_keyship_boarding_army_count value > 0 }
+					}
+					AND = {
+						is_variable_set = EOE_keyship_nova_nuke_army_count
+						check_variable = { which = EOE_keyship_nova_nuke_army_count value > 0 }
+					}
+					AND = {
+						exists = event_target:EOE_keyship_interior_planet
+						event_target:EOE_keyship_interior_planet = {
+							any_planet_army = { is_owned_by = prevprev }
+						}
+					}
+				}
+			}
+			EOE_return_surviving_keyship_armies_home = yes
+		}
+		# 2. If the system still exists, pull the local player's camera out to galaxy view on home system
+		if = {
+			limit = {
+				OR = {
+					exists = event_target:EOE_keyship_interior_system
+					any_system = { has_star_flag = EOE_keyship_interior_system }
+				}
+			}
+			if = {
+				limit = { exists = capital_star }
+				move_camera_to = {
+					target = capital_star.solar_system
+					galaxy = yes
+					instant = yes
+				}
+			}
+			else_if = {
+				limit = {
+					exists = event_target:forerunner_archaeological
+					event_target:forerunner_archaeological = { exists = solar_system }
+				}
+				move_camera_to = {
+					target = event_target:forerunner_archaeological.solar_system
+					galaxy = yes
+					instant = yes
+				}
+			}
+		}
+		# 3. Clean transient combat/exploration country flags & variables on this country and boarder
+		remove_country_flag = EOE_keyship_explore_active
+		remove_country_flag = EOE_keyship_battle_in_progress
+		remove_country_flag = EOE_keyship_boss_battle_active
+		remove_country_flag = EOE_room_just_discovered
+		if = {
+			limit = { is_variable_set = EOE_keyship_boarding_army_count }
+			clear_variable = EOE_keyship_boarding_army_count
+		}
+		if = {
+			limit = { is_variable_set = EOE_keyship_nova_nuke_army_count }
+			clear_variable = EOE_keyship_nova_nuke_army_count
+		}
+		if = {
+			limit = { is_variable_set = EOE_transferred_armies_count }
+			clear_variable = EOE_transferred_armies_count
+		}
+		if = {
+			limit = { is_variable_set = EOE_keyship_hardlight_weapon_stacks }
+			clear_variable = EOE_keyship_hardlight_weapon_stacks
+		}
+		if = {
+			limit = { exists = event_target:EOE_keyship_boarder }
+			event_target:EOE_keyship_boarder = {
+				remove_country_flag = EOE_keyship_explore_active
+				remove_country_flag = EOE_keyship_battle_in_progress
+				remove_country_flag = EOE_keyship_boss_battle_active
+				remove_country_flag = EOE_room_just_discovered
+				if = {
+					limit = { is_variable_set = EOE_keyship_boarding_army_count }
+					clear_variable = EOE_keyship_boarding_army_count
+				}
+				if = {
+					limit = { is_variable_set = EOE_keyship_nova_nuke_army_count }
+					clear_variable = EOE_keyship_nova_nuke_army_count
+				}
+				if = {
+					limit = { is_variable_set = EOE_transferred_armies_count }
+					clear_variable = EOE_transferred_armies_count
+				}
+				if = {
+					limit = { is_variable_set = EOE_keyship_hardlight_weapon_stacks }
+					clear_variable = EOE_keyship_hardlight_weapon_stacks
+				}
+			}
+		}
+		# 4. Purge and immediately remove the Keyship Interior system
+		if = {
+			limit = { exists = event_target:EOE_keyship_interior_system }
+			event_target:EOE_keyship_interior_system = {
+				EOE_finalize_and_remove_scoped_keyship_system = yes
+			}
+		}
+		# Fallback: catch any system still carrying the EOE_keyship_interior_system star flag
+		while = {
+			count = 3
+			limit = {
+				any_system = { has_star_flag = EOE_keyship_interior_system }
+			}
+			random_system = {
+				limit = { has_star_flag = EOE_keyship_interior_system }
+				EOE_finalize_and_remove_scoped_keyship_system = yes
+			}
+		}
+		# 5. Post-sweep: ensure no dummy country or global event target remains even if system was already gone
+		if = {
+			limit = { exists = event_target:EOE_keyship_interior_owner }
+			event_target:EOE_keyship_interior_owner = {
+				remove_country_flag = EOE_keyship_interior_owner
+				clear_global_event_target = EOE_keyship_interior_owner
+				destroy_country = yes
+			}
+		}
+		every_country = {
+			limit = { is_country_type = EOE_KEYSHIP_INTERIOR }
+			remove_country_flag = EOE_keyship_interior_owner
+			destroy_country = yes
+		}
+		if = {
+			limit = { exists = event_target:EOE_keyship_interior_planet }
+			clear_global_event_target = EOE_keyship_interior_planet
+		}
+		if = {
+			limit = { exists = event_target:EOE_keyship_boarder }
+			clear_global_event_target = EOE_keyship_boarder
+		}
+		if = {
+			limit = { exists = event_target:EOE_boarding_general }
+			clear_global_event_target = EOE_boarding_general
+		}
+		if = {
+			limit = { exists = event_target:EOE_keyship_interior_system }
+			clear_global_event_target = EOE_keyship_interior_system
+		}
+	}
+}
+
+# Shared non-parameterized dispatcher called after entering a room
+EOE_room_post_enter_dispatch = {
+	optimize_memory
+	hidden_effect = {
+		if = {
+			limit = {
+				hidden_trigger = {
+					has_country_flag = EOE_keyship_explore_active
+				}
+			}
+			EOE_sever_keyship_interior_system_connections = yes
+			# Center room (Room #13, 3-3) is ALWAYS the Didact BOSS room!
+			if = {
+				limit = {
+					hidden_trigger = {
+						check_variable = { which = EOE_room_current value = 13 }
+					}
+				}
+				remove_country_flag = EOE_room_just_discovered
+				EOE_unmark_current_room_visited = yes
+				set_country_flag = EOE_keyship_battle_in_progress
+				set_country_flag = EOE_keyship_boss_battle_active
+				country_event = { id = didactevent.63 }
+			}
+			else_if = {
+				limit = {
+					hidden_trigger = {
+						has_country_flag = EOE_room_just_discovered
+					}
+				}
+				remove_country_flag = EOE_room_just_discovered
+				country_event = { id = didactevent.60 }
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					hidden_trigger = {
+						has_country_flag = EOE_room_just_discovered
+					}
+				}
+				remove_country_flag = EOE_room_just_discovered
+				country_event = { id = EOE_room_explore.100 }
+			}
+		}
+	}
+}
+
+# Parameterized room entry effect ($ID$, $ROW$, $COL$)
+EOE_room_try_enter = {
+	optimize_memory
+	hidden_effect = {
+		if = {
+			limit = {
+				hidden_trigger = {
+					NOT = { has_country_flag = EOE_keyship_didact_defeated }
+				}
+			}
+			if = {
+				limit = {
+					hidden_trigger = {
+						NOT = { has_country_flag = EOE_room_visited_$ID$ }
+					}
+				}
+				set_country_flag = EOE_room_visited_$ID$
+				set_country_flag = EOE_room_just_discovered
+				change_variable = { which = EOE_room_visited_count value = 1 }
+				set_variable = { which = EOE_room_last_event_room value = $ID$ }
+			}
+			set_variable = { which = EOE_room_current value = $ID$ }
+			set_variable = { which = EOE_room_current_row value = $ROW$ }
+			set_variable = { which = EOE_room_current_col value = $COL$ }
+			change_variable = { which = EOE_room_steps_taken value = 1 }
+			EOE_room_post_enter_dispatch = yes
+		}
+	}
+}

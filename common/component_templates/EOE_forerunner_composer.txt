@@ -1,0 +1,34 @@
+# Forerunner Composer Colossus W-Slot Planet-Killer Weapon (重组机)
+weapon_component_template = {
+	key = "EOE_PLANET_KILLER_COMPOSER"
+	size = planet_killer
+	type = planet_killer
+	use_ship_main_target = no
+
+	icon = "GFX_ship_part_EOE_pk_composer"
+	icon_frame = 1
+	power = -7500
+
+	prerequisites = { "tech_EOE_pk_composer" }
+	component_set = "EOE_PLANET_KILLER_COMPOSER"
+	planet_destruction_gfx = "assimilation_nanobots_gfx"
+
+	potential = {
+	#	ship_uses_colossus_components = yes
+	}
+
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 1000
+			sr_EOE_hardlight = 50
+		}
+		upkeep = {
+			energy = 10
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+}

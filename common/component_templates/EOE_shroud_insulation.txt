@@ -1,0 +1,37 @@
+# 温和·衣钵救赎线 A3：虚境隔绝胶质膜（A 槽辅助组件）
+utility_component_template = {
+	key = "EOE_SHROUD_INSULATION_MEMBRANE"
+	size = aux
+	icon = "GFX_ship_part_auto_repair"
+	icon_frame = 1
+	power = -15
+
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 25
+			food = 40
+		}
+		upkeep = {
+			energy = 0.20
+			food = 0.20
+		}
+	}
+
+	modifier = {
+		ship_hull_regen_add_perc = 0.08
+		ship_shield_regen_add_perc = 0.08
+		ship_shield_mult = 0.15
+	}
+
+	ship_modifier = {
+		ship_shield_hardening_add = 0.35
+	}
+
+	prerequisites = { "tech_EOE_shroud_insulation" }
+	component_set = "EOE_SHROUD_INSULATION_MEMBRANE"
+
+	ai_weight = {
+		weight = 80
+	}
+}

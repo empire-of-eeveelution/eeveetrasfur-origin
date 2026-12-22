@@ -1,0 +1,276 @@
+# ============================================================================
+# 液化同化扩展 · 双轨外交关系动态演进（独立定义，零覆盖父级 MOD 与原版）
+# ============================================================================
+
+# 1. 温和·衣钵救赎线：采纳「衣钵」信条后，按信条阶位逐步减轻父级 MOD「伊布同化者」的 -100 外交惩罚
+#    Tier 1: +40（净 -60） | Tier 2: +65（净 -35） | Tier 3: +85（净 -15）
+#    Phase 3 终极温和预埋（EOE_mantle_transfur_harmony_complete）: 再 +35（净 +20，彻底化解疑虑）
+triggered_opinion_EOE_mantle_assimilator_reassurance = {
+	trigger = {
+		exists = from
+		from = {
+			EOE_has_mantle_assimilator_reassurance = yes
+		}
+		is_country_type = default
+		NOT = { is_same_value = from }
+		NOR = {
+			is_same_species = from
+			has_country_flag = EOE_mantle_hostile_at_start@from
+			has_ethic = ethic_spiritualist
+			has_ethic = ethic_fanatic_spiritualist
+			has_ethic = ethic_gestalt_consciousness
+			has_ai_personality = democratic_crusaders
+		}
+	}
+
+	opinion = {
+		base = 40
+		modifier = {
+			add = 25
+			FROM = {
+				get_tenet_tier = {
+					tenet = tenet_EOE_mantle_of_responsibility
+					value >= 2
+				}
+			}
+		}
+		modifier = {
+			add = 20
+			FROM = {
+				get_tenet_tier = {
+					tenet = tenet_EOE_mantle_of_responsibility
+					value >= 3
+				}
+			}
+		}
+		modifier = {
+			add = 35
+			FROM = {
+				EOE_has_mantle_harmony_complete = yes
+			}
+		}
+	}
+}
+
+# 2. 激进线灾飞前奏 Stage 1（Phase 2 路线抉择）：抛弃衣钵，扩张疑云（常规帝国 -75）
+triggered_opinion_EOE_radical_flood_stage_1 = {
+	trigger = {
+		exists = from
+		from = {
+			EOE_is_radical_pre_crisis_stage_1 = yes
+		}
+		is_country_type = default
+		NOT = { is_same_value = from }
+		NOT = { is_same_species = from }
+	}
+
+	opinion = {
+		base = -75
+	}
+}
+
+# 3. 激进线灾飞前奏 Stage 2（Phase 2 B1 流态渗透作战学说）：生物战警戒（常规 -150；格式塔/堕落 -75）
+triggered_opinion_EOE_radical_flood_stage_2 = {
+	trigger = {
+		exists = from
+		from = {
+			EOE_is_radical_pre_crisis_stage_2 = yes
+		}
+		OR = {
+			is_country_type = default
+			is_country_type = fallen_empire
+			is_country_type = awakened_fallen_empire
+		}
+		NOT = { is_same_value = from }
+		NOT = { is_same_species = from }
+	}
+
+	opinion = {
+		base = -150
+		modifier = {
+			add = 75
+			OR = {
+				has_ethic = ethic_gestalt_consciousness
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+	}
+}
+
+# 4. 激进线 · Phase 3 专属生物洪流灾飞动态外交惩罚（随危机等级 Lv1 → Lv5 阶梯升级）
+#    Lv1: -150 | Lv2: -250 | Lv3: -400 | Lv4: -600 | Lv5（终末天灾）: -1000
+triggered_opinion_EOE_bio_flood_crisis_opinion = {
+	trigger = {
+		exists = from
+		from = {
+			EOE_is_bio_flood_crisis_active = yes
+		}
+		NOT = { is_same_value = from }
+		OR = {
+			is_country_type = default
+			is_country_type = fallen_empire
+			is_country_type = awakened_fallen_empire
+		}
+	}
+
+	opinion = {
+		base = -150
+		modifier = {
+			add = -100
+			FROM = {
+				OR = {
+					has_country_flag = EOE_bio_flood_crisis_level_2
+					has_country_flag = EOE_bio_flood_crisis_level_3
+					has_country_flag = EOE_bio_flood_crisis_level_4
+					has_country_flag = EOE_bio_flood_crisis_level_5
+				}
+			}
+		}
+		modifier = {
+			add = -150
+			FROM = {
+				OR = {
+					has_country_flag = EOE_bio_flood_crisis_level_3
+					has_country_flag = EOE_bio_flood_crisis_level_4
+					has_country_flag = EOE_bio_flood_crisis_level_5
+				}
+			}
+		}
+		modifier = {
+			add = -200
+			FROM = {
+				OR = {
+					has_country_flag = EOE_bio_flood_crisis_level_4
+					has_country_flag = EOE_bio_flood_crisis_level_5
+				}
+			}
+		}
+		modifier = {
+			add = -400
+			FROM = {
+				has_country_flag = EOE_bio_flood_crisis_level_5
+			}
+		}
+	}
+}
+
+# 5. 温和线 · 启动野望时原本友好的帝国：随衣钵进度（Lv1 → Lv5）愈发敬仰我方（+30 → +60 → +100 → +150 → +200）
+triggered_opinion_EOE_mantle_ambition_ally = {
+	trigger = {
+		exists = from
+		from = {
+			EOE_is_mantle_ambition_active = yes
+		}
+		is_country_type = default
+		NOT = { is_same_value = from }
+		has_country_flag = EOE_mantle_friendly_at_start@from
+		NOR = {
+			is_rival = from
+			is_hostile = from
+			is_at_war_with = from
+			is_homicidal = yes
+		}
+	}
+
+	opinion = {
+		base = 30
+		modifier = {
+			add = 30
+			FROM = {
+				OR = {
+					has_country_flag = EOE_mantle_ambition_level_2
+					has_country_flag = EOE_mantle_ambition_level_3
+					has_country_flag = EOE_mantle_ambition_level_4
+					has_country_flag = EOE_mantle_ambition_level_5
+				}
+			}
+		}
+		modifier = {
+			add = 40
+			FROM = {
+				OR = {
+					has_country_flag = EOE_mantle_ambition_level_3
+					has_country_flag = EOE_mantle_ambition_level_4
+					has_country_flag = EOE_mantle_ambition_level_5
+				}
+			}
+		}
+		modifier = {
+			add = 50
+			FROM = {
+				OR = {
+					has_country_flag = EOE_mantle_ambition_level_4
+					has_country_flag = EOE_mantle_ambition_level_5
+				}
+			}
+		}
+		modifier = {
+			add = 50
+			FROM = {
+				has_country_flag = EOE_mantle_ambition_level_5
+			}
+		}
+	}
+}
+
+# 6. 温和线 · 启动野望时原本不友好的帝国 + 后续宣敌/交战/灭绝政体 + 除机械失落外全部原版失落帝国：
+#    随衣钵进度推进反向加剧敌对（Lv1 -75 → Lv2 -175 → Lv3 -325 → Lv4 -550 → Lv5 -1000 并爆发不可和谈全面战争）
+triggered_opinion_EOE_mantle_ambition_backlash = {
+	trigger = {
+		exists = from
+		from = {
+			EOE_is_mantle_ambition_active = yes
+		}
+		NOT = { is_same_value = from }
+		OR = {
+			has_country_flag = EOE_mantle_hostile_at_start@from
+			has_country_flag = EOE_mantle_fe_challenger@from
+			EOE_is_vanilla_non_machine_fallen_empire = yes
+			is_rival = from
+			is_hostile = from
+			is_at_war_with = from
+			is_homicidal = yes
+		}
+	}
+
+	opinion = {
+		base = -75
+		modifier = {
+			add = -100
+			FROM = {
+				OR = {
+					has_country_flag = EOE_mantle_ambition_level_2
+					has_country_flag = EOE_mantle_ambition_level_3
+					has_country_flag = EOE_mantle_ambition_level_4
+					has_country_flag = EOE_mantle_ambition_level_5
+				}
+			}
+		}
+		modifier = {
+			add = -150
+			FROM = {
+				OR = {
+					has_country_flag = EOE_mantle_ambition_level_3
+					has_country_flag = EOE_mantle_ambition_level_4
+					has_country_flag = EOE_mantle_ambition_level_5
+				}
+			}
+		}
+		modifier = {
+			add = -225
+			FROM = {
+				OR = {
+					has_country_flag = EOE_mantle_ambition_level_4
+					has_country_flag = EOE_mantle_ambition_level_5
+				}
+			}
+		}
+		modifier = {
+			add = -450
+			FROM = {
+				has_country_flag = EOE_mantle_ambition_level_5
+			}
+		}
+	}
+}

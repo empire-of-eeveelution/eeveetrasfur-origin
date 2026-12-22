@@ -1,0 +1,32 @@
+# utility_component_template = {
+# 	key = "FORERUNNER_TEST"
+# 	size = small
+# 	icon = "GFX_ship_forerunner_thrusters"
+# 	icon_frame = 1
+# 	power = 0
+
+# 	scripted_action_possible = {
+# 		this = {
+# 			NOT = { has_planet_flag = cracked_planet }
+# 		}
+# 	}
+# 	scripted_action_button_possible = {
+
+# 	}
+# 	scripted_action_finished = {
+# 		this = {
+# 			has_planet_flag = cracked_planet
+# 		}
+# 	}
+
+# 	scripted_action_name = on_test_start
+# 	scripted_action_tooltip = scripted_action_tooltip
+# 	scripted_action_icon = "GFX_ship_forerunner_thrusters"
+# 	scripted_action_on_cancel = on_test_cancel
+# 	scripted_action_activity_key = test_key
+
+# 	ai_weight = {
+# 		weight = 0
+# 	}
+# 	component_set = "114514"
+# }

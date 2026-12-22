@@ -1,0 +1,26 @@
+# ============================================================================
+# Phase 3 Wave B · 生物巨像降雨余韵（星球修正）+ 广谱基因图鉴掌控（国家叠加修正）
+# 所有 modifier key 均已逐项核对 Stellaris 4.6.0 modifiers.log
+# ============================================================================
+
+# 生物巨像「生态同化雾弹」命中后 15 年正面生态同化修正（星球作用域）
+EOE_bio_flood_rain_aftermath = {
+	icon = "gfx/interface/icons/modifiers/mod_pop_environment_tolerance.dds"
+	planet_stability_add = 10
+	logistic_growth_mult = 0.25
+	planet_jobs_food_produces_mult = 0.25
+	planet_jobs_produces_mult = 0.15
+	pop_environment_tolerance = 0.20
+}
+
+# W6「广谱基因胶质解析」永久基因图鉴掌控（国家作用域，通过 multiplier 封顶 20 层）
+# 每层：+3% 舰船船体 / +3% 舰船装甲 / +3% 陆军伤害 / +2% 社会学科研 / +2% 人口生长
+# 满 20 层总计：+60% / +60% / +60% / +40% / +40%
+EOE_bio_flood_gene_codex_mastery = {
+	icon = "gfx/interface/icons/modifiers/mod_country_society_tech_research_speed.dds"
+	ship_hull_mult = 0.03
+	ship_armor_mult = 0.03
+	army_damage_mult = 0.03
+	country_society_tech_research_speed = 0.02
+	logistic_growth_mult = 0.02
+}

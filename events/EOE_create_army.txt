@@ -1,0 +1,22 @@
+namespace = EOE_create_army
+planet_event = {
+	id = EOE_create_army.1
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_planet_flag = cracked_planet }
+	}
+	
+	immediate = {
+		every_owned_pop_group = {
+				kill_all_pop = yes
+			}
+		remove_all_buildings = yes
+		remove_all_districts = yes
+		change_pc = pc_shattered_2
+		set_timed_planet_flag = { 
+			flag = cracked_planet
+			days = 10
+		}
+	}
+}

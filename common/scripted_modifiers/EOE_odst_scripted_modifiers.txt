@@ -1,0 +1,7 @@
+EOE_odst_drop_pod_count = {
+	icon = mod_army_damage_mult
+	good = yes
+	percentage = no
+	max_decimals = 0
+	category = ship
+}

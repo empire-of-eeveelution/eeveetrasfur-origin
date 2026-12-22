@@ -1,0 +1,16 @@
+# ============================================================================
+# 鸿蒙之眼专属无图标「虚空」星系类型
+# 银河地图图标：gfx/map/star_classes/EOE_void_star.dds（全透明）
+# 星系光照设置：gfx/worldgfx/star_EOE_void_star.txt（world = EOE_void_star）
+# ============================================================================
+
+sc_EOE_void_system = {
+	class = EOE_void_star
+	planet = { key = pc_EOE_void_star }
+	spawn_odds = 0
+	num_planets = { min = 0 max = 0 }
+
+	is_environmental_hazard = no
+	can_be_crisis_terraformed = no
+	arkship_picture = "arkship_black_hole"
+}

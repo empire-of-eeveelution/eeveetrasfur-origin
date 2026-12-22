@@ -1,0 +1,158 @@
+﻿l_english:
+ # ============================================================================
+ # Liquefaction Expansion — Phase 3 Wave A (Ascension Perks / 5-Tier Progression / Special Projects)
+ # ============================================================================
+
+ # ----------------------------------------------------------------------------
+ # 1. Exclusive Ascension Perks
+ # ----------------------------------------------------------------------------
+ ap_EOE_bio_flood:0 "The Bio-Flood"
+ ap_EOE_bio_flood_desc:0 "A hundred millennia ago, the Forerunners forged our liquefied, assimilating bodies in desperation. Now we shatter the last ethical and genetic lock, unleashing a galactic colloidal tide to dissolve all life into one."
+ ap_EOE_bio_flood_effect_tt:0 "§RActivates the exclusive Player Crisis Path 'The Bio-Flood' (Five-Tier Progression Panel):§!\n• Unlocks Bio-Flood Crisis Objectives to harvest £EOE_biomass_tide£§Y$EOE_biomass_tide$§! through aerosol assimilation, battlefield replication, organic conquests, bio-fleet breeding, covert espionage, and global colloidal rain.\n• Unlocks escalating Bio-Flood Crisis Perks across every tier, including the repeatable §H'Fluid Gene Devouring'§! trait-evolution situation.\n• §RWarning: Reaching the final tier expels us from the Galactic Community and ignites total war against the galaxy!§!"
+
+ ap_EOE_mantle_reclaimer:0 "Mantle Reclaimer"
+ ap_EOE_mantle_reclaimer_desc:0 "Carrying Dr. Elena's legacy and our ancestors' solemn vow to shelter all life, we reclaim the Forerunners' Mantle of Responsibility—with hardlight as our shield and preserved memory as our beacon, even if it wakes the fury of rival powers and ancient Fallen Empires."
+ ap_EOE_mantle_reclaimer_effect_tt:0 "§GActivates the exclusive Galactic Ambition Path 'Mantle Reclaimer' (Five-Tier Ambition Panel):§!\n• Unlocks Mantle Objectives to gather £EOE_mantle_resonance£§Y$EOE_mantle_resonance$§! through voluntary clinics, memory echoes, world purification, diplomatic alliances, defending the galaxy, upholding the Mantle tenet, and constructing Forerunner megastructures.\n• Unlocks escalating Reclaimer Perks across every tier: fixed hardlight-cost Forerunner warships, the repeatable §G'Resonant Gene Weaving'§! evolution situation, §HShield World§! megastructures, the immortal mobile colony §H'Forerunner Ark'§!, and the unique flagship §H'Mantle's Approach'§! at the apex tier.\n• Permanently resolves friendly empires' distrust of Eevee Assimilators; §Rhowever, all initially hostile AI empires and non-machine Fallen Empires will grow increasingly antagonistic and declare no-peace total war at the final tier!§!"
+
+ EOE_ap_bio_flood_req_path:0 "$TRIGGER_FAIL$Must have chosen the §RRadical Bio-Flood Path§! during the Liquefaction Bifurcation."
+ EOE_ap_bio_flood_req_b1:0 "$TRIGGER_FAIL$Must have completed the Radical advanced research §Y'Fluid Infiltration Warfare Doctrine'§!."
+ EOE_ap_mantle_req_path:0 "$TRIGGER_FAIL$Must have chosen the §GModerate Mantle Redemption Path§! during the Liquefaction Bifurcation."
+ EOE_ap_mantle_req_a3:0 "$TRIGGER_FAIL$Must have completed the Moderate advanced research §Y'Shroud-Insulating Gel Membrane'§!."
+ EOE_ap_mantle_req_tenet:0 "$TRIGGER_FAIL$Must have the §G'Mantle of Responsibility'§! ideology tenet active."
+ EOE_ap_req_no_other_crisis:0 "$TRIGGER_FAIL$Must not have already started another Player Crisis or Galactic Ambition path."
+
+ # ----------------------------------------------------------------------------
+ # 2. Situation Log Event Chains
+ # ----------------------------------------------------------------------------
+ EOE_bio_flood_chain_title:0 "Galactic Convergence: The Bio-Flood"
+ EOE_bio_flood_chain_desc:0 "Our fluid lineage has cast off every remaining restraint. Harvest £EOE_biomass_tide£§Y$EOE_biomass_tide$§! and complete each genetic breakthrough project to ascend into the Terminal Flood."
+ EOE_bio_flood_level_reached:0 "Bio-Flood Tiers Reached"
+
+ EOE_mantle_reclaimer_chain_title:0 "The Reclaimer's Vow: Mantle of Responsibility"
+ EOE_mantle_reclaimer_chain_desc:0 "We have proclaimed our vow to reclaim the Forerunner Mantle before the entire galaxy. Gather £EOE_mantle_resonance£§Y$EOE_mantle_resonance$§! and complete each ancestral breakthrough project to forge an eternal age of shelter."
+ EOE_mantle_level_reached:0 "Mantle Reclaimer Tiers Reached"
+
+ # ----------------------------------------------------------------------------
+ # 3. Tier Breakthrough Special Projects (4 Bio-Flood + 4 Mantle)
+ # ----------------------------------------------------------------------------
+ EOE_BIO_FLOOD_SP_1:0 "Covert Undertow Encoding"
+ EOE_BIO_FLOOD_SP_1_DESC:0 "Rewrite our fluid cellular camouflage and mitosis protocols so infiltrators can seep through rival conduits and ship bulkheads, clearing the way for §HBio-Flood II§!."
+ EOE_BIO_FLOOD_SP_2:0 "Fluid Predation Unsealing"
+ EOE_BIO_FLOOD_SP_2_DESC:0 "Purge the Forerunner phenotypic isolation locks deep inside our genome, awakening limitless positive-trait absorption via §H'Fluid Gene Devouring'§! for §HBio-Flood III§!."
+ EOE_BIO_FLOOD_SP_3:0 "Galactic Convergence Lattice"
+ EOE_BIO_FLOOD_SP_3_DESC:0 "Bind billions of fluid minds across slipstream conduits to finalize pan-galactic dispersal blueprints and hive-wide shipyard mobilization for §HBio-Flood IV§!."
+ EOE_BIO_FLOOD_SP_4:0 "Terminal Flood Criticality"
+ EOE_BIO_FLOOD_SP_4_DESC:0 "Drive our fluid biomass stockpile to irreversible critical mass. Once completed alongside the biomass threshold, we will ascend to §RBio-Flood V§! and ignite total war against the galaxy!"
+
+ EOE_MANTLE_SP_1:0 "Pan-Sapient Resonance Protocol"
+ EOE_MANTLE_SP_1_DESC:0 "Standardize lossless neural resonance and programmable hardlight infrastructure while restoring Harrier-class frigate blueprints to advance into §GMantle Reclaimer II§!."
+ EOE_MANTLE_SP_2:0 "Resonant Gene Weaving Matrix"
+ EOE_MANTLE_SP_2_DESC:0 "Synthesize voluntarily shared xenobiological wisdom with dual-shell megastructure engineering, unlocking §G'Resonant Gene Weaving'§! and Forerunner Shield Worlds for §GMantle Reclaimer III§!."
+ EOE_MANTLE_SP_3:0 "Installation 00 Ark Blueprints"
+ EOE_MANTLE_SP_3_DESC:0 "Decode the eight-petaled hardlight foundry architecture of the Forerunner Ark alongside Fortress-class dreadnought specifications to erect the §GMantle Reclaimer IV§! bulwark."
+ EOE_MANTLE_SP_4:0 "Eternal Mantle Coronation Protocol"
+ EOE_MANTLE_SP_4_DESC:0 "Complete slipstream launch calibration for the Forerunner Ark and refit diagnostics for our flagship Mantle's Approach. Once completed alongside the resonance threshold, we will ascend to §GMantle Reclaimer V§! and face the final trial of the Anti-Mantle Coalition and Fallen Empires!"
+
+ # ----------------------------------------------------------------------------
+ # 4. Crisis Level Allow Tooltips
+ # ----------------------------------------------------------------------------
+ EOE_bf_lvl2_req:0 "$TRIGGER_FAIL$Complete Special Project: §Y$EOE_BIO_FLOOD_SP_1$§!"
+ EOE_bf_lvl2_req_clear:0 "Completed Special Project: §G$EOE_BIO_FLOOD_SP_1$§!"
+ EOE_bf_lvl3_req:0 "$TRIGGER_FAIL$Complete Special Project: §Y$EOE_BIO_FLOOD_SP_2$§!"
+ EOE_bf_lvl3_req_clear:0 "Completed Special Project: §G$EOE_BIO_FLOOD_SP_2$§!"
+ EOE_bf_lvl4_req:0 "$TRIGGER_FAIL$Complete Special Project: §Y$EOE_BIO_FLOOD_SP_3$§!"
+ EOE_bf_lvl4_req_clear:0 "Completed Special Project: §G$EOE_BIO_FLOOD_SP_3$§!"
+ EOE_bf_lvl5_req:0 "$TRIGGER_FAIL$Complete Special Project: §Y$EOE_BIO_FLOOD_SP_4$§!"
+ EOE_bf_lvl5_req_clear:0 "Completed Special Project: §G$EOE_BIO_FLOOD_SP_4$§!"
+
+ EOE_mt_lvl2_req:0 "$TRIGGER_FAIL$Complete Special Project: §Y$EOE_MANTLE_SP_1$§!"
+ EOE_mt_lvl2_req_clear:0 "Completed Special Project: §G$EOE_MANTLE_SP_1$§!"
+ EOE_mt_lvl3_req:0 "$TRIGGER_FAIL$Complete Special Project: §Y$EOE_MANTLE_SP_2$§!"
+ EOE_mt_lvl3_req_clear:0 "Completed Special Project: §G$EOE_MANTLE_SP_2$§!"
+ EOE_mt_lvl4_req:0 "$TRIGGER_FAIL$Complete Special Project: §Y$EOE_MANTLE_SP_3$§!"
+ EOE_mt_lvl4_req_clear:0 "Completed Special Project: §G$EOE_MANTLE_SP_3$§!"
+ EOE_mt_lvl5_req:0 "$TRIGGER_FAIL$Complete Special Project: §Y$EOE_MANTLE_SP_4$§!"
+ EOE_mt_lvl5_req_clear:0 "Completed Special Project: §G$EOE_MANTLE_SP_4$§!"
+
+ # ----------------------------------------------------------------------------
+ # 5. Bio-Flood Progression Events (EOE_phase3_prog.10 ~ .45)
+ # ----------------------------------------------------------------------------
+ EOE_phase3_prog.10.name:0 "Rising Tide: The Bio-Flood Awakens"
+ EOE_phase3_prog.10.desc:0 "The final biological inhibitor left behind in Forerunner vaults has melted away. Across every colloidal vat in our empire, billions of fluid Eeveelutions resonate in unison—no longer hiding, no longer restrained, driven by an unstoppable imperative to absorb the stars.\n\nWe have entered §R'Bio-Flood I: Rising Tide'§!. From this day forth, every orbital aerosol bombardment, battlefield assimilation, conquered organic colony, and bred bio-fleet will pour £EOE_biomass_tide£§Y$EOE_biomass_tide$§! into our ascension."
+ EOE_phase3_prog.10.a:0 "Let the first wave wash over the border."
+ EOE_phase3_prog.10.a.tt:0 "Unlocks all §HBio-Flood I§! perks and issues the Tier 2 breakthrough project §Y'$EOE_BIO_FLOOD_SP_1$'§! in the Situation Log."
+
+ EOE_phase3_prog.15.name:0 "Covert Undertow Encoding Complete"
+ EOE_phase3_prog.15.desc:0 "Our geneticists have inscribed fluid camouflage and infiltration protocols into every cell line. Once sufficient £EOE_biomass_tide£§Y$EOE_biomass_tide$§! is amassed, we will immediately ascend to Bio-Flood II: Covert Undertow."
+ EOE_phase3_prog.15.a:0 "Everything is in place; await the surge."
+
+ EOE_phase3_prog.20.name:0 "Bio-Flood II: Covert Undertow"
+ EOE_phase3_prog.20.desc:0 "Our unseen tide now courses through the veins of rival empires. Fluid infiltrators slip past bulkheads without a trace, while living colloidal carapace knits itself whole across our war fleets mid-battle.\n\nWith §R'Bio-Flood II: Covert Undertow'§! achieved, our laboratories now prepare to shatter the Forerunner phenotypic ceiling—unlocking limitless adaptive predation across every alien genome in the galaxy."
+ EOE_phase3_prog.20.a:0 "Dive deeper and devour all."
+ EOE_phase3_prog.20.a.tt:0 "Unlocks all §HBio-Flood II§! perks and issues the Tier 3 breakthrough project §Y'$EOE_BIO_FLOOD_SP_2$'§!."
+
+ EOE_phase3_prog.25.name:0 "Fluid Predation Unsealing Complete"
+ EOE_phase3_prog.25.desc:0 "The ancestral phenotypic locks have crumbled. As soon as our £EOE_biomass_tide£§Y$EOE_biomass_tide$§! reaches threshold, we will enter Bio-Flood III: Evolutionary Predation and begin endless genetic harvesting."
+ EOE_phase3_prog.25.a:0 "Every starfaring species is our nutrient pool."
+
+ EOE_phase3_prog.30.name:0 "Bio-Flood III: Evolutionary Predation"
+ EOE_phase3_prog.30.desc:0 "Rejoice, children of the tide! We have breached the last barrier of cross-species genetics, ascending into §R'Bio-Flood III: Evolutionary Predation'§!.\n\nThe repeatable situation §H'Fluid Gene Devouring'§! is now active: every assimilation, battlefield replication, planetary conquest, and bio-fleet expansion feeds our evolutionary cycle, permanently grafting new positive traits onto our founder species beyond normal limits!"
+ EOE_phase3_prog.30.a:0 "Begin the endless genetic feast!"
+ EOE_phase3_prog.30.a.tt:0 "Unlocks all §HBio-Flood III§! perks, starts the repeatable §H'Fluid Gene Devouring'§! situation, and issues the Tier 4 breakthrough project §Y'$EOE_BIO_FLOOD_SP_3$'§!."
+
+ EOE_phase3_prog.35.name:0 "Galactic Convergence Lattice Complete"
+ EOE_phase3_prog.35.desc:0 "Our interstellar mycelial lattice and pan-galactic dispersal blueprints are fully verified. Once £EOE_biomass_tide£§Y$EOE_biomass_tide$§! reaches threshold, we will surge into Bio-Flood IV: Galactic Convergence."
+ EOE_phase3_prog.35.a:0 "Soon the entire galaxy will hear the tide."
+
+ EOE_phase3_prog.40.name:0 "Bio-Flood IV: Galactic Convergence"
+ EOE_phase3_prog.40.desc:0 "Every starbase has transformed into a pulsing living hatchery, and billions of fluid minds hum as one superconducting matrix. At §R'Bio-Flood IV: Galactic Convergence'§!, our sheer momentum dwarfs every conventional power.\n\nOnly one threshold remains: complete Terminal Flood Criticality and amass sufficient Fluid Biomass to cast aside every pretense and drown the galaxy in final total war!"
+ EOE_phase3_prog.40.a:0 "Prepare for final critical ignition!"
+ EOE_phase3_prog.40.a.tt:0 "Unlocks all §HBio-Flood IV§! perks and issues the final breakthrough project §Y'$EOE_BIO_FLOOD_SP_4$'§!."
+
+ EOE_phase3_prog.45.name:0 "Terminal Flood Criticality Ready"
+ EOE_phase3_prog.45.desc:0 "All criticality protocols are armed. The moment our £EOE_biomass_tide£§Y$EOE_biomass_tide$§! hits the final threshold, we will ascend to Bio-Flood V and unleash total war across the galaxy!"
+ EOE_phase3_prog.45.a:0 "Let the old order dissolve beneath the tide."
+
+ # ----------------------------------------------------------------------------
+ # 6. Mantle Reclaimer Progression Events (EOE_phase3_prog.110 ~ .150)
+ # ----------------------------------------------------------------------------
+ EOE_phase3_prog.110.name:0 "Dawn of Reclamation: The Mantle Reborn"
+ EOE_phase3_prog.110.desc:0 "Across every hyperlane relay, our solemn proclamation echoes among the stars: honoring Dr. Elena's vision and our ancestors' oath, we formally ignite the §G'Mantle Reclaimer'§! Galactic Ambition—vowing to shelter life and guide the galaxy into enduring peace.\n\nThe galaxy divides at once. Friendly civilizations celebrate our compassion, laying to rest their old suspicions of Eevee Assimilators; yet hostile empires and every proud non-machine Fallen Empire now watch our ascent with cold, gathering fury..."
+ EOE_phase3_prog.110.a:0 "Even under ancient eyes, we shall bear the Mantle."
+ EOE_phase3_prog.110.a.tt:0 "Unlocks all §GMantle Reclaimer I§! perks, snapshots galactic diplomatic alignments, and issues the Tier 2 breakthrough project §Y'$EOE_MANTLE_SP_1$'§! in the Situation Log."
+
+ EOE_phase3_prog.115.name:0 "Pan-Sapient Resonance Protocol Complete"
+ EOE_phase3_prog.115.desc:0 "Lossless neural resonance networks and programmable hardlight standards are now operational. Once sufficient £EOE_mantle_resonance£§Y$EOE_mantle_resonance$§! is gathered, we will ascend to Mantle Reclaimer II and commission our first ancestral warships."
+ EOE_phase3_prog.115.a:0 "Let the wisdom of all peoples harmonize."
+
+ EOE_phase3_prog.120.name:0 "Mantle Reclaimer II: Pan-Sapient Synergy"
+ EOE_phase3_prog.120.desc:0 "Programmable hardlight foundries illuminate our shipyards as the first fixed-cost §H'$EOE_forerunner_harrier$'§! interceptors glide onto patrol. We have formally reached §G'Mantle Reclaimer II: Pan-Sapient Synergy'§!.\n\nMeanwhile, our archivists are weaving voluntarily shared biological insights into a lossless genetic matrix—allowing our people to ascend without ever coercing a single soul."
+ EOE_phase3_prog.120.a:0 "Shield our allies in hardlight and guide the future."
+ EOE_phase3_prog.120.a.tt:0 "Unlocks all §GMantle Reclaimer II§! perks (including §H$EOE_forerunner_harrier$§! construction) and issues the Tier 3 breakthrough project §Y'$EOE_MANTLE_SP_2$'§!."
+
+ EOE_phase3_prog.125.name:0 "Resonant Gene Weaving Matrix Complete"
+ EOE_phase3_prog.125.desc:0 "Our lossless gene-weaving lattice and dual-shell Shield World specifications are verified. Once £EOE_mantle_resonance£§Y$EOE_mantle_resonance$§! reaches threshold, we will ascend into Mantle Reclaimer III: Hymn of All Life."
+ EOE_phase3_prog.125.a:0 "Build enduring sanctuaries for all who seek shelter."
+
+ EOE_phase3_prog.130.name:0 "Mantle Reclaimer III: Hymn of All Life"
+ EOE_phase3_prog.130.desc:0 "Golden hardlight crowns the heavens! With §G'Mantle Reclaimer III: Hymn of All Life'§! achieved, three ancestral wonders awaken simultaneously:\n\n• The repeatable situation §G'Resonant Gene Weaving'§! begins, permanently weaving new positive traits onto our founder species beyond normal limits;\n• The §H'$EOE_shield_world_0$'§! megastructure unlocks, transforming barren worlds into impregnable Forerunner Shield Worlds;\n• Heavy §H'$EOE_forerunner_sojourner$'§! dreadnoughts enter active shipyard production."
+ EOE_phase3_prog.130.a:0 "Let the hymn of all life echo across the stars!"
+ EOE_phase3_prog.130.a.tt:0 "Unlocks all §GMantle Reclaimer III§! perks (including §G'Resonant Gene Weaving'§!, §HShield Worlds§!, and §H$EOE_forerunner_sojourner$§!) and issues the Tier 4 breakthrough project §Y'$EOE_MANTLE_SP_3$'§!."
+
+ EOE_phase3_prog.135.name:0 "Installation 00 Ark Blueprints Complete"
+ EOE_phase3_prog.135.desc:0 "The eight-petaled hardlight foundry core of the Forerunner Ark and Fortress-class super-dreadnought blueprints are fully restored. Once £EOE_mantle_resonance£§Y$EOE_mantle_resonance$§! reaches threshold, we will advance to Mantle Reclaimer IV: Guardian's Bulwark."
+ EOE_phase3_prog.135.a:0 "Reforge our ancestors' grandest monument."
+
+ EOE_phase3_prog.140.name:0 "Mantle Reclaimer IV: Guardian's Bulwark"
+ EOE_phase3_prog.140.desc:0 "Hostile fleet mobilizations and stirrings within ancient Fallen borders can no longer be mistaken—yet we stand ready. Reaching §G'Mantle Reclaimer IV: Guardian's Bulwark'§! unlocks §H'$EOE_forerunner_fortress$'§! super-dreadnoughts and Stages 1–4 of the colossal §H'$EOE_forerunner_ark_0$'§!.\n\nUse these final quiet years to raise the Ark's foundry petals and fortify our fleets—for the moment we ascend to Tier 5, the galaxy's ultimate trial will erupt!"
+ EOE_phase3_prog.140.a:0 "Raise the bulwark and prepare for the final trial!"
+ EOE_phase3_prog.140.a.tt:0 "Unlocks all §GMantle Reclaimer IV§! perks (including §H$EOE_forerunner_fortress$§! and §HForerunner Ark§! Stages 1–4) and issues the final breakthrough project §Y'$EOE_MANTLE_SP_4$'§!."
+
+ EOE_phase3_prog.145.name:0 "Eternal Mantle Coronation Protocol Complete"
+ EOE_phase3_prog.145.desc:0 "Slipstream awakening calibration for the Forerunner Ark and refit protocols for our flagship Mantle's Approach are complete. Once £EOE_mantle_resonance£§Y$EOE_mantle_resonance$§! reaches its final threshold, we will be crowned at Tier 5: Eternal Mantle—ensure our fleets stand ready!"
+ EOE_phase3_prog.145.a:0 "The Reclaimers' coronation draws near."
+
+ EOE_phase3_prog.150.name:0 "Eternal Mantle: Coronation of the Reclaimers"
+ EOE_phase3_prog.150.desc:0 "A hundred millennia of vigil have reached their luminous zenith! We have ascended to §G'Mantle Reclaimer V: Eternal Mantle'§!, proving before all creation the resolve and mercy of the true Reclaimers.\n\nStage 5 launch of the immortal mobile colony §HForerunner Ark§! and construction rights for our unique guardian flagship §H'$EOE_mantles_approach_flagship$'§! are now fully unlocked. Against ancient wrath or cosmic catastrophe alike, the Eternal Mantle shall endure!"
+ EOE_phase3_prog.150.a:0 "May the Eternal Mantle shine forevermore!"
+ EOE_phase3_prog.150.a.tt:0 "Unlocks all §GMantle Reclaimer V§! apex perks: Stage 5 awakening of the §HForerunner Ark§! and construction of the unique flagship §H'$EOE_mantles_approach_flagship$'§!."

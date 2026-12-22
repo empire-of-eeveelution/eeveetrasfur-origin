@@ -1,0 +1,14 @@
+# 衣钵临世号（归复者旗舰）帝国数量上限：严格限造 1 艘（1 × size_multiplier 100 = 100）
+EOE_mantles_approach_ships_limit = {
+	ship_types = {
+		EOE_mantles_approach_flagship
+	}
+	base = 100
+	max = 100
+	naval_cap_fraction = 0
+
+	show = {
+		is_scope_valid = yes
+		has_crisis_level = crisis_EOE_mantle_level_3
+	}
+}

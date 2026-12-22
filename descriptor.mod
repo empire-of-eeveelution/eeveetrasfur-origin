@@ -1,0 +1,10 @@
+version="3.7.*"
+tags={
+	"Events"
+	"Military"
+	"Gameplay"
+	"Species"
+}
+name="伊布同化者起源"
+supported_version="v4.6.*"
+remote_file_id="2965143547"

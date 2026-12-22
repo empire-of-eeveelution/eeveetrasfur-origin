@@ -1,0 +1,55 @@
+# ============================================================================
+# 先行者方舟专属工业铸造区划：硬光铸造熔炉区划
+# 仅在 pc_EOE_forerunner_ark（移动方舟殖民地）上可用，提供海量自动化硬光工程师与合金产线
+# ============================================================================
+
+district_EOE_ark_hardlight_foundry = {
+	base_buildtime = 360
+
+	zone_slots = {
+		slot_city_01
+	}
+
+	show_on_uncolonized = {
+		is_planet_class = pc_EOE_forerunner_ark
+	}
+
+	potential = {
+		is_planet_class = pc_EOE_forerunner_ark
+	}
+
+	allow = {
+		is_planet_class = pc_EOE_forerunner_ark
+	}
+
+	conversion_ratio = 1
+	convert_to = {
+		district_halo_ring_industrial
+		district_halo_ring_housing
+	}
+
+	resources = {
+		category = planet_districts_industrial
+		cost = {
+			alloys = 800
+			sr_EOE_hardlight = 50
+		}
+		produces = {
+			sr_EOE_hardlight = 20
+		}
+		upkeep = {
+			energy = 20
+		}
+	}
+
+	planet_modifier = {
+		planet_housing_add = 800
+		job_EOE_hardlight_engineer_add = 400
+		job_EOE_hardlight_engineer_automated_workforce_mult = 1.0
+		job_foundry_add = 200
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}

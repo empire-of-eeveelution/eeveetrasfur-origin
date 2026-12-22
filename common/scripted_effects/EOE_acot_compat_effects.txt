@@ -1,0 +1,116 @@
+# ============================================================================
+# 高级科研系统 × ACOT（Ancient Cache of Technologies）兼容层 · 效果
+# ============================================================================
+# 用途：在玩家完成「自行组建先驱者数据库」项目时补齐 ACOT 数据库前置与防错标志，
+#       并在 3 天后直接拉起 ACOT 原生「先驱者数据库安装程序」（初次启动事件）。
+# ============================================================================
+
+# 第一阶段（项目完成即时执行）：标记已获得先驱者数据库、关闭重复传闻事件链并授予先驱者数据库分析科技
+# Scope: country
+EOE_acquire_acot_databank_immediate = {
+	set_country_flag = hear_precursor_rumor
+	acquire_databank = yes
+	if = {
+		limit = {
+			NOT = { has_technology = tech_precursor_design }
+		}
+		give_technology = { tech = tech_precursor_design message = no }
+	}
+}
+
+# 第二阶段（项目完成 3 天后执行）：补齐数据库特殊国家/SOPHIA 物种与领袖/首都接入点地块/安全校验标志，并直接触发初次启动事件
+# Scope: country
+EOE_prepare_and_boot_acot_databank = {
+	EOE_acquire_acot_databank_immediate = yes
+
+	# 确保 SOPHIA 物种、数据库特殊国家与统治者存在并建立通讯（兼容跳过 acot_alpha_matter_events.2 的流程）
+	if = {
+		limit = {
+			NOT = { exists = event_target:acot_sophia_species }
+		}
+		create_species = {
+			name = SOPHIA
+			class = SOPHIA_MACHINE
+			portrait = sophia_body_01
+			traits = {
+				ideal_planet_class = pc_gaia
+				trait = random_traits
+			}
+			effect = {
+				save_global_event_target_as = acot_sophia_species
+			}
+		}
+	}
+	touch_precursor_databank_country = yes
+	if = {
+		limit = {
+			NOT = { exists = event_target:acot_sophia_ruler }
+		}
+		event_target:acot_precursor_databank_country = {
+			create_leader = {
+				class = scientist
+				species = event_target:acot_sophia_species
+				name = "SOPHIA-D"
+				skill = 10
+				immortal = yes
+			}
+			last_created_leader = {
+				save_global_event_target_as = acot_sophia_ruler
+			}
+			set_leader = last_created_leader
+		}
+	}
+	establish_communications_no_message = event_target:acot_precursor_databank_country
+
+	# acot_precursor_databank.1 触发器要求至少一颗殖民地拥有 d_acot_databank_archive 接入点地块
+	if = {
+		limit = {
+			NOT = {
+				any_owned_colony = {
+					has_deposit = d_acot_databank_archive
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = capital_scope
+				capital_scope = { is_colony = yes }
+			}
+			capital_scope = {
+				add_deposit = d_acot_databank_archive
+			}
+		}
+		else_if = {
+			limit = {
+				any_owned_colony = { always = yes }
+			}
+			random_owned_colony = {
+				add_deposit = d_acot_databank_archive
+			}
+		}
+	}
+
+	# 补齐失落帝国/策展人安全校验标志，防止初次启动安装程序随机掷出失控人格自毁分支导致接入点被删
+	set_country_flag = acot_databank_fe_update
+	set_country_flag = acot_databank_curator_update
+	remove_country_flag = acot_databank_diplomacy_engaged
+
+	# 若尚未接入 SOPHIA，则以数据库特殊国家作为 FROM 作用域直接拉起「先驱者数据库安装程序」（初次启动事件）
+	if = {
+		limit = {
+			NOT = { has_country_flag = acot_databank_sophia_agreed }
+		}
+		if = {
+			limit = { is_ai = no }
+			country_event = {
+				id = acot_precursor_databank.1
+				scopes = { from = event_target:acot_precursor_databank_country }
+			}
+		}
+		else = {
+			set_country_flag = acot_databank_sophia_agreed
+			set_country_flag = acot_sophia_encountered
+			acot_check_sophia_presence = yes
+		}
+	}
+}

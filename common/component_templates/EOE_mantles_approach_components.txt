@@ -1,0 +1,140 @@
+# ============================================================================
+# 衣钵临世号（归复者旗舰）专属核心组件
+# 仅装配于 EOE_mantles_approach_flagship，确保解锁万物衣钵第 5 阶后自动生成完整默认设计
+# ============================================================================
+
+utility_component_template = {
+	key = "EOE_MANTLE_FLAGSHIP_REACTOR"
+	size = small
+	icon = "GFX_EOE_forerunner_reactor"
+	icon_frame = 1
+	power = 24000
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 800
+		}
+	}
+	potential = {
+		is_ship_size = EOE_mantles_approach_flagship
+	}
+	component_set = "power_core"
+	ai_weight = { weight = 20 }
+}
+
+utility_component_template = {
+	key = "EOE_MANTLE_FLAGSHIP_THRUSTER"
+	size = small
+	icon = "GFX_ship_forerunner_thrusters"
+	icon_frame = 1
+	power = -300
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 400
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 1.00
+		ship_evasion_add = 10
+	}
+	potential = {
+		is_ship_size = EOE_mantles_approach_flagship
+	}
+	component_set = "thruster_components"
+	ai_weight = { weight = 20 }
+}
+
+utility_component_template = {
+	key = "EOE_MANTLE_FLAGSHIP_FTL"
+	size = small
+	icon = "GFX_EOE_forerunner_jump_drive"
+	icon_frame = 1
+	power = -150
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 400
+		}
+	}
+	ftl = yes
+	jumpdrive = yes
+	ship_modifier = {
+		ship_windup_mult = -0.80
+		ship_ftl_jumpdrive_range_mult = 1.00
+	}
+	potential = {
+		is_ship_size = EOE_mantles_approach_flagship
+	}
+	component_set = "ftl_components"
+	ai_weight = { weight = 20 }
+}
+
+utility_component_template = {
+	key = "EOE_MANTLE_FLAGSHIP_COMPUTER"
+	size = small
+	icon = "GFX_EOE_forerunner_computer_artillery"
+	icon_frame = 1
+	power = -100
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 300
+		}
+	}
+	ship_modifier = {
+		ship_engagement_range_mult = 0.60
+		ship_fire_rate_mult = 0.25
+		ship_tracking_add = 25
+		ship_accuracy_add = 15
+	}
+	ship_behavior = "artillery"
+	potential = {
+		is_ship_size = EOE_mantles_approach_flagship
+	}
+	component_set = "combat_computers"
+	ai_weight = { weight = 20 }
+}
+
+utility_component_template = {
+	key = "EOE_MANTLE_FLAGSHIP_AURA"
+	size = small
+	icon = "GFX_EOE_forerunner_mantle_aura"
+	icon_frame = 1
+	power = -200
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 500
+		}
+	}
+	potential = {
+		is_ship_size = EOE_mantles_approach_flagship
+	}
+	component_set = "ship_aura_components"
+	friendly_aura = {
+		name = "EOE_MANTLE_FLAGSHIP_AURA"
+		system_wide = yes
+		stack_info = {
+			id = EOE_mantle_flagship_aegis_aura
+			priority = 1
+		}
+		modifier = {
+			ship_shield_mult = 0.25
+			ship_fire_rate_mult = 0.15
+			ship_hull_regen_add_perc = 0.05
+			ship_shield_regen_add_perc = 0.05
+		}
+		graphics = {
+			area_effect = {
+				entity = "circle_area_entity"
+				dynamic_scale = yes
+			}
+			ship_effect = {
+				entity = "ship_aura_positive_entity"
+				dynamic_scale = no
+			}
+		}
+	}
+	ai_weight = { weight = 30 }
+}

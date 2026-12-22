@@ -1,0 +1,51 @@
+# ============================================================================
+# 高级科研系统 · 原版天灾对策修饰符
+# ============================================================================
+# 用途：为高级科研系统的「银河危机」项目提供对各类天灾的永久加伤。
+#
+# 修饰符名全部取自本体权威日志 modifiers.log，且与本体自己的用法保持一致：
+#   本体 00_ascension_perks.txt:110-125（银河守护者飞升天赋）
+#   本体 common/static_modifiers/13_static_modifiers_nemesis.txt:2-12（统一战线决议）
+# 两者都是「一个修饰符块里并列多个 damage_vs_country_type_*」，本条沿用同一范式。
+#
+# 天灾 → 国家类型 映射（已在本体源码中逐一核实）：
+#   虫群（Prethoryn Scourge）  -> swarm              （00_country_types.txt:1433）
+#   异次元（Unbidden）         -> extradimensional   （00_country_types.txt:1479，另有 _2/_3 两道传送门）
+#   合成人（Contingency）      -> ai_empire          （crisis_events_3.txt:1132 等，该类型带 end_game_crisis = yes）
+#   合成女王（Cetana）         -> synth_queen        （00_country_types.txt:1860）
+#   希图化身天灾（玩家化天灾） -> damage_vs_player_crisis_mult（判定见本体 scripted_trigger is_player_crisis）
+#
+# 数值取 +50%：与本体「银河守护者」飞升天赋同级，属于强力但一次性的投资。
+# 这些修饰符 Category 均为 Ships，挂到国家作用域后会作用于该国全部舰船。
+# ============================================================================
+
+# 对策 · 虫群
+EOE_adv_counter_swarm = {
+	damage_vs_country_type_swarm_mult = 0.5
+}
+
+# 对策 · 异次元（三道传送门共用一套加成，故三个修饰符并列）
+EOE_adv_counter_extradimensional = {
+	damage_vs_country_type_extradimensional_mult = 0.5
+	damage_vs_country_type_extradimensional_2_mult = 0.5
+	damage_vs_country_type_extradimensional_3_mult = 0.5
+}
+
+# 对策 · 合成人
+EOE_adv_counter_contingency = {
+	damage_vs_country_type_ai_empire_mult = 0.5
+}
+
+# 对策 · 合成女王（含觉醒态/风暴/运输队/前哨站等衍生类型，与本体的写法对齐）
+EOE_adv_counter_synth_queen = {
+	damage_vs_country_type_synth_queen_mult = 0.5
+	damage_vs_country_type_awakened_synth_queen_mult = 0.5
+	damage_vs_country_type_synth_queen_storm_mult = 0.5
+	damage_vs_country_type_synth_queen_convoys_mult = 0.5
+	damage_vs_country_type_synth_queen_outposts_mult = 0.5
+}
+
+# 对策 · 希图化身天灾（走上述四个飞升天赋之一的帝国）
+EOE_adv_counter_player_crisis = {
+	damage_vs_player_crisis_mult = 0.5
+}

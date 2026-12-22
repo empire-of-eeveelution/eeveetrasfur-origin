@@ -1,0 +1,554 @@
+namespace = EOE_bf_codex
+
+# ============================================================================
+# Phase 3 Wave B · W6「广谱基因胶质解析」基因图鉴核心与联动事件
+# - EOE_bf_codex.10：图鉴掌控修正刷新（供 B2/谍报 W4/巨像 W5/太空生物/吞并共用）
+# - EOE_bf_codex.20/.21/.22：击败太空生物与利维坦/守护者提取奇异基因样本
+# - EOE_bf_codex.25/.26：攻占敌方殖民地首次吸收新物种类别录入基因图鉴
+# ============================================================================
+
+# 1. 基因图鉴掌控同步刷新（封顶 20 层，防止数值爆炸）
+# Scope: Country
+country_event = {
+	id = EOE_bf_codex.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_country_flag = research_EOE_gene_plunder
+			has_country_flag = EOE_bio_flood_crisis_active
+		}
+		check_variable = {
+			which = EOE_gene_codex_samples
+			value >= 1
+		}
+	}
+
+	immediate = {
+		set_variable = {
+			which = EOE_gene_codex_stacks
+			value = EOE_gene_codex_samples
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = EOE_gene_codex_stacks
+					value > 20
+				}
+			}
+			set_variable = {
+				which = EOE_gene_codex_stacks
+				value = 20
+			}
+		}
+		if = {
+			limit = { has_modifier = EOE_bio_flood_gene_codex_mastery }
+			remove_modifier = EOE_bio_flood_gene_codex_mastery
+		}
+		add_modifier = {
+			modifier = EOE_bio_flood_gene_codex_mastery
+			days = -1
+			multiplier = EOE_gene_codex_stacks
+		}
+	}
+}
+
+# 2. 击败太空生物与利维坦/守护者提取奇异基因样本（挂接于 on_space_battle_won）
+# This/Root = Winner Country, From = Loser Country, FromFrom = Winner Fleet, FromFromFrom = Loser Fleet
+country_event = {
+	id = EOE_bf_codex.20
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_origin = origin_transfur_eevee
+		OR = {
+			has_country_flag = research_EOE_gene_plunder
+			has_country_flag = EOE_bio_flood_crisis_active
+		}
+		exists = from
+		NOT = { is_same_value = from }
+		from = {
+			OR = {
+				# 常规太空生物与深空体
+				is_country_type = tiyanki
+				is_country_type = tiyanki_garrison
+				is_country_type = amoeba
+				is_country_type = amoeba_borderless
+				is_country_type = amoeba_garrison
+				is_country_type = amoeba_faction
+				is_country_type = crystal
+				is_country_type = crystal_faction
+				is_country_type = cloud
+				is_country_type = drone
+				is_country_type = drone_faction
+				is_country_type = cutholoids
+				is_country_type = voidworms
+				is_country_type = voidworms_crisis
+				is_country_type = frenzied_voidworms
+				# 利维坦 / 星海守护者
+				is_country_type = guardian
+				is_country_type = guardian_dragon
+				is_country_type = guardian_toxic_god
+				is_country_type = guardian_stellarite
+				is_country_type = guardian_wraith
+				is_country_type = guardian_hiver
+				is_country_type = guardian_horror
+				is_country_type = guardian_fortress
+				is_country_type = guardian_dreadnought
+				is_country_type = guardian_sphere
+				is_country_type = guardian_scavenger_bot
+				is_country_type = guardian_elderly_tiyanki
+				is_country_type = guardian_hatchling
+				is_country_type = guardian_opus_sentinel
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				from = {
+					OR = {
+						is_country_type = guardian
+						is_country_type = guardian_dragon
+						is_country_type = guardian_toxic_god
+						is_country_type = guardian_stellarite
+						is_country_type = guardian_wraith
+						is_country_type = guardian_hiver
+						is_country_type = guardian_horror
+						is_country_type = guardian_fortress
+						is_country_type = guardian_dreadnought
+						is_country_type = guardian_sphere
+						is_country_type = guardian_scavenger_bot
+						is_country_type = guardian_elderly_tiyanki
+						is_country_type = guardian_hatchling
+						is_country_type = guardian_opus_sentinel
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { has_country_flag = EOE_codex_leviathan_cd } }
+				set_timed_country_flag = {
+					flag = EOE_codex_leviathan_cd
+					days = 30
+				}
+				change_variable = {
+					which = EOE_gene_codex_samples
+					value = 3
+				}
+				complete_crisis_objective = crisobj_EOE_breed_bio_fleet
+				EOE_add_fluid_predation_progress = { AMOUNT = 120 }
+				add_monthly_resource_mult = {
+					resource = society_research
+					value = 6
+					min = 500
+					max = 8000
+				}
+				country_event = { id = EOE_bf_codex.10 }
+				country_event = { id = EOE_bf_codex.22 }
+			}
+		}
+		else = {
+			if = {
+				limit = { NOT = { has_country_flag = EOE_codex_fauna_harvest_cd } }
+				set_timed_country_flag = {
+					flag = EOE_codex_fauna_harvest_cd
+					days = 180
+				}
+				change_variable = {
+					which = EOE_gene_codex_samples
+					value = 1
+				}
+				complete_crisis_objective = crisobj_EOE_breed_bio_fleet
+				EOE_add_fluid_predation_progress = { AMOUNT = 60 }
+				country_event = { id = EOE_bf_codex.10 }
+				country_event = { id = EOE_bf_codex.21 }
+			}
+		}
+	}
+}
+
+# 太空生物基因样本提取简报
+country_event = {
+	id = EOE_bf_codex.21
+	title = "EOE_bf_codex.21.name"
+	desc = "EOE_bf_codex.21.desc"
+	picture = GFX_evt_microscopic_life
+	show_sound = event_laboratory_sound
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_bf_codex.21.a"
+		custom_tooltip = "EOE_bf_codex.21.a.tt"
+	}
+}
+
+# 利维坦/星海守护者奇异基因样本提取简报
+country_event = {
+	id = EOE_bf_codex.22
+	title = "EOE_bf_codex.22.name"
+	desc = "EOE_bf_codex.22.desc"
+	picture = GFX_evt_space_dragon
+	show_sound = event_mystic_reveal
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_bf_codex.22.a"
+		custom_tooltip = "EOE_bf_codex.22.a.tt"
+	}
+}
+
+# 3. 攻占殖民地物种类别首次同化入库联动（挂接于 on_colony_conquer）
+# This/Root = Colony (Carrier), From = New Owner (Country), FromFrom = Former Owner (Country)
+carrier_event = {
+	id = EOE_bf_codex.25
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = from
+		from = {
+			has_origin = origin_transfur_eevee
+			OR = {
+				has_country_flag = research_EOE_gene_plunder
+				has_country_flag = EOE_bio_flood_crisis_active
+			}
+		}
+		OR = {
+			NOT = { exists = fromfrom }
+			fromfrom = { NOT = { is_same_value = root.from } }
+		}
+		any_owned_pop_group = {
+			species = {
+				is_organic_species = yes
+			}
+		}
+	}
+
+	immediate = {
+		from.owner_main_species = {
+			save_event_target_as = EOE_codex_owner_species
+		}
+
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_HUM } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = HUM
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_HUM
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_MAM } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = MAM
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_MAM
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_REP } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = REP
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_REP
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_AVI } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = AVI
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_AVI
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_ART } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = ART
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_ART
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_MOL } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = MOL
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_MOL
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_FUN } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = FUN
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_FUN
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_PLANT } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = PLANT
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_PLANT
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_LITHOID } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = LITHOID
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_LITHOID
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_NECROID } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = NECROID
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_NECROID
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_AQUATIC } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = AQUATIC
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_AQUATIC
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_TOX } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = TOX
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_TOX
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_INF } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = INF
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_INF
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_WILDERNESS } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = WILDERNESS
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_WILDERNESS
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_PSIONIC } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = PSIONIC
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_PSIONIC
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_CYBERNETIC } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = CYBERNETIC
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_CYBERNETIC
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+		if = {
+			limit = {
+				from = { NOT = { has_country_flag = EOE_codex_class_MINDWARDEN } }
+				any_owned_pop_group = {
+					species = {
+						is_organic_species = yes
+						is_species_class = MINDWARDEN
+						NOT = { is_same_species = event_target:EOE_codex_owner_species }
+					}
+				}
+			}
+			from = {
+				set_country_flag = EOE_codex_class_MINDWARDEN
+				change_variable = { which = EOE_gene_codex_samples value = 1 }
+				set_country_flag = EOE_codex_new_class_found_tmp
+			}
+		}
+
+		if = {
+			limit = {
+				from = { has_country_flag = EOE_codex_new_class_found_tmp }
+			}
+			from = {
+				remove_country_flag = EOE_codex_new_class_found_tmp
+				EOE_add_fluid_predation_progress = { AMOUNT = 40 }
+				country_event = { id = EOE_bf_codex.10 }
+				country_event = { id = EOE_bf_codex.26 }
+			}
+		}
+	}
+}
+
+# 新物种类别基因谱系录入简报
+# Scope: Root = Country, From = Conquered Colony
+country_event = {
+	id = EOE_bf_codex.26
+	title = "EOE_bf_codex.26.name"
+	desc = "EOE_bf_codex.26.desc"
+	picture = GFX_evt_genetic_modification
+	show_sound = event_laboratory_sound
+	location = from
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_bf_codex.26.a"
+		custom_tooltip = "EOE_bf_codex.26.a.tt"
+	}
+}

@@ -1,0 +1,32 @@
+# 激进·生物洪流线 B1：流态渗入先锋（低附带破坏、食物量产、击杀敌方有机陆军时概率现场同化增殖）
+EOE_fluid_infiltrator_army = {
+	defensive = no
+	damage = 4.50
+	health = 6.50
+	morale = 8.00
+	morale_damage = 5.00
+	collateral_damage = 0.20
+	war_exhaustion = 0.25
+	time = 75
+	icon = GFX_army_type_xenomorph
+	has_species = yes
+
+	resources = {
+		category = armies
+		cost = {
+			food = 250
+			alloys = 50
+		}
+		upkeep = {
+			food = 1.5
+			energy = 1.0
+		}
+	}
+
+	prerequisites = { "tech_EOE_fluid_warfare" }
+
+	potential_country = {
+		has_origin = origin_transfur_eevee
+		has_country_flag = EOE_transfur_path_radical
+	}
+}

@@ -1,0 +1,18 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_EOE_strike_craft_mew"
+		textureFile = "gfx/interface/icons/ship_parts/EOE_strike_craft_mew.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_strike_craft_latias"
+		textureFile = "gfx/interface/icons/ship_parts/EOE_strike_craft_latias.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_strike_craft_reshiram"
+		textureFile = "gfx/interface/icons/ship_parts/EOE_strike_craft_reshiram.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_strike_craft_minior"
+		textureFile = "gfx/interface/icons/ship_parts/EOE_strike_craft_minior.dds"
+	}
+}

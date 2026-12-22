@@ -1,0 +1,77 @@
+# 液化同化扩展 · Phase 1 专属星球建筑
+# 新生重塑诊所（核子生物工程项目 A2「液化重塑庇护所」解锁）
+building_EOE_liquefaction_clinic = {
+	base_buildtime = 360
+	can_build = yes
+	can_demolish = yes
+	planet_limit = 1
+	category = amenity
+
+	building_sets = {
+		government
+		urban
+		medical
+	}
+
+	potential = {
+		exists = owner
+		owner = {
+			has_origin = origin_transfur_eevee
+			has_country_flag = research_EOE_liquefaction_clinic
+		}
+	}
+
+	allow = {
+		exists = owner
+		NOR = {
+			has_modifier = slave_colony
+			has_modifier = penal_colony
+		}
+		NOT = { has_building = building_low_tech_capital }
+	}
+
+	destroy_trigger = {
+		exists = owner
+		owner = {
+			NOT = { has_origin = origin_transfur_eevee }
+		}
+	}
+
+	inline_script = {
+		script = jobs/healthcare_add
+		AMOUNT = @building_static_jobs
+	}
+
+	planet_modifier = {
+		pop_environment_tolerance = 0.05
+		logistic_growth_mult = 0.15
+		planet_amenities_add = 500
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_policy_flag = EOE_assimilation_neural_anchored
+			}
+		}
+		pop_happiness = 0.05
+		planet_jobs_unity_produces_mult = 0.10
+		planet_jobs_society_research_produces_mult = 0.10
+	}
+
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = 500
+		}
+		produces = {
+			unity = 8
+			society_research = 8
+		}
+		upkeep = {
+			energy = 4
+			food = 2
+		}
+	}
+}

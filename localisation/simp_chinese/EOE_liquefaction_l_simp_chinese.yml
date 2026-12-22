@@ -1,0 +1,208 @@
+﻿l_simp_chinese:
+ # 种族与领袖特质
+ trait_transfur_eevee_effect_tt:0 "§E流态应急重组：§!拥有该特质的在职伊布领袖在濒临死亡时，可消耗少量 £food£ 食物（若库存不足则紧急耗能）触发一次液化逃生与身躯重塑，免于死亡并获得特质 §Y$leader_trait_EOE_liquefied_reborn$§!（每名领袖限触发一次，不影响核子的独立重启机制）。"
+ leader_trait_EOE_liquefied_reborn:0 "流态重塑者"
+ leader_trait_EOE_liquefied_reborn_desc:0 "这位领袖曾在生死一线间将全身彻底液化并重新凝聚成形。这次惊险的相变重塑强化了其胶质细胞的再生韧性，但已无法再次承受同等级别的致命解离。"
+
+ # 政策：胶质相态调控
+ policy_EOE_gel_phase_policy:0 "胶质相态调控"
+ policy_EOE_gel_phase_policy_desc:0 "统一调控全帝国伊布公民日常维持的生物胶质相态：在精细科研的稳固凝聚态、压缩空间与高效劳作的半流体工态，以及抵御轨道打击的战时液化戒备之间权衡取舍。"
+ EOE_gel_phase_solid:0 "稳固凝形态"
+ EOE_gel_phase_solid_name:0 "胶质相态：稳固凝形态"
+ EOE_gel_phase_solid_desc:0 "维持最稳定的实体躯干与精细神经传导结构，最大限度提升精密科研效率与社会凝聚力。"
+ EOE_gel_phase_semi_fluid:0 "半流体工态"
+ EOE_gel_phase_semi_fluid_name:0 "胶质相态：半流体工态"
+ EOE_gel_phase_semi_fluid_desc:0 "鼓励公民在生产与居住中保持半流态可塑性，既能大幅压缩住房占用，又能渗透进机械与工程管线缝隙以加快基建与基础生产。"
+ EOE_gel_phase_liquid_alert:0 "战时液化戒备"
+ EOE_gel_phase_liquid_alert_name:0 "胶质相态：战时液化戒备"
+ EOE_gel_phase_liquid_alert_desc:0 "全社会进入高流态应急战备状态：遭遇轨道轰炸或地面入侵时迅速液化潜入地下掩体并重组反击，大幅降低轰炸伤害并强化防卫驻军，但会拖累精细专家产出。"
+
+ # 政策：同化神经协议
+ policy_EOE_assimilation_neural_policy:0 "同化神经协议"
+ policy_EOE_assimilation_neural_policy_desc:0 "规定在液化同化其他智慧生命个体时所采用的神经重构标准——决定我们是任由先祖遗留的「EK 级意识重置」抹去记忆，还是借助先行者神经网络科技完好锚定其人格与学识。"
+ EOE_assimilation_neural_raw:0 "原始流态同化"
+ EOE_assimilation_neural_raw_name:0 "同化神经协议：原始流态同化"
+ EOE_assimilation_neural_raw_desc:0 "沿用十万年前未经修正的原始胶质同化流程：快速完成形体转化，但伴随剧烈的「EK 级意识重置」。被同化者虽会迅速归附主流思潮并维持稳定，却因记忆与知识散失而略微拖累整体科研，并令星海各国心存戒备。"
+ EOE_assimilation_neural_anchored:0 "无损记忆锚定"
+ EOE_assimilation_neural_anchored_name:0 "同化神经协议：无损记忆锚定"
+ EOE_assimilation_neural_anchored_desc:0 "在液化重组前利用先行者神经扫描仪备份目标的完整记忆与人格图谱，转化完成后无损回写。\n• 彻底消除「EK 级意识重置」缺陷，大幅改善对外信任与外交权重。\n• 激活 §Y$building_EOE_liquefaction_clinic$§! 的年度自愿同化潮与额外科研/凝聚力加成，并有机会触发 §G前世记忆回响§! 折算 §B高级科研点§!。"
+ EOE_assimilation_neural_radical_locked_tt:0 "§R已踏上激进生物洪流路线，无法启用温和向的「无损记忆锚定」协议！§!"
+
+ # 星球建筑：新生重塑诊所
+ building_EOE_liquefaction_clinic:0 "新生重塑诊所"
+ building_EOE_liquefaction_clinic_desc:0 "结合无损神经锚定与温控液化腔室的高阶庇护医疗中心，对外提供根治遗传绝症、逆转衰老与重获新生的自愿液化重塑方案。\n\n§E年度联动效果：§!当帝国启用政策 §Y$EOE_assimilation_neural_anchored$§! 且与外界保持移民条约或开放难民接收时，每年将吸引一批自愿前来重塑的外星个体转化为我方伊布人口，且每座激活诊所（受帝国诊所折算上限约束）都将持续为核子高级科研系统折算 §B高级研究点§! 与 £society_research£ 社会学研究。"
+
+ # 静态修正
+ EOE_memory_echo_inspiration:0 "前世记忆回响：跨文明启迪"
+ EOE_memory_echo_inspiration_desc:0 "经无损记忆锚定保存下来的异星学者记忆碎片，为我国科研界带来了意想不到的跨学科突破。"
+ EOE_memory_echo_harmony:0 "前世记忆回响：星海共鸣"
+ EOE_memory_echo_harmony_desc:0 "新生伊布们珍藏的多元星海文化记忆在全社会流传开来，令整个文明在衣钵守护的理想下更加团结愉悦。"
+
+ # 核子高级科研系统：项目 A1（神经记忆锚定协议）
+ EOE_leader.10.memory_anchoring:0 "§G研发「神经记忆锚定协议」§!"
+ EOE_leader.10.memory_anchoring.require:0 "消耗 §Y600§! 高级研究点，研发耗时 §Y360天§!。\n完成后解锁帝国政策选项 §Y$EOE_assimilation_neural_anchored$§!，彻底修复先祖遗留的「EK 级意识重置」缺陷，并开启 §G前世记忆回响§! 事件。"
+ EOE_leader.10.memory_anchoring.response:0 "母亲埃琳娜当年能够带着神经网络学识苏醒，其实本身就是一个概率极低的奇迹……但现在我们手握完整的先行者神经扫描蓝图！只要给我一点时间，我就能把「先备份、后液化、再回写」的无损记忆锚定流程标准化。"
+ EOE_leader.10.memory_anchoring_busy:0 "§Y研究中§! 神经记忆锚定协议"
+ EOE_leader.10.memory_anchoring_done:0 "§G✓ 已完成§! 神经记忆锚定协议"
+ EOE_adv_task_memory_anchoring:0 "§Y进行中——「神经记忆锚定协议」神经图谱无损回写§!"
+ EOE_leader.27.name:0 "神经记忆锚定协议：研发完成"
+ EOE_leader.27.desc:0 "好消息，首长！十万年前连先行者先祖都未能赶在病毒降临前攻克的难题，今天终于由我们画上了句号。\n\n借助母亲留下的神经网络算法，我们成功实现了液化同化全过程的实时意识锚定：接受重塑的个体将不再遭受「EK 级意识重置」，而是带着完整的记忆、情感与毕生学识迎来新生。您现在可以在帝国政策界面切换至「无损记忆锚定」协议。"
+ EOE_leader.27.a:0 "§G这正是埃琳娜博士所期盼的未来。§!"
+ EOE_leader.27.tooltip:0 "解锁帝国政策选项 §Y$EOE_assimilation_neural_anchored$§!，并解锁核子生物工程后续项目 §Y$EOE_leader.10.liquefaction_clinic$§!。"
+
+ # 核子高级科研系统：项目 A2（液化重塑庇护所）
+ EOE_leader.10.liquefaction_clinic:0 "§G构建「液化重塑庇护所」§!"
+ EOE_leader.10.liquefaction_clinic.require:0 "需要先完成 §Y神经记忆锚定协议§!；消耗 §Y800§! 高级研究点，研发耗时 §Y480天§!。\n完成后解锁专属星球建筑 §Y$building_EOE_liquefaction_clinic$§!，支持和平吸引外星难民与移民自愿同化并持续折算 §B高级研究点§!。"
+ EOE_leader.10.liquefaction_clinic.prereq:0 "§R需要先完成生物工程项目「神经记忆锚定协议」。§!"
+ EOE_leader.10.liquefaction_clinic.response:0 "既然我们已经能做到不损失丝毫记忆的温和重塑，那液化能力就不再只是一种生存本能，而是足以治愈绝症与衰老的医学奇迹！我将设计一套标准化的「新生重塑诊所」设施，让全星海寻求庇护的生命都能自愿拥抱新生。"
+ EOE_leader.10.liquefaction_clinic_busy:0 "§Y研究中§! 液化重塑庇护所"
+ EOE_leader.10.liquefaction_clinic_done:0 "§G✓ 已完成§! 液化重塑庇护所"
+ EOE_adv_task_liquefaction_clinic:0 "§Y进行中——「液化重塑庇护所」临床设施标准化§!"
+ EOE_leader.28.name:0 "液化重塑庇护所：设计定型"
+ EOE_leader.28.desc:0 "标准化的「新生重塑诊所」蓝图已全面下发至各殖民地建设部门。\n\n只要我们在帝国政策中保持启用「无损记忆锚定」协议，并与外界维持移民条约或开放难民通道，星海中饱受绝症、辐射或战乱折磨的有机生命便会慕名而来，在安全温和的液化重塑中成为我们的新同胞——同时他们留存的珍贵经验也将源源不断地为我的高级科研系统注入灵感。"
+ EOE_leader.28.a:0 "§G张开怀抱，迎接新生。§!"
+ EOE_leader.28.tooltip:0 "解锁专属星球建筑 §Y$building_EOE_liquefaction_clinic$§!（每颗殖民地限建一座）。"
+
+ # 运行时事件：领袖流态应急重组
+ EOE_liquefaction.2.name:0 "流态应急重组：[event_target:EOE_liquefy_reborn_leader.GetName]"
+ EOE_liquefaction.2.desc:0 "在千钧一发的致命危机降临之际，我方领袖 §H[event_target:EOE_liquefy_reborn_leader.GetName]§! 本能地触发了源自先行者基因工程的终极保命机制——将全身瞬间彻底液化，从绝境缝隙中成功脱离并在支援舱内重新凝聚成形！\n\n虽然此次极限相变令其细胞暂时耗尽了再次重构的冗余潜力，但这位经验丰富的领袖奇迹般地幸存了下来，并立刻重返岗位。"
+ EOE_liquefaction.2.a:0 "万幸，流态之躯再次救了我们一命！"
+ EOE_liquefaction.2.a.tt:0 "§H[event_target:EOE_liquefy_reborn_leader.GetName]§! 已免于死亡并原地复职，获得永久特质 §Y$leader_trait_EOE_liquefied_reborn$§!。"
+
+ # 运行时事件：诊所首批自愿同化潮
+ EOE_liquefaction.11.name:0 "新生重塑诊所：首批星海求医者抵达"
+ EOE_liquefaction.11.desc:0 "随着「无损记忆锚定」的声誉传遍周边星域，第一批来自星海各处的自愿申请者已抵达 §Y[event_target:EOE_clinic_first_planet.GetName]§! 的新生重塑诊所。他们中有罹患不治遗传病的学者，也有逃离母星灾厄的流亡者。\n\n在温和的神经锚定与胶质重塑完成后，他们惊喜地发现自己不仅摆脱了病痛，还完好保留了关于故乡与学术的全部记忆。核子的数据库也同步归档了一批极具价值的异星科研心得。"
+ EOE_liquefaction.11.a:0 "这才是守护万物应有的模样。"
+ EOE_liquefaction.11.a.tt:0 "此后只要维持 §Y$EOE_assimilation_neural_anchored$§! 协议与对外移民/难民通道，激活的 §Y$building_EOE_liquefaction_clinic$§! 将每年自动吸纳自愿同化者并为核子系统折算 §B高级研究点§!（静默运行，不再重复弹窗）。"
+
+ # 运行时事件：前世记忆回响
+ EOE_liquefaction.21.name:0 "前世记忆回响"
+ EOE_liquefaction.21.desc:0 "近日，几位经由无损记忆锚定完成液化重塑的新生伊布公民，在与我方学者交流时意外拼接出了一段极为珍贵的异星文明记忆碎片——那里面蕴含着独特的数理思维、生态艺术与跨越星海的历史见证，宛如当年埃琳娜博士苏醒时的回响。\n\n我们应当如何善用这份跨越物种界限的记忆遗产？"
+ EOE_liquefaction.21.a:0 "直接导入核子的高级科研归档库"
+ EOE_liquefaction.21.a.tt:0 "获得一批 §B高级研究点§!。"
+ EOE_liquefaction.21.b:0 "组织跨学科研讨，激发全国科研灵感"
+ EOE_liquefaction.21.c:0 "在全帝国公开传扬，深化星海文化共鸣"
+
+ # ============================================================================
+ # Phase 2：中后期互斥路线抉择、温和线 A3（虚境隔绝胶质膜）、激进线 B1（流态渗透作战学说）
+ # ============================================================================
+
+ # 激进路线专属政策选项
+ EOE_assimilation_neural_flood:0 "洪流狂潮同化"
+ EOE_assimilation_neural_flood_name:0 "同化神经协议：洪流狂潮同化"
+ EOE_assimilation_neural_flood_desc:0 "彻底抛弃温情与克制，把液化同化还原为最高效的生物战争兵器：以压倒性的胶质共振强化前线陆军战力、大幅压低附带建筑破坏并以高压手段稳固新占殖民地，但星海各国将视我方为不可饶恕的同化洪流。"
+
+ # 稀有科技
+ tech_EOE_shroud_insulation:0 "虚境隔绝胶质膜"
+ tech_EOE_shroud_insulation_desc:0 "深度逆向先行者造出液化伊布以隔绝虚境病毒的原始基因设计，构筑出可屏蔽异次元侵蚀与灵能渗透的生物胶质防线。"
+ tech_EOE_fluid_warfare:0 "流态渗透作战学说"
+ tech_EOE_fluid_warfare_desc:0 "将液化躯体半分钟接触同化与无孔不入的流体穿透力系统化编入陆军与轨道打击序列，使每一场针对有机生命的战役都化作自我增殖的同化浪潮。"
+
+ # A 槽舰船辅助组件
+ EOE_SHROUD_INSULATION_MEMBRANE:0 "虚境隔绝胶质膜"
+ EOE_SHROUD_INSULATION_MEMBRANE_DESC:0 "覆盖于舰体夹层的活性液化胶质绝缘膜，能够阻断来自虚境与异次元的高能穿透打击（提供高额护盾硬化），并持续再生船体与护盾结构。"
+
+ # 静态修正
+ EOE_shroud_insulation_doctrine:0 "虚境隔绝胶质防线"
+ EOE_shroud_insulation_doctrine_desc:0 "源自先行者抗虚境病毒工程的终极生物绝缘体系，大幅强化对异次元入侵者的火力、减轻宇宙风暴破坏并振奋全军士气，同时可抵消一半「灵能抽取器」的宜居度上限惩罚，并解锁可自由开关的帝国政策「虚境光环抑制协议」。"
+ EOE_fluid_purification_regen:0 "流态生态再生"
+ EOE_fluid_purification_regen_desc:0 "液化胶质工程队已覆盖并净化了本星球的受损地貌与污染源，生态系统正在高速复苏。"
+
+ # 星球决议：流态净化覆盖
+ decision_EOE_fluid_purification:0 "流态净化覆盖"
+ decision_EOE_fluid_purification_desc:0 "调遣特化液化胶质工程队覆盖整颗星球表面，吸收残余辐射与灵能污染、迅速修补基础设施创伤；当启用「虚境光环抑制协议」时，还将净化驱散所在恒星系的外来虚境光环。"
+ decision_EOE_fluid_purification_active_tt:0 "§R该星球当前已处于「流态生态再生」状态。§!"
+ decision_EOE_fluid_purification_effects_tt:0 "• 立即清除本星球全部星球荒废度。\n• 若政策 §Y$EOE_shroud_suppression_enabled$§! 已启用且所在恒星系存在§Y外来虚境光环§!，立即将其彻底净化驱散（对终末循环光环改为大幅削减其强度）。\n• 获得持续性的星球修正 §G$EOE_fluid_purification_regen$§!，全面提升宜居度、人口增长与稳定度并减轻风暴破坏。"
+
+ # 星港建筑：虚境胶质抑光阵列
+ sm_EOE_shroud_insulation_dampener:0 "虚境胶质抑光阵列"
+ sm_EOE_shroud_insulation_dampener_desc:0 "无需消耗稀缺泽洛、以活性生物胶质构筑的星系级虚境光环抑制设施。在政策「虚境光环抑制协议」开启时，赋予本星系极高的虚境光环阻抗并持续中和周边星系的外来虚境光环。"
+ sm_EOE_shroud_insulation_dampener_effect_tt:0 "§E虚境光环主动抑制（需开启政策「虚境光环抑制协议」）：§!赋予本星系极高的虚境光环阻抗，每月持续削弱本星系及邻接己方星系内的§Y外来虚境光环§!强度，并直接驱散已被压制至最低阶的非终末外来光环。"
+
+ # 政策：虚境光环抑制协议
+ policy_EOE_shroud_suppression_policy:0 "虚境光环抑制协议"
+ policy_EOE_shroud_suppression_policy_desc:0 "控制是否开启基于液化胶质绝缘基因的全境虚境光环抑制体系。走灵能飞升路线的帝国可随时关闭本协议以避免与自身灵能体系冲突。"
+ EOE_shroud_suppression_enabled:0 "启用虚境光环抑制"
+ EOE_shroud_suppression_enabled_name:0 "虚境光环抑制协议：启用"
+ EOE_shroud_suppression_enabled_desc:0 "全面启动胶质虚境绝缘与主动光环压制体系：\n• 激活全境虚境光环阻抗、每月外来光环压制（诊所星系享有额外压制）、§Y$sm_EOE_shroud_insulation_dampener$§! 与决议驱散效果。\n• §G灵督飞地好感联动§!：每月持续增加灵督飞地信任度；§R虚境导师飞地排斥§!：每月持续降低虚境导师飞地信任度。\n• §E提前购入虚境封印§!：若我方§Y未走灵能飞升§!，无需等待遭遇虚境光环，即可提前在灵督飞地外交界面购买§Y虚境封印§!前置科技（§Y$tech_psionic_suppression$§!）洞察。"
+ EOE_shroud_suppression_disabled:0 "关闭虚境光环抑制"
+ EOE_shroud_suppression_disabled_name:0 "虚境光环抑制协议：关闭"
+ EOE_shroud_suppression_disabled_desc:0 "暂停全境虚境光环阻抗、月度光环压制、星港抑光阵列与飞地信任度增减，同时保留对异次元入侵者与宇宙风暴的基础防护，完全兼容灵能飞升路线。"
+
+ # 激进线专属陆军：流态渗入先锋
+ EOE_fluid_infiltrator_army:0 "流态渗入先锋"
+ EOE_fluid_infiltrator_army_plural:0 "流态渗入先锋"
+ EOE_fluid_infiltrator_army_desc:0 "专精液化渗透作战的特化生物突击部队，能够化作流态钻过堡垒通风口与装甲接缝，几乎不损毁地表设施。\n\n§E战地同化增殖：§!在地面战斗中每当该部队参与击杀敌方§Y有机陆军§!时，有相当概率当场将溃散敌军同化为新的流态渗入先锋投入战局（对机械与构装体无效）。"
+ NAME_EOE_fluid_infiltrator_army:0 "流态渗入先锋"
+
+ # 激进线专属轨道轰炸姿态：气溶胶同化播撒
+ bombardment_EOE_transfur_aerosol:0 "气溶胶同化播撒"
+ bombardment_EOE_transfur_aerosol_desc:0 "$bombardment_EOE_transfur_aerosol$将从轨道向敌方行星持续喷洒高活性微液化同化气溶胶。\n—对§Y陆军§!造成§R高额§!伤害\n—对§Y行星建筑§!仅造成§G极低§!附带破坏\n—持续播撒期间定期将目标星球上的一批敌方§Y有机人口§!就地转化为我方伊布人口\n—随着播撒持续推进，定期在地表渗透生成新的流态渗入先锋内应部队参与夺星"
+
+ # 中后期互斥路线抉择事件
+ EOE_liquefaction.30.name:0 "流态之路的抉择：衣钵抑或洪流"
+ EOE_liquefaction.30.desc:0 "随着十万年前的真相大白于天下，整个伊布文明陷入了一场史无前例的哲学与战略激辩。\n\n当年先行者在绝望中赋予我们“液化与同化”之躯，原本是为了逃离那场吞噬虚境的致命瘟疫。如今我们已经击溃了宣教士，掌握了先祖的神经网络与生物工程遗产，摆在我们面前的只剩下两条截然相反、永无回头路的未来：\n\n一派主张承接埃琳娜博士的遗志与先行者真正的§G「衣钵」§!——以无损记忆与生物绝缘科技守护星海众生，将液化之躯锻造成抵御虚境灾厄的温柔壁垒；\n\n另一派则高呼宣教士曾恐惧的那股原初力量——彻底释放工程生物被封印的掠食本能，化作席卷银河、无孔不入的§R「生物洪流」§!，将一切傲慢的有机文明彻底同化归流。\n\n§Y这一决定将永久重塑我们文明的生物工程方向与意识形态命运。§!"
+ EOE_liquefaction.30.a:0 "§G承继衣钵——以液化之躯守护万物§!"
+ EOE_liquefaction.30.a.tt:0 "§G锁定温和·衣钵救赎路线（不可逆）：§!\n• 永久保留在意识形态系统中采纳 §Y$tenet_EOE_mantle_of_responsibility$§! 信条的资格；随着衣钵信条阶位提升，各国对「伊布同化者」的外交惩罚将逐步减轻并在后续终极节点彻底化解。\n• 继续享有 §Y$EOE_assimilation_neural_anchored$§! 与诊所生态，并在核子「生物工程」分页解锁专属项目 §G虚境隔绝胶质膜§!。\n• 将无法研发激进生物洪流路线的战地增殖陆军、气溶胶轰炸与后续终局兵器。"
+ EOE_liquefaction.30.b:0 "§R释放洪流——让整个银河融入我们的流态之海§!"
+ EOE_liquefaction.30.b.tt:0 "§R锁定激进·生物洪流路线（不可逆）：§!\n• §R永久失去在意识形态系统中选择「衣钵」信条的资格！§!\n• 禁用温和政策 §Y$EOE_assimilation_neural_anchored$§!，立即切换为激进政策 §R$EOE_assimilation_neural_flood$§!。\n• 在核子「生物工程」分页解锁专属项目 §R流态渗透作战学说§!。\n• §H专属灾飞前奏：§!完成「流态渗透作战学说」后，将获得开启本起源专属§R「生物洪流」玩家天灾路线§!的前置资格（需保持独立、未选择其他灾飞且非星海监管人/皇帝）。"
+ EOE_liquefaction.30.b.mantle_conflict_tt:0 "§R我方已在意识形态系统中采纳了「衣钵」信条，与激进生物洪流路线互斥，无法选择此路线！§!"
+
+ # 分歧点路线选择后的野望入口指引事件（纯说明性文本）
+ EOE_liquefaction.31.name:0 "归复指引：迈向「万物衣钵」星海野望"
+ EOE_liquefaction.31.desc:0 "我们已坚定选择了§G温和·衣钵救赎路线§!。核子已为您整理出正式踏入本起源专属星海野望路线§G「$ap_EOE_mantle_reclaimer$」§!的全部前置步骤：\n\n§H【如何进入「万物衣钵」星海野望】§!\n• §G步骤一（核子高级科研）：§!在核子的§Y「生物工程」§!分页中，先完成§Y「神经记忆锚定协议」§!，随后解锁并完成温和线专属研究§G「虚境隔绝胶质膜」§!。\n• §G步骤二（意识形态信条）：§!在意识形态界面采纳并保持激活§G「$tenet_EOE_mantle_of_responsibility$」§!信条。\n• §G步骤三（外交与路线资格）：§!保持帝国独立自主（非他国附庸），且尚未踏入任何其他玩家天灾或星海野望路线。\n• §G步骤四（飞升天赋解锁）：§!满足上述全部条件后，在传统与飞升界面点选专属飞升天赋§G「$ap_EOE_mantle_reclaimer$」§!，即可正式开启「万物衣钵」星海野望面板。\n\n§E提示：§!开启「万物衣钵」野望将逐步解锁先行者硬光舰队、共鸣基因编织、盾世界、不朽移动殖民地「先行者方舟」与终极旗舰「衣钵临世号」。野望启动瞬间将记录全银河的外交立场：友好文明会愈发拥护我们，而不友好列强与除机械失落外的原版失落帝国将在终局掀起无法和谈的全面战争，请提前做好外交与军备布局。"
+ EOE_liquefaction.31.a:0 "§G明了，即刻为重启万物衣钵做好准备。§!"
+ EOE_liquefaction.31.a.tt:0 "完成核子生物工程研究§G「虚境隔绝胶质膜」§!并保持激活§G「$tenet_EOE_mantle_of_responsibility$」§!信条后，即可在飞升界面选择§G「$ap_EOE_mantle_reclaimer$」§!开启星海野望。"
+
+ EOE_liquefaction.32.name:0 "洪流指引：迈向「生物洪流」玩家天灾"
+ EOE_liquefaction.32.desc:0 "我们已彻底解开封印，踏上§R激进·生物洪流路线§!。核子已为您整理出正式开启本起源专属玩家天灾路线§R「$ap_EOE_bio_flood$」§!的全部前置步骤：\n\n§H【如何进入「生物洪流」玩家天灾】§!\n• §R步骤一（核子高级科研）：§!在核子的§Y「生物工程」§!分页中，完成激进线专属研究§R「流态渗透作战学说」§!（此后亦可继续研发「广谱基因胶质解析」构筑基因图鉴体系）。\n• §R步骤二（独立与身份要求）：§!保持帝国独立自主（非他国附庸），且不得担任§Y星海监管人§!或§Y星海皇帝§!。\n• §R步骤三（路线互斥）：§!尚未踏入任何其他玩家天灾或星海野望路线。\n• §R步骤四（飞升天赋解锁）：§!满足上述全部条件后，在传统与飞升界面点选专属飞升天赋§R「$ap_EOE_bio_flood$」§!，即可正式开启「生物洪流」天灾面板。\n\n§E提示：§!开启「生物洪流」后将逐步解锁无痕液态谍报、循环进化局势「流态基因吞噬」、生态同化雾弹巨像以及终局巨构「泛银河胶质播撒阵列」。步入终末阶段时我方将被驱逐出星海共同体并面对全银河的全面战争遏制，请提前积蓄舰队与生物战备。"
+ EOE_liquefaction.32.a:0 "§R明了，即刻筹备席卷星海的流态狂潮。§!"
+ EOE_liquefaction.32.a.tt:0 "完成核子生物工程研究§R「流态渗透作战学说」§!后，即可在飞升界面选择§R「$ap_EOE_bio_flood$」§!开启专属玩家天灾路线。"
+
+ # 核子高级科研系统：温和线 A3（虚境隔绝胶质膜）
+ EOE_leader.10.shroud_insulation:0 "§G研发「虚境隔绝胶质膜」§!"
+ EOE_leader.10.shroud_insulation.require:0 "温和·衣钵路线专属；需先完成 §Y神经记忆锚定协议§!；消耗 §Y1000§! 高级研究点，耗时 §Y540天§!。\n完成后获得永久帝国修正 §G$EOE_shroud_insulation_doctrine$§!、解锁可自由开关的政策 §Y$policy_EOE_shroud_suppression_policy$§!（开启时压制外来虚境光环、提升灵督信任/降低虚境导师信任，且非灵飞可提前向灵督购买虚境封印科技）、星港建筑 §Y$sm_EOE_shroud_insulation_dampener$§!、舰船A槽组件 §Y$EOE_SHROUD_INSULATION_MEMBRANE$§! 与星球决议 §Y$decision_EOE_fluid_purification$§!。"
+ EOE_leader.10.shroud_insulation.prereq:0 "§R需要先完成生物工程项目「神经记忆锚定协议」。§!"
+ EOE_leader.10.shroud_insulation.response:0 "既然我们决定真正扛起先祖的衣钵，就必须直面当年逼死先行者的终极威胁——虚境侵蚀！我会从我们的液化胶质基因里提取出最核心的虚境绝缘序列，并为您设计一套可随时在政策界面启闭的抑光协议。"
+ EOE_leader.10.shroud_insulation_busy:0 "§Y研究中§! 虚境隔绝胶质膜"
+ EOE_leader.10.shroud_insulation_done:0 "§G✓ 已完成§! 虚境隔绝胶质膜"
+ EOE_adv_task_shroud_insulation:0 "§Y进行中——「虚境隔绝胶质膜」抗灵能生物防线构筑§!"
+ EOE_leader.29.name:0 "虚境隔绝胶质膜：研发完成"
+ EOE_leader.29.desc:0 "好消息，首长！我们终于彻底还原了十万年前先行者最引以为傲的生物防护杰作——液化胶质的虚境信息隔绝机制。\n\n为了兼顾不同飞升路线，我已将虚境光环抑制模块接入政策 §Y「虚境光环抑制协议」§!（非灵飞默认开启，灵飞默认关闭，随时可切换）：开启时不仅全境压制外来虚境光环并激活星港「虚境胶质抑光阵列」，还会持续赢得灵督飞地的高度信任（同时招致虚境导师飞地的不满），且非灵飞帝国可提前直接向灵督购买§Y虚境封印§!科技洞察。"
+ EOE_leader.29.a:0 "§G即便虚境再度降临灾厄，我们亦无所畏惧。§!"
+ EOE_leader.29.tooltip:0 "获得科技 §Y$tech_EOE_shroud_insulation$§! 与永久修正 §G$EOE_shroud_insulation_doctrine$§!；解锁政策 §Y$policy_EOE_shroud_suppression_policy$§!（非灵飞开启后可提前向灵督购买虚境封印科技）、星港建筑 §Y$sm_EOE_shroud_insulation_dampener$§!、舰船 A 槽组件 §Y$EOE_SHROUD_INSULATION_MEMBRANE$§! 与星球决议 §Y$decision_EOE_fluid_purification$§!；§Y灵能抽取器§! 宜居度上限惩罚减半。"
+
+ # 核子高级科研系统：激进线 B1（流态渗透作战学说）
+ EOE_leader.10.fluid_warfare:0 "§R制定「流态渗透作战学说」§!"
+ EOE_leader.10.fluid_warfare.require:0 "激进·生物洪流路线专属；消耗 §Y1000§! 高级研究点，耗时 §Y540天§!。\n完成后解锁战地击杀增殖陆军 §Y$EOE_fluid_infiltrator_army$§! 与专属轨道轰炸姿态 §Y$bombardment_EOE_transfur_aerosol$§!，并正式激活本起源专属§R「生物洪流」灾飞路线§!的前置资格。"
+ EOE_leader.10.fluid_warfare.response:0 "……老实说，母亲若看到这份草案一定会沉默很久。但既然您已经下定决心释放先行者生物武器的全部獠牙，那我就把一切安全锁彻底解除——一旦研究完成，整支舰队与地面部队都将化作令一切有机文明闻风丧胆的流态狂潮。"
+ EOE_leader.10.fluid_warfare_busy:0 "§Y研究中§! 流态渗透作战学说"
+ EOE_leader.10.fluid_warfare_done:0 "§G✓ 已完成§! 流态渗透作战学说"
+ EOE_adv_task_fluid_warfare:0 "§Y进行中——「流态渗透作战学说」生物战体系解封§!"
+ EOE_leader.30.name:0 "流态渗透作战学说：全面列装"
+ EOE_leader.30.desc:0 "全部生物安全协议已解除。「流态渗入先锋」特种部队与舰队级「气溶胶同化播撒」模块已下发至军方序列。\n\n今后面对有机文明的坚城要塞，我们的舰队只需在轨道持续喷洒微液化胶质雾，便能在几乎不毁坏敌星建筑的前提下将其居民源源不断地同化为伊布并渗透出内应部队；而投入地面的流态先锋更能在击溃敌方有机守军时就地增殖，越战越多。\n\n与此同时，核子已标记出通往终极形态的下一步——我们现已具备开启专属§R「生物洪流」天灾飞升路线§!的前置条件。"
+ EOE_leader.30.a:0 "§R让流态洪流淹没每一座抵抗的堡垒。§!"
+ EOE_leader.30.tooltip:0 "获得科技 §Y$tech_EOE_fluid_warfare$§!；解锁专属陆军 §Y$EOE_fluid_infiltrator_army$§! 与舰队轨道轰炸姿态 §Y$bombardment_EOE_transfur_aerosol$§!；获得专属§R「生物洪流」灾飞路线§!开启前置资格。"
+
+ # ============================================================================
+ # Phase 3 预埋：双轨终局演进（温和衣钵减负 / 激进专属生物洪流灾飞接口）
+ # ============================================================================
+
+ # 外交好感修正
+ triggered_opinion_EOE_mantle_assimilator_reassurance:0 "衣钵庇护：缓和同化疑虑"
+ triggered_opinion_EOE_radical_flood_stage_1:0 "流态扩张疑云（抛弃衣钵）"
+ triggered_opinion_EOE_radical_flood_stage_2:0 "流态生物战警戒（灾飞前奏）"
+ triggered_opinion_EOE_bio_flood_crisis_opinion:0 "生物洪流天灾威胁"
+
+ # 专属灾飞终末阶段遏制宣战借口与全面战争目标
+ casus_belli_cb_EOE_contain_bio_flood:0 "遏制生物洪流天灾"
+ war_goal_wg_EOE_contain_bio_flood:0 "消灭生物洪流天灾"
+ war_goal_wg_EOE_contain_bio_flood_desc:0 "这个踏上生物洪流灾飞之路的帝国已步入终末天灾阶段。必须以全面战争彻底阻止其将整片银河同化为流态之海。"
+
+ # 专属灾飞第 5 阶终末修正与宣告事件预埋
+ EOE_bio_flood_crisis_apotheosis:0 "生物洪流天灾：终末狂潮"
+ EOE_bio_flood_crisis_apotheosis_desc:0 "迈入生物洪流灾飞的终末阶段后，全帝国不再顾忌任何外交约束与星海法规，将全部生物胶质潜能倾注于席卷银河的终局同化战争。"
+ EOE_liquefaction.50.name:0 "银河终末天灾：生物洪流降临"
+ EOE_liquefaction.50.desc:0 "全星海最深沉的噩梦已成现实。随着我们的生物洪流天灾进程跨越最终临界点，全银河所有文明——无论有机、机械、格式塔抑或古老的堕落帝国——都已将我方正式视为足以终结星海纪元的§R「终末天灾」§!。\n\n我们已被驱逐出星海共同体与既有联邦，所有常规外星帝国现已自动获得对我方发动全面战争的§R「遏制生物洪流天灾」§!宣战借口。让流态之海淹没整片银河吧！"
+ EOE_liquefaction.50.a:0 "§R万物终将归流。§!"
+ EOE_liquefaction.50.a.tt:0 "• 全银河所有势力的外交评价已彻底恶化为终末天灾级敌对，且其他默认帝国自动获得对我方的全面战争借口 §R$casus_belli_cb_EOE_contain_bio_flood$§!。\n• 强制退出星海共同体与现有联邦，并获得永久天灾修正 §G$EOE_bio_flood_crisis_apotheosis$§!。"

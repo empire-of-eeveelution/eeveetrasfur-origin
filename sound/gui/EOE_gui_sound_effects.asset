@@ -1,0 +1,9 @@
+soundeffect = {
+	name = event_big_event_histroy
+	sounds = {
+		sound = event_big_event_histroy
+	}
+	volume = 1.0
+	max_audible = 1
+	max_audible_behaviour = fail
+}

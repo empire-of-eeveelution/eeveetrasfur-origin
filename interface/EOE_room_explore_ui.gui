@@ -1,0 +1,1306 @@
+# Stellaris 4.5.x 5x5 Room Exploration Custom Diplomatic Event GUI
+# All 31 native DiplomaticEventWindow controls and parent paths are preserved.
+# Note: The top-left window title is rendered by EVENT_DIPLO -> action_title,
+# which the engine automatically populates from the triggering event's `title = ...` attribute!
+guiTypes = {
+
+	containerWindowType = {
+		name = "EOE_room_explore_ui_option"
+		position = { x = 0 y = 0 }
+		size = { width = 460 height = 36 }
+		moveable = no
+
+		buttonType = {
+			name = "option_button"
+			spriteType = "GFX_event_button_452"
+			position = { x = 0 y = 2 }
+			font = "cg_16b"
+			text = "OPTION_TEXT"
+		}
+
+		OverlappingElementsBoxType = {
+			name = "trigger_icons"
+			position = { x = 8 y = 4 }
+			size = { x = 65 y = 28 }
+		}
+
+		OverlappingElementsBoxType = {
+			name = "effect_icons"
+			position = { x = 368 y = 4 }
+			size = { x = 72 y = 28 }
+			format = right
+		}
+	}
+
+	containerWindowType = {
+		name = "EOE_room_explore_ui"
+		orientation = center
+		origo = center
+		moveable = yes
+		size = { width = 960 height = 720 }
+
+		background = {
+			name = "background"
+			quadTextureSprite = "GFX_tile_outliner_bg"
+		}
+
+		containerWindowType = {
+			name = "bg_dark"
+			position = { x = 0 y = 0 }
+			size = { width = 960 height = 720 }
+
+			background = {
+				name = "bg_dark_tile"
+				quadTextureSprite = "GFX_tiles_dark_area_cut_8"
+				alwaysTransparent = yes
+			}
+		}
+
+		iconType = {
+			name = "hex_bg"
+			spriteType = "GFX_hex_bg"
+			position = { x = -10 y = -14 }
+			alwaysTransparent = yes
+		}
+
+		iconType = {
+			name = "empire_header_line"
+			quadTextureSprite = "GFX_line_long"
+			position = { x = 6 y = 26 }
+			alwaysTransparent = yes
+		}
+
+		buttonType = {
+			name = "close"
+			quadTextureSprite = "GFX_close"
+			position = { x = -45 y = 12 }
+			Orientation = "UPPER_RIGHT"
+			shortcut = "ESCAPE"
+			clicksound = "back_click"
+		}
+
+		buttonType = {
+			name = "focus_button"
+			position = { x = -10000 y = -10000 }
+			orientation = "UPPER_RIGHT"
+			spriteType = "GFX_fleetview_focus"
+			buttonFont = "cg_16b"
+			shortcut = "q"
+		}
+
+		# Native `heading` is overwritten by diplomatic_title ("Incoming Transmission"), so keep it offscreen.
+		# The triggering event's `title = ...` attribute is written by the engine into `EVENT_DIPLO -> action_title`.
+		instantTextBoxType = {
+			name = "heading"
+			font = "malgun_goth_24"
+			text = "DIPLOMACY"
+			position = { x = -10000 y = -10000 }
+			maxWidth = 540
+			maxHeight = 28
+			fixedSize = yes
+			alwaysTransparent = yes
+		}
+
+		buttonType = {
+			name = "tts_button"
+			position = { x = -10000 y = -10000 }
+			spriteType = "GFX_button_tts_start"
+			buttonFont = "cg_16b"
+			shortCut = "t"
+		}
+
+		buttonType = {
+			name = "confirm_button"
+			quadTextureSprite = "GFX_standard_button_142_34_button"
+			position = { x = -10000 y = -10000 }
+			Orientation = "UPPER_RIGHT"
+			font = "cg_16b"
+			text = "MESSAGE_OK"
+			clicksound = "confirmation"
+		}
+
+		### Native Portrait & Empire Info (kept offscreen to preserve engine bindings) ###
+		containerWindowType = {
+			name = "portrait_background"
+			position = { x = -10000 y = -10000 }
+			size = { width = 964 height = 350 }
+			clipping = yes
+			iconType = {
+				name = "event_picture"
+				spriteType = "GFX_diplomacy_portrait_frame"
+				position = { x = -6 y = -5 }
+			}
+			iconType = {
+				name = "portrait"
+				position = { x = 250 y = 0 }
+				spriteType = "GFX_portrait_character"
+			}
+		}
+
+		containerWindowType = {
+			name = "portrait"
+			position = { x = -10000 y = -10000 }
+			size = { width = 964 height = 350 }
+			clipping = yes
+			iconType = {
+				name = "portrait"
+				spriteType = "GFX_portrait_gamesetup_mask"
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "black_frame"
+				spriteType = "GFX_diplomacy_portrait_shadow_frame"
+				position = { x = -4 y = -5 }
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "stripes_1"
+				spriteType = "GFX_diplomacy_stripes_2"
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "city_frame"
+				spriteType = "GFX_diplomacy_portrait_frame"
+				position = { x = -6 y = -5 }
+				alwaysTransparent = yes
+			}
+		}
+
+		iconType = {
+			name = "empire_info_bg"
+			spriteType = "GFX_diplomacy_dark_fade_bg"
+			position = { x = -10000 y = -10000 }
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "empire_name"
+			font = "malgun_goth_24"
+			text = "Kammarian Galactic Concordat"
+			position = { x = -10000 y = -10000 }
+			maxWidth = 450
+			maxHeight = 16
+			format = LEFT
+			text_color_code = "E"
+			fixedsize = yes
+		}
+
+		instantTextBoxType = {
+			name = "empire_government_type"
+			font = "cg_16b"
+			text = "Autocracy"
+			position = { x = -10000 y = -10000 }
+			maxWidth = 250
+			maxHeight = 16
+			format = LEFT
+			fixedsize = yes
+			text_color_code = "Y"
+		}
+
+		instantTextBoxType = {
+			name = "empire_personality_type"
+			font = "cg_16b"
+			text = "Despicable Neutrals"
+			position = { x = -10000 y = -10000 }
+			maxWidth = 250
+			maxHeight = 16
+			format = LEFT
+			fixedsize = yes
+		}
+
+		OverlappingElementsBoxType = {
+			name = "empire_ethics_icons"
+			position = { x = -10000 y = -10000 }
+			size = { x = 240 y = 30 }
+			spacing = 2.0
+			format = left
+		}
+
+		buttonType = {
+			name = "empire_flag"
+			quadTextureSprite = "GFX_empire_flag_128"
+			position = { x = -10000 y = -10000 }
+			orientation = UPPER_LEFT
+		}
+
+		containerWindowType = {
+			name = "leader_details"
+			position = { x = -10000 y = -10000 }
+			size = { width = 964 height = 140 }
+			containerWindowType = {
+				name = "leader_traits_box"
+				position = { x = 0 y = -5 }
+				size = { width = 210 height = 75 }
+				background = {
+					name = "ethics_bg"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+			}
+			instantTextBoxType = {
+				name = "empire_traits_label"
+				position = { x = 835 y = 95 }
+				font = "cg_16b"
+				maxWidth = 230
+				maxHeight = 20
+				fixedSize = yes
+				format = left
+				text = "RULER_TRAITS"
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "leader_traits_label"
+				position = { x = 214 y = 37 }
+				font = "cg_16b"
+				maxWidth = 230
+				maxHeight = 20
+				fixedSize = yes
+				format = left
+				text = "RULER_TRAITS"
+				alwaysTransparent = yes
+			}
+			overlappingElementsBoxType = {
+				name = "leader_traits"
+				position = { x = 215 y = 55 }
+				size = { x = 125 y = 330 }
+			}
+			instantTextBoxType = {
+				name = "leader_name"
+				position = { x = 10 y = 0 }
+				font = "cg_16b"
+				maxWidth = 330
+				maxHeight = 20
+				fixedSize = yes
+				format = left
+				text = "Leader Name"
+				text_color_code = "E"
+			}
+			instantTextBoxType = {
+				name = "leader_species"
+				position = { x = 10 y = 18 }
+				font = "cg_16b"
+				maxWidth = 330
+				maxHeight = 20
+				fixedSize = yes
+				text = "Leader Species"
+				format = left
+			}
+		}
+
+		containerWindowType = {
+			name = "opinion_window"
+			position = { x = -10000 y = -10000 }
+			size = { width = 94 height = 30 }
+			background = {
+				name = "opinion_bg"
+				spriteType = "GFX_tiled_window_transparent"
+			}
+			iconType = {
+				name = "their_opinion_icon"
+				spriteType = "GFX_diplomacy_opinion"
+				position = { x = 7 y = 4 }
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "their_opinion"
+				font = "cg_16b"
+				maxWidth = 40
+				position = { x = 40 y = 7 }
+				format = left
+				text = "100"
+				alwaysTransparent = yes
+			}
+		}
+
+		### Left Panel: 5x5 Room Matrix Background & Legend ###
+		buttonType = {
+			name = "EOE_room_matrix_bg"
+			position = { x = 24 y = 48 }
+			size = { x = 510 y = 540 }
+			quadTextureSprite = "GFX_tiles_dark_area_cut_8"
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "EOE_room_matrix_header"
+			font = "cg_16b"
+			text = "EOE_ROOM_MATRIX_HEADER"
+			position = { x = 38 y = 56 }
+			maxWidth = 480
+			maxHeight = 20
+			fixedSize = yes
+			format = left
+			text_color_code = "H"
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "EOE_room_matrix_legend"
+			font = "cg_16b"
+			text = "EOE_ROOM_MATRIX_LEGEND"
+			position = { x = 38 y = 76 }
+			maxWidth = 480
+			maxHeight = 20
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+		}
+
+		### 5x5 Room Buttons (3 mutually exclusive state buttons per room) ###
+		# Room 01 (Row 1, Col 1)
+		effectButtonType = {
+			name = "EOE_room_btn_01_unvisited"
+			position = { x = 43 y = 104 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_01_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_01_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_01_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_01_visited"
+			position = { x = 43 y = 104 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_01_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_01_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_01_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_01_current"
+			position = { x = 43 y = 104 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_01_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_01_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_01_current_effect"
+		}
+		# Room 02 (Row 1, Col 2)
+		effectButtonType = {
+			name = "EOE_room_btn_02_unvisited"
+			position = { x = 139 y = 104 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_02_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_02_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_02_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_02_visited"
+			position = { x = 139 y = 104 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_02_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_02_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_02_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_02_current"
+			position = { x = 139 y = 104 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_02_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_02_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_02_current_effect"
+		}
+		# Room 03 (Row 1, Col 3)
+		effectButtonType = {
+			name = "EOE_room_btn_03_unvisited"
+			position = { x = 235 y = 104 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_03_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_03_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_03_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_03_visited"
+			position = { x = 235 y = 104 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_03_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_03_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_03_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_03_current"
+			position = { x = 235 y = 104 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_03_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_03_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_03_current_effect"
+		}
+		# Room 04 (Row 1, Col 4)
+		effectButtonType = {
+			name = "EOE_room_btn_04_unvisited"
+			position = { x = 331 y = 104 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_04_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_04_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_04_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_04_visited"
+			position = { x = 331 y = 104 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_04_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_04_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_04_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_04_current"
+			position = { x = 331 y = 104 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_04_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_04_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_04_current_effect"
+		}
+		# Room 05 (Row 1, Col 5)
+		effectButtonType = {
+			name = "EOE_room_btn_05_unvisited"
+			position = { x = 427 y = 104 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_05_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_05_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_05_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_05_visited"
+			position = { x = 427 y = 104 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_05_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_05_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_05_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_05_current"
+			position = { x = 427 y = 104 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_05_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_05_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_05_current_effect"
+		}
+		# Room 06 (Row 2, Col 1)
+		effectButtonType = {
+			name = "EOE_room_btn_06_unvisited"
+			position = { x = 43 y = 200 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_06_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_06_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_06_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_06_visited"
+			position = { x = 43 y = 200 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_06_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_06_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_06_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_06_current"
+			position = { x = 43 y = 200 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_06_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_06_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_06_current_effect"
+		}
+		# Room 07 (Row 2, Col 2)
+		effectButtonType = {
+			name = "EOE_room_btn_07_unvisited"
+			position = { x = 139 y = 200 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_07_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_07_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_07_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_07_visited"
+			position = { x = 139 y = 200 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_07_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_07_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_07_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_07_current"
+			position = { x = 139 y = 200 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_07_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_07_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_07_current_effect"
+		}
+		# Room 08 (Row 2, Col 3)
+		effectButtonType = {
+			name = "EOE_room_btn_08_unvisited"
+			position = { x = 235 y = 200 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_08_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_08_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_08_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_08_visited"
+			position = { x = 235 y = 200 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_08_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_08_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_08_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_08_current"
+			position = { x = 235 y = 200 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_08_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_08_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_08_current_effect"
+		}
+		# Room 09 (Row 2, Col 4)
+		effectButtonType = {
+			name = "EOE_room_btn_09_unvisited"
+			position = { x = 331 y = 200 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_09_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_09_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_09_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_09_visited"
+			position = { x = 331 y = 200 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_09_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_09_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_09_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_09_current"
+			position = { x = 331 y = 200 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_09_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_09_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_09_current_effect"
+		}
+		# Room 10 (Row 2, Col 5)
+		effectButtonType = {
+			name = "EOE_room_btn_10_unvisited"
+			position = { x = 427 y = 200 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_10_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_10_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_10_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_10_visited"
+			position = { x = 427 y = 200 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_10_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_10_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_10_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_10_current"
+			position = { x = 427 y = 200 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_10_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_10_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_10_current_effect"
+		}
+		# Room 11 (Row 3, Col 1)
+		effectButtonType = {
+			name = "EOE_room_btn_11_unvisited"
+			position = { x = 43 y = 296 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_11_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_11_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_11_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_11_visited"
+			position = { x = 43 y = 296 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_11_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_11_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_11_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_11_current"
+			position = { x = 43 y = 296 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_11_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_11_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_11_current_effect"
+		}
+		# Room 12 (Row 3, Col 2)
+		effectButtonType = {
+			name = "EOE_room_btn_12_unvisited"
+			position = { x = 139 y = 296 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_12_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_12_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_12_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_12_visited"
+			position = { x = 139 y = 296 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_12_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_12_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_12_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_12_current"
+			position = { x = 139 y = 296 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_12_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_12_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_12_current_effect"
+		}
+		# Room 13 (Row 3, Col 3)
+		effectButtonType = {
+			name = "EOE_room_btn_13_unvisited"
+			position = { x = 235 y = 296 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_13_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_13_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_13_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_13_visited"
+			position = { x = 235 y = 296 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_13_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_13_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_13_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_13_current"
+			position = { x = 235 y = 296 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_13_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_13_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_13_current_effect"
+		}
+		# Room 14 (Row 3, Col 4)
+		effectButtonType = {
+			name = "EOE_room_btn_14_unvisited"
+			position = { x = 331 y = 296 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_14_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_14_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_14_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_14_visited"
+			position = { x = 331 y = 296 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_14_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_14_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_14_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_14_current"
+			position = { x = 331 y = 296 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_14_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_14_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_14_current_effect"
+		}
+		# Room 15 (Row 3, Col 5)
+		effectButtonType = {
+			name = "EOE_room_btn_15_unvisited"
+			position = { x = 427 y = 296 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_15_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_15_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_15_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_15_visited"
+			position = { x = 427 y = 296 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_15_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_15_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_15_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_15_current"
+			position = { x = 427 y = 296 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_15_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_15_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_15_current_effect"
+		}
+		# Room 16 (Row 4, Col 1)
+		effectButtonType = {
+			name = "EOE_room_btn_16_unvisited"
+			position = { x = 43 y = 392 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_16_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_16_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_16_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_16_visited"
+			position = { x = 43 y = 392 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_16_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_16_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_16_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_16_current"
+			position = { x = 43 y = 392 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_16_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_16_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_16_current_effect"
+		}
+		# Room 17 (Row 4, Col 2)
+		effectButtonType = {
+			name = "EOE_room_btn_17_unvisited"
+			position = { x = 139 y = 392 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_17_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_17_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_17_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_17_visited"
+			position = { x = 139 y = 392 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_17_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_17_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_17_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_17_current"
+			position = { x = 139 y = 392 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_17_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_17_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_17_current_effect"
+		}
+		# Room 18 (Row 4, Col 3)
+		effectButtonType = {
+			name = "EOE_room_btn_18_unvisited"
+			position = { x = 235 y = 392 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_18_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_18_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_18_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_18_visited"
+			position = { x = 235 y = 392 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_18_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_18_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_18_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_18_current"
+			position = { x = 235 y = 392 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_18_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_18_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_18_current_effect"
+		}
+		# Room 19 (Row 4, Col 4)
+		effectButtonType = {
+			name = "EOE_room_btn_19_unvisited"
+			position = { x = 331 y = 392 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_19_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_19_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_19_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_19_visited"
+			position = { x = 331 y = 392 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_19_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_19_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_19_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_19_current"
+			position = { x = 331 y = 392 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_19_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_19_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_19_current_effect"
+		}
+		# Room 20 (Row 4, Col 5)
+		effectButtonType = {
+			name = "EOE_room_btn_20_unvisited"
+			position = { x = 427 y = 392 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_20_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_20_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_20_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_20_visited"
+			position = { x = 427 y = 392 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_20_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_20_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_20_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_20_current"
+			position = { x = 427 y = 392 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_20_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_20_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_20_current_effect"
+		}
+		# Room 21 (Row 5, Col 1)
+		effectButtonType = {
+			name = "EOE_room_btn_21_unvisited"
+			position = { x = 43 y = 488 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_21_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_21_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_21_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_21_visited"
+			position = { x = 43 y = 488 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_21_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_21_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_21_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_21_current"
+			position = { x = 43 y = 488 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_21_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_21_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_21_current_effect"
+		}
+		# Room 22 (Row 5, Col 2)
+		effectButtonType = {
+			name = "EOE_room_btn_22_unvisited"
+			position = { x = 139 y = 488 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_22_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_22_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_22_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_22_visited"
+			position = { x = 139 y = 488 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_22_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_22_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_22_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_22_current"
+			position = { x = 139 y = 488 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_22_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_22_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_22_current_effect"
+		}
+		# Room 23 (Row 5, Col 3)
+		effectButtonType = {
+			name = "EOE_room_btn_23_unvisited"
+			position = { x = 235 y = 488 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_23_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_23_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_23_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_23_visited"
+			position = { x = 235 y = 488 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_23_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_23_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_23_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_23_current"
+			position = { x = 235 y = 488 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_23_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_23_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_23_current_effect"
+		}
+		# Room 24 (Row 5, Col 4)
+		effectButtonType = {
+			name = "EOE_room_btn_24_unvisited"
+			position = { x = 331 y = 488 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_24_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_24_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_24_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_24_visited"
+			position = { x = 331 y = 488 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_24_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_24_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_24_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_24_current"
+			position = { x = 331 y = 488 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_24_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_24_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_24_current_effect"
+		}
+		# Room 25 (Row 5, Col 5)
+		effectButtonType = {
+			name = "EOE_room_btn_25_unvisited"
+			position = { x = 427 y = 488 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_unvisited"
+			buttonText = "EOE_ROOM_BTN_25_UNVISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_25_UNVISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_25_unvisited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_25_visited"
+			position = { x = 427 y = 488 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_visited"
+			buttonText = "EOE_ROOM_BTN_25_VISITED_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_25_VISITED_TT"
+			clicksound = "confirm_click"
+			effect = "EOE_room_btn_25_visited_effect"
+		}
+		effectButtonType = {
+			name = "EOE_room_btn_25_current"
+			position = { x = 427 y = 488 }
+			size = { x = 88 y = 88 }
+			spriteType = "GFX_EOE_room_tile_current"
+			buttonText = "EOE_ROOM_BTN_25_CURRENT_TEXT"
+			buttonFont = "cg_16b"
+			tooltipText = "EOE_ROOM_BTN_25_CURRENT_TT"
+			clicksound = "select_click"
+			effect = "EOE_room_btn_25_current_effect"
+		}
+
+		### Right Panel: Live Status Telemetry & Event Description ###
+		iconType = {
+			name = "EOE_room_status_bg"
+			position = { x = 550 y = 48 }
+			spriteType = "GFX_EOE_room_status_panel"
+			alwaysTransparent = yes
+		}
+
+		effectButtonType = {
+			name = "EOE_room_status_display"
+			position = { x = 550 y = 32 }
+			size = { x = 386 y = 88 }
+			spriteType = "GFX_invisible"
+			buttonText = "EOE_ROOM_STATUS_TEXT_1"
+			buttonFont = "cg_16b"
+			effect = "EOE_room_status_display_effect"
+			alwaysTransparent = yes
+		}
+
+		effectButtonType = {
+			name = "EOE_room_status_display_2"
+			position = { x = 550 y = 66 }
+			size = { x = 386 y = 88 }
+			spriteType = "GFX_invisible"
+			buttonText = "EOE_ROOM_STATUS_TEXT_2"
+			buttonFont = "cg_16b"
+			effect = "EOE_room_status_display_effect"
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "EOE_room_log_header"
+			font = "cg_16b"
+			text = "EOE_ROOM_LOG_HEADER"
+			position = { x = 556 y = 154 }
+			maxWidth = 370
+			maxHeight = 20
+			fixedSize = yes
+			format = left
+			text_color_code = "H"
+			alwaysTransparent = yes
+		}
+
+		buttonType = {
+			name = "alien_message_background"
+			size = { x = 386 y = 410 }
+			position = { x = 550 y = 178 }
+			quadTextureSprite = "GFX_tiles_dark_area_cut_8"
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "alien_message"
+			font = "cg_16b"
+			position = { x = 564 y = 190 }
+			maxWidth = 358
+			maxHeight = 386
+			format = left
+			scrollbartype = "standardtext_slider"
+		}
+
+		### Bottom Option Bar (EVENT_DIPLO) ###
+		containerWindowType = {
+			name = "EVENT_DIPLO"
+			position = { x = 24 y = 602 }
+			size = { width = 912 height = 100 }
+			moveable = no
+
+			# Native `action_title` receives the triggering event's `title = ...` attribute!
+			# Offset (-4, -596) relative to EVENT_DIPLO (24, 602) places it at window top-left (20, 6).
+			instantTextBoxType = {
+				name = "action_title"
+				font = "malgun_goth_24"
+				position = { x = -4 y = -596 }
+				maxWidth = 860
+				maxHeight = 28
+				fixedSize = yes
+				format = left
+				text_color_code = "H"
+				alwaysTransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "action_desc"
+				font = "malgun_goth_24"
+				position = { x = -10000 y = -10000 }
+				maxWidth = 500
+				maxHeight = 180
+				Orientation = "UPPER_LEFT"
+				format = center
+				alwaysTransparent = yes
+				text_color_code = "H"
+			}
+
+			listboxType = {
+				name = "option_list"
+				position = { x = 230 y = 8 }
+				backGround = ""
+				size = { x = 460 y = 84 }
+				spacing = 4
+				scrollbartype = "standardlistbox_slider"
+				borderSize = { x = 0 y = 0 }
+				Orientation = "UPPER_LEFT"
+			}
+		}
+	}
+}

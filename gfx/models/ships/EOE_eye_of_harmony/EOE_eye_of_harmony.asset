@@ -1,0 +1,203 @@
+# Eye of Harmony (鸿蒙之眼) - 5-Stage Progressive Megastructure Entities (1.5x Dyson Sphere Scale ~570u Diameter)
+
+@eoh_scale = 15.0
+@eoh_cull_radius = 900
+
+animation = {
+	name = "EOE_eye_of_harmony_solar_idle_animation"
+	file = "EOE_eye_of_harmony_solar_idle.anim"
+}
+
+# ==============================================================================
+# Dedicated Animated Pocket Solar System Sub-Entities (attached at star_core)
+# Uses vanilla grand_archive + get_state_from_parent = no pattern for continuous orbit
+# ==============================================================================
+entity = {
+	name = "EOE_eye_of_harmony_solar_stage_3_entity"
+	pdxmesh = "EOE_eye_of_harmony_solar_stage_3_mesh"
+	get_state_from_parent = no
+	cull_radius = @eoh_cull_radius
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		animation = "idle"
+		animation_speed = 1.0
+	}
+}
+
+entity = {
+	name = "EOE_eye_of_harmony_solar_stage_4_entity"
+	pdxmesh = "EOE_eye_of_harmony_solar_stage_4_mesh"
+	get_state_from_parent = no
+	cull_radius = @eoh_cull_radius
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		animation = "idle"
+		animation_speed = 1.0
+	}
+}
+
+# ==============================================================================
+# Stage 0: Construction Site & Dimensional Calibration Anchor
+# ==============================================================================
+entity = {
+	name = "EOE_eye_of_harmony_stage_0_entity"
+	pdxmesh = "EOE_eye_of_harmony_stage_0_mesh"
+	scale = @eoh_scale
+	cull_radius = @eoh_cull_radius
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+		event = { time = 0 node = "star_core" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "pole_light_front" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "death"
+		event = { time = 0.00 node = "root" particle = "large_ship_explosion_particle" sound = { soundeffect = ship_destroyed } }
+	}
+}
+
+# ==============================================================================
+# Stage 1: Orthogonal Tri-Ring Skeletal Truss Superstructure
+# ==============================================================================
+entity = {
+	name = "EOE_eye_of_harmony_stage_1_entity"
+	pdxmesh = "EOE_eye_of_harmony_stage_1_mesh"
+	scale = @eoh_scale
+	cull_radius = @eoh_cull_radius
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+		event = { time = 0 node = "pole_light_top" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "pole_light_bot" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "pole_light_front" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "pole_light_back" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "death"
+		event = { time = 0.00 node = "root" particle = "large_ship_explosion_particle" sound = { soundeffect = ship_destroyed } }
+	}
+}
+
+# ==============================================================================
+# Stage 2: Complete Heavy Cobalt Armor, Stabilizer Pylons & Spacetime Cores
+# ==============================================================================
+entity = {
+	name = "EOE_eye_of_harmony_stage_2_entity"
+	pdxmesh = "EOE_eye_of_harmony_stage_2_mesh"
+	scale = @eoh_scale
+	cull_radius = @eoh_cull_radius
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+		event = { time = 0 node = "pole_light_top" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "pole_light_bot" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "pole_light_front" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "pole_light_back" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "pole_light_right" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "pole_light_left" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "death"
+		event = { time = 0.00 node = "root" particle = "large_ship_explosion_particle" sound = { soundeffect = ship_destroyed } }
+	}
+}
+
+# ==============================================================================
+# Stage 3: Pocket Universe Horizon Ignited + Attached Animated Inner Solar System
+# ==============================================================================
+entity = {
+	name = "EOE_eye_of_harmony_stage_3_entity"
+	pdxmesh = "EOE_eye_of_harmony_stage_3_mesh"
+	scale = @eoh_scale
+	cull_radius = @eoh_cull_radius
+
+	attach = { star_core = "EOE_eye_of_harmony_solar_stage_3_entity" }
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+		start_event = { node = "pole_light_top" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		start_event = { node = "pole_light_bot" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		start_event = { node = "pole_light_front" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		start_event = { node = "pole_light_back" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		start_event = { node = "pole_light_right" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		start_event = { node = "pole_light_left" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "death"
+		event = { time = 0.00 node = "star_core" particle = "large_ship_explosion_particle" sound = { soundeffect = ship_destroyed } }
+	}
+}
+
+# ==============================================================================
+# Stage 4: Complete Eye of Harmony + Attached Animated Full 8-Planet Solar System
+# ==============================================================================
+entity = {
+	name = "EOE_eye_of_harmony_stage_4_entity"
+	pdxmesh = "EOE_eye_of_harmony_stage_4_mesh"
+	scale = @eoh_scale
+	cull_radius = @eoh_cull_radius
+
+	attach = { star_core = "EOE_eye_of_harmony_solar_stage_4_entity" }
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+		start_event = { node = "pole_light_top" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		start_event = { node = "pole_light_bot" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		start_event = { node = "pole_light_front" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		start_event = { node = "pole_light_back" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		start_event = { node = "pole_light_right" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		start_event = { node = "pole_light_left" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "death"
+		event = { time = 0.00 node = "star_core" particle = "large_ship_explosion_particle" sound = { soundeffect = ship_destroyed } }
+	}
+}
+
+# ==============================================================================
+# Standalone Alias Entity (identical to Stage 4 Complete)
+# ==============================================================================
+entity = {
+	name = "EOE_eye_of_harmony_entity"
+	pdxmesh = "EOE_eye_of_harmony_mesh"
+	scale = @eoh_scale
+	cull_radius = @eoh_cull_radius
+
+	attach = { star_core = "EOE_eye_of_harmony_solar_stage_4_entity" }
+
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 5
+		start_event = { node = "pole_light_top" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		start_event = { node = "pole_light_bot" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		start_event = { node = "pole_light_front" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		start_event = { node = "pole_light_back" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		start_event = { node = "pole_light_right" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+		start_event = { node = "pole_light_left" particle = "dyson_sphere_light_blue_effect" keep_particle = yes trigger_once = yes }
+	}
+	state = {
+		name = "death"
+		event = { time = 0.00 node = "star_core" particle = "large_ship_explosion_particle" sound = { soundeffect = ship_destroyed } }
+	}
+}
+
+# ==============================================================================
+# Invisible Void Star Entities (for pc_EOE_void_star after Stage 1 collapse)
+# ==============================================================================
+entity = { name = "EOE_void_hidden" scale = 1 }
+entity = { name = "EOE_void_hidden_01_entity" scale = 1 }

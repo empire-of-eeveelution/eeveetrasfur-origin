@@ -1,0 +1,87 @@
+on_game_start_country = {
+	events = {
+		EOE_transfur_ring.1
+		forerunner_event.1
+	}
+}
+on_ground_combat_started = {
+	events = {
+		nova_nuke.1
+	}
+}
+on_colony_attackers_lose = {
+	events = {
+		didactevent.67
+	}
+}
+on_colony_attackers_win = {
+	events = {
+		didactevent.68
+	}
+}
+on_entering_system_first_time = {
+	events = {
+		didactevent.69
+	}
+}
+on_custom_diplomacy = {
+	events = {
+		EOE_leader.9
+	}
+}
+on_tech_increased = {
+	events = {
+		adv_tech.1
+	}
+}
+on_leader_death = {
+	events = {
+		EOE_hezi_reborn.1
+	}
+}
+on_leader_death_notify = {
+	events = {
+		EOE_liquefaction.1
+	}
+}
+on_leader_fired = {
+	events = {
+		EOE_hezi_reborn.1
+	}
+}
+on_yearly_pulse_country = {
+	events = {
+		EOE_liquefaction.10
+		EOE_liquefaction.20
+	}
+}
+on_monthly_pulse_country = {
+	events = {
+		EOE_hezi_reborn.2
+		EOE_hezi_reborn.3
+		EOE_situation.10
+		EOE_liquefaction.29
+		EOE_liquefaction.35
+		EOE_liquefaction.49
+	}
+}
+on_army_killed_in_combat = {
+	events = {
+		EOE_liquefaction.40
+	}
+}
+on_planet_bombarded = {
+	events = {
+		EOE_liquefaction.45
+	}
+}
+on_survey_planet = {
+	events = {
+		adv_tech.2
+	}
+}
+on_test_start = {
+	events = {
+		EOE_create_army.1
+	}
+}

@@ -1,0 +1,618 @@
+# ============================================================================
+# 先行者方舟（EOE_forerunner_ark）移动殖民地核心逻辑、三层不朽原地克隆引擎与方舟铸环效果
+# ============================================================================
+
+# 1. 更新隐形空间锚点至方舟当前精确坐标（Scope = Country）
+EOE_sync_forerunner_ark_anchor = {
+	if = {
+		limit = {
+			exists = event_target:EOE_forerunner_ark_ship@this
+		}
+		if = {
+			limit = {
+				exists = event_target:EOE_ark_spatial_anchor@this
+			}
+			event_target:EOE_ark_spatial_anchor@this = {
+				set_location = {
+					target = event_target:EOE_forerunner_ark_ship@prev
+					distance = 0
+					angle = 0
+				}
+			}
+		}
+		else = {
+			event_target:EOE_forerunner_ark_ship@this = {
+				create_ambient_object = {
+					type = "EOE_ark_spatial_anchor_object"
+					location = this
+					entity_offset = { min = 0 max = 0 }
+					use_3d_location = yes
+				}
+				last_created_ambient_object = {
+					save_global_event_target_as = EOE_ark_spatial_anchor@prev.owner
+				}
+			}
+		}
+	}
+}
+
+# 2. 保存方舟阴影快照：精确记录所有区划数、核心建筑、人口总量与精确空间锚点（Scope = Country）
+EOE_snapshot_forerunner_ark_state = {
+	if = {
+		limit = {
+			any_owned_ship = {
+				is_ship_size = EOE_forerunner_ark
+			}
+		}
+		random_owned_ship = {
+			limit = { is_ship_size = EOE_forerunner_ark }
+			save_global_event_target_as = EOE_forerunner_ark_ship@prev
+			if = {
+				limit = { exists = colony }
+				colony = {
+					save_global_event_target_as = EOE_forerunner_ark_colony@prev.owner
+				}
+			}
+		}
+		EOE_sync_forerunner_ark_anchor = yes
+	}
+	if = {
+		limit = {
+			exists = event_target:EOE_forerunner_ark_colony@this
+		}
+		save_event_target_as = EOE_ark_snap_owner
+		set_variable = { which = EOE_ark_snap_pops value = 0 }
+		event_target:EOE_forerunner_ark_colony@this = {
+			# 统计全部人口总量（4.6 pop_group_size 精确求和）
+			every_owned_pop_group = {
+				export_trigger_value_to_variable = {
+					trigger = pop_group_size
+					variable = EOE_ark_tmp_pg_size
+				}
+				event_target:EOE_ark_snap_owner = {
+					change_variable = { which = EOE_ark_snap_pops value = prev.EOE_ark_tmp_pg_size }
+				}
+			}
+			# 导出全部 7 种可用区划数量
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_halo_ring_housing }
+				variable = EOE_ark_tmp_d_housing
+			}
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_EOE_ark_hardlight_foundry }
+				variable = EOE_ark_tmp_d_foundry
+			}
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_halo_ring_energy }
+				variable = EOE_ark_tmp_d_energy
+			}
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_halo_ring_industrial }
+				variable = EOE_ark_tmp_d_industrial
+			}
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_halo_ring_mining }
+				variable = EOE_ark_tmp_d_mining
+			}
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_halo_ring_farming }
+				variable = EOE_ark_tmp_d_farming
+			}
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_halo_ring_defense_base }
+				variable = EOE_ark_tmp_d_defense
+			}
+			# 导出核心建筑数量
+			export_trigger_value_to_variable = {
+				trigger = num_buildings
+				parameters = { type = building_EOE_hardlight_synthesizer }
+				variable = EOE_ark_tmp_b_synth
+			}
+			export_trigger_value_to_variable = {
+				trigger = num_buildings
+				parameters = { type = building_EOE_hardlight_foundry_matrix }
+				variable = EOE_ark_tmp_b_fmatrix
+			}
+			export_trigger_value_to_variable = {
+				trigger = num_buildings
+				parameters = { type = building_EOE_hardlight_artisan_matrix }
+				variable = EOE_ark_tmp_b_amatrix
+			}
+			export_trigger_value_to_variable = {
+				trigger = num_buildings
+				parameters = { type = building_EOE_liquefaction_clinic }
+				variable = EOE_ark_tmp_b_clinic
+			}
+			# 写回帝国级阴影快照变量
+			event_target:EOE_ark_snap_owner = {
+				set_variable = { which = EOE_ark_snap_d_housing value = prev.EOE_ark_tmp_d_housing }
+				set_variable = { which = EOE_ark_snap_d_foundry value = prev.EOE_ark_tmp_d_foundry }
+				set_variable = { which = EOE_ark_snap_d_energy value = prev.EOE_ark_tmp_d_energy }
+				set_variable = { which = EOE_ark_snap_d_industrial value = prev.EOE_ark_tmp_d_industrial }
+				set_variable = { which = EOE_ark_snap_d_mining value = prev.EOE_ark_tmp_d_mining }
+				set_variable = { which = EOE_ark_snap_d_farming value = prev.EOE_ark_tmp_d_farming }
+				set_variable = { which = EOE_ark_snap_d_defense value = prev.EOE_ark_tmp_d_defense }
+				set_variable = { which = EOE_ark_snap_b_synth value = prev.EOE_ark_tmp_b_synth }
+				set_variable = { which = EOE_ark_snap_b_fmatrix value = prev.EOE_ark_tmp_b_fmatrix }
+				set_variable = { which = EOE_ark_snap_b_amatrix value = prev.EOE_ark_tmp_b_amatrix }
+				set_variable = { which = EOE_ark_snap_b_clinic value = prev.EOE_ark_tmp_b_clinic }
+				if = {
+					limit = { check_variable = { which = EOE_ark_snap_pops value < 1000 } }
+					set_variable = { which = EOE_ark_snap_pops value = 1000 }
+				}
+			}
+		}
+	}
+}
+
+# 3. 在目标坐标生成一艘全新的 EOE_forerunner_ark 移动殖民地巨舰（Scope = Country）
+# 参数：$LOCATION$ = 目标船只 / 巨构 / 锚点 / 恒星（在 Country 作用域先解析为 event_target 再传给 create_fleet）
+EOE_spawn_forerunner_ark_core = {
+	save_event_target_as = EOE_ark_owner_tmp
+	$LOCATION$ = {
+		save_event_target_as = EOE_ark_spawn_loc_tmp
+	}
+	refresh_auto_generated_ship_designs = yes
+	create_fleet = {
+		name = "NAME_EOE_Forerunner_Ark_Fleet"
+		effect = {
+			set_owner = event_target:EOE_ark_owner_tmp
+			create_ship = {
+				name = "NAME_EOE_Forerunner_Ark_Ship"
+				design = "NAME_EOE_Forerunner_Ark_Design"
+			}
+			set_location = {
+				target = event_target:EOE_ark_spawn_loc_tmp
+				distance = 0
+				angle = 0
+			}
+			random_owned_ship = {
+				limit = { is_ship_size = EOE_forerunner_ark }
+				set_ship_flag = EOE_forerunner_ark_immortal
+				save_global_event_target_as = EOE_forerunner_ark_ship@owner
+				if = {
+					limit = { exists = colony }
+					colony = {
+						set_name = "NAME_EOE_Forerunner_Ark_Colony"
+						set_planet_flag = EOE_forerunner_ark_colony_flag
+						set_planet_size = 30
+						clear_blockers = yes
+						save_global_event_target_as = EOE_forerunner_ark_colony@owner
+					}
+				}
+			}
+		}
+	}
+	EOE_sync_forerunner_ark_anchor = yes
+}
+
+# 4. 将阴影快照中的全部区划与核心建筑精准还原至新方舟殖民地（Scope = Country）
+EOE_restore_forerunner_ark_structures_from_snapshot = {
+	save_event_target_as = EOE_ark_res_owner
+	if = {
+		limit = { exists = event_target:EOE_forerunner_ark_colony@this }
+		# 复制临时递减计数器，避免破坏阴影快照原值
+		set_variable = { which = EOE_ark_cnt_housing value = EOE_ark_snap_d_housing }
+		set_variable = { which = EOE_ark_cnt_foundry value = EOE_ark_snap_d_foundry }
+		set_variable = { which = EOE_ark_cnt_energy value = EOE_ark_snap_d_energy }
+		set_variable = { which = EOE_ark_cnt_industrial value = EOE_ark_snap_d_industrial }
+		set_variable = { which = EOE_ark_cnt_mining value = EOE_ark_snap_d_mining }
+		set_variable = { which = EOE_ark_cnt_farming value = EOE_ark_snap_d_farming }
+		set_variable = { which = EOE_ark_cnt_defense value = EOE_ark_snap_d_defense }
+		set_variable = { which = EOE_ark_cnt_b_synth value = EOE_ark_snap_b_synth }
+		set_variable = { which = EOE_ark_cnt_b_fmatrix value = EOE_ark_snap_b_fmatrix }
+		set_variable = { which = EOE_ark_cnt_b_amatrix value = EOE_ark_snap_b_amatrix }
+		set_variable = { which = EOE_ark_cnt_b_clinic value = EOE_ark_snap_b_clinic }
+
+		event_target:EOE_forerunner_ark_colony@this = {
+			# 先清理可能自动生成的默认初始区划再按快照 1:1 重建
+			remove_all_districts = yes
+			while = {
+				count = 40
+				limit = { event_target:EOE_ark_res_owner = { check_variable = { which = EOE_ark_cnt_housing value > 0 } } }
+				add_district = { district_type = district_halo_ring_housing ignore_cap = yes }
+				event_target:EOE_ark_res_owner = { change_variable = { which = EOE_ark_cnt_housing value = -1 } }
+			}
+			while = {
+				count = 40
+				limit = { event_target:EOE_ark_res_owner = { check_variable = { which = EOE_ark_cnt_foundry value > 0 } } }
+				add_district = { district_type = district_EOE_ark_hardlight_foundry ignore_cap = yes }
+				event_target:EOE_ark_res_owner = { change_variable = { which = EOE_ark_cnt_foundry value = -1 } }
+			}
+			while = {
+				count = 40
+				limit = { event_target:EOE_ark_res_owner = { check_variable = { which = EOE_ark_cnt_energy value > 0 } } }
+				add_district = { district_type = district_halo_ring_energy ignore_cap = yes }
+				event_target:EOE_ark_res_owner = { change_variable = { which = EOE_ark_cnt_energy value = -1 } }
+			}
+			while = {
+				count = 40
+				limit = { event_target:EOE_ark_res_owner = { check_variable = { which = EOE_ark_cnt_industrial value > 0 } } }
+				add_district = { district_type = district_halo_ring_industrial ignore_cap = yes }
+				event_target:EOE_ark_res_owner = { change_variable = { which = EOE_ark_cnt_industrial value = -1 } }
+			}
+			while = {
+				count = 40
+				limit = { event_target:EOE_ark_res_owner = { check_variable = { which = EOE_ark_cnt_mining value > 0 } } }
+				add_district = { district_type = district_halo_ring_mining ignore_cap = yes }
+				event_target:EOE_ark_res_owner = { change_variable = { which = EOE_ark_cnt_mining value = -1 } }
+			}
+			while = {
+				count = 40
+				limit = { event_target:EOE_ark_res_owner = { check_variable = { which = EOE_ark_cnt_farming value > 0 } } }
+				add_district = { district_type = district_halo_ring_farming ignore_cap = yes }
+				event_target:EOE_ark_res_owner = { change_variable = { which = EOE_ark_cnt_farming value = -1 } }
+			}
+			while = {
+				count = 40
+				limit = { event_target:EOE_ark_res_owner = { check_variable = { which = EOE_ark_cnt_defense value > 0 } } }
+				add_district = { district_type = district_halo_ring_defense_base ignore_cap = yes }
+				event_target:EOE_ark_res_owner = { change_variable = { which = EOE_ark_cnt_defense value = -1 } }
+			}
+			while = {
+				count = 12
+				limit = { event_target:EOE_ark_res_owner = { check_variable = { which = EOE_ark_cnt_b_synth value > 0 } } }
+				add_building = building_EOE_hardlight_synthesizer
+				event_target:EOE_ark_res_owner = { change_variable = { which = EOE_ark_cnt_b_synth value = -1 } }
+			}
+			while = {
+				count = 4
+				limit = { event_target:EOE_ark_res_owner = { check_variable = { which = EOE_ark_cnt_b_fmatrix value > 0 } } }
+				add_building = building_EOE_hardlight_foundry_matrix
+				event_target:EOE_ark_res_owner = { change_variable = { which = EOE_ark_cnt_b_fmatrix value = -1 } }
+			}
+			while = {
+				count = 4
+				limit = { event_target:EOE_ark_res_owner = { check_variable = { which = EOE_ark_cnt_b_amatrix value > 0 } } }
+				add_building = building_EOE_hardlight_artisan_matrix
+				event_target:EOE_ark_res_owner = { change_variable = { which = EOE_ark_cnt_b_amatrix value = -1 } }
+			}
+			while = {
+				count = 4
+				limit = { event_target:EOE_ark_res_owner = { check_variable = { which = EOE_ark_cnt_b_clinic value > 0 } } }
+				add_building = building_EOE_liquefaction_clinic
+				event_target:EOE_ark_res_owner = { change_variable = { which = EOE_ark_cnt_b_clinic value = -1 } }
+			}
+		}
+	}
+}
+
+# 5. 第 5 阶段巨构完工首次启封方舟移动殖民地（Scope = Country）
+EOE_launch_forerunner_ark_mobile_colony = {
+	set_country_flag = EOE_forerunner_ark_active
+	set_country_flag = EOE_forerunner_ark_built
+	EOE_spawn_forerunner_ark_core = {
+		LOCATION = $LOCATION$
+	}
+	if = {
+		limit = { exists = event_target:EOE_forerunner_ark_colony@this }
+		event_target:EOE_forerunner_ark_colony@this = {
+			# 初始预装 2 居住环区划 + 4 硬光铸造熔炉区划 + 2 硬光合成器 + 首批 1600 归复者居民
+			add_district = { district_type = district_halo_ring_housing ignore_cap = yes }
+			add_district = { district_type = district_halo_ring_housing ignore_cap = yes }
+			add_district = { district_type = district_EOE_ark_hardlight_foundry ignore_cap = yes }
+			add_district = { district_type = district_EOE_ark_hardlight_foundry ignore_cap = yes }
+			add_district = { district_type = district_EOE_ark_hardlight_foundry ignore_cap = yes }
+			add_district = { district_type = district_EOE_ark_hardlight_foundry ignore_cap = yes }
+			add_building = building_EOE_hardlight_synthesizer
+			add_building = building_EOE_hardlight_synthesizer
+			create_pop_group = {
+				species = owner_main_species
+				size = 1600
+			}
+		}
+	}
+	EOE_snapshot_forerunner_ark_state = yes
+	# 启动 2 天周期轻量反静默删除看门狗
+	country_event = { id = EOE_ark.20 days = 2 }
+}
+
+# 6. 第二层：命中删船/解散/毁殖民地 on_action 时，在旧实体消失前活体克隆 1:1 刷于原地（Scope = Country）
+# 需调用前已保存 event_target:EOE_ark_dying_ship（可选 event_target:EOE_ark_dying_colony）
+EOE_clone_forerunner_ark_from_live = {
+	if = {
+		limit = {
+			has_country_flag = EOE_forerunner_ark_active
+			NOT = { has_country_flag = EOE_ark_cloning_lock }
+		}
+		set_timed_country_flag = {
+			flag = EOE_ark_cloning_lock
+			days = 2
+		}
+		save_event_target_as = EOE_ark_clone_owner
+
+		# 若旧殖民地仍存活于内存，立刻刷新一次最新快照
+		if = {
+			limit = { exists = event_target:EOE_ark_dying_colony }
+			event_target:EOE_ark_dying_colony = {
+				save_global_event_target_as = EOE_forerunner_ark_colony@prev
+			}
+			EOE_snapshot_forerunner_ark_state = yes
+		}
+
+		# 确定精确原地坐标（优先濒死旧舰位置 -> 隐形空间锚点 -> 首都恒星保底）
+		if = {
+			limit = { exists = event_target:EOE_ark_dying_ship }
+			EOE_spawn_forerunner_ark_core = {
+				LOCATION = event_target:EOE_ark_dying_ship
+			}
+		}
+		else_if = {
+			limit = { exists = event_target:EOE_ark_spatial_anchor@this }
+			EOE_spawn_forerunner_ark_core = {
+				LOCATION = event_target:EOE_ark_spatial_anchor@this
+			}
+		}
+		else = {
+			EOE_spawn_forerunner_ark_core = {
+				LOCATION = capital_star
+			}
+		}
+
+		# 还原全部区划与核心建筑
+		EOE_restore_forerunner_ark_structures_from_snapshot = yes
+
+		# 缓存新方舟舰体与殖民地引用，避免跨多层作用域使用复杂动态后缀
+		if = {
+			limit = { exists = event_target:EOE_forerunner_ark_ship@this }
+			event_target:EOE_forerunner_ark_ship@this = {
+				save_event_target_as = EOE_ark_new_ship_tmp
+			}
+		}
+		if = {
+			limit = { exists = event_target:EOE_forerunner_ark_colony@this }
+			event_target:EOE_forerunner_ark_colony@this = {
+				save_event_target_as = EOE_ark_new_colony_tmp
+			}
+		}
+
+		# 优先直接活体克隆每一个 pop_group（完美保留多物种、特质与思潮）；若旧殖民地已空则按快照人口兜底
+		if = {
+			limit = {
+				exists = event_target:EOE_ark_dying_colony
+				exists = event_target:EOE_ark_new_colony_tmp
+				event_target:EOE_ark_dying_colony = {
+					any_owned_pop_group = { pop_group_size > 0 }
+				}
+			}
+			event_target:EOE_ark_dying_colony = {
+				every_owned_pop_group = {
+					save_event_target_as = EOE_ark_live_src_pg
+					export_trigger_value_to_variable = {
+						trigger = pop_group_size
+						variable = EOE_ark_live_pg_sz
+					}
+					event_target:EOE_ark_new_colony_tmp = {
+						create_pop_group = {
+							pop_group = event_target:EOE_ark_live_src_pg
+							size = prev.EOE_ark_live_pg_sz
+						}
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { exists = event_target:EOE_ark_new_colony_tmp }
+			event_target:EOE_ark_new_colony_tmp = {
+				create_pop_group = {
+					species = owner_main_species
+					size = event_target:EOE_ark_clone_owner.EOE_ark_snap_pops
+				}
+			}
+		}
+
+		# 清理可能残留的无殖民地空壳旧船（在 EOE_ark_cloning_lock 保护下不会递归触发）
+		if = {
+			limit = {
+				exists = event_target:EOE_ark_dying_ship
+				exists = event_target:EOE_ark_new_ship_tmp
+				NOT = { event_target:EOE_ark_dying_ship = { is_same_value = event_target:EOE_ark_new_ship_tmp } }
+			}
+			delete_ship = event_target:EOE_ark_dying_ship
+		}
+
+		EOE_snapshot_forerunner_ark_state = yes
+	}
+}
+
+# 7. 第三层：被静默 delete_ship / delete_fleet / 删星系代码命中后，由阴影快照看门狗原地重建（Scope = Country）
+EOE_respawn_forerunner_ark_from_snapshot = {
+	if = {
+		limit = {
+			has_country_flag = EOE_forerunner_ark_active
+			NOT = { has_country_flag = EOE_ark_cloning_lock }
+		}
+		set_timed_country_flag = {
+			flag = EOE_ark_cloning_lock
+			days = 2
+		}
+		save_event_target_as = EOE_ark_snap_respawn_owner
+
+		# 优先在隐形空间锚点精确原地刷出；若整个星系被超武抹除则安全回退至首都恒星
+		if = {
+			limit = { exists = event_target:EOE_ark_spatial_anchor@this }
+			EOE_spawn_forerunner_ark_core = {
+				LOCATION = event_target:EOE_ark_spatial_anchor@this
+			}
+		}
+		else = {
+			EOE_spawn_forerunner_ark_core = {
+				LOCATION = capital_star
+			}
+		}
+
+		# 若快照尚未记录过区划（例如旧存档升级后首次自愈补发），则自动装填完整初始方舟配置
+		if = {
+			limit = {
+				check_variable = { which = EOE_ark_snap_d_housing value <= 0 }
+				check_variable = { which = EOE_ark_snap_d_foundry value <= 0 }
+				exists = event_target:EOE_forerunner_ark_colony@this
+			}
+			event_target:EOE_forerunner_ark_colony@this = {
+				add_district = { district_type = district_halo_ring_housing ignore_cap = yes }
+				add_district = { district_type = district_halo_ring_housing ignore_cap = yes }
+				add_district = { district_type = district_EOE_ark_hardlight_foundry ignore_cap = yes }
+				add_district = { district_type = district_EOE_ark_hardlight_foundry ignore_cap = yes }
+				add_district = { district_type = district_EOE_ark_hardlight_foundry ignore_cap = yes }
+				add_district = { district_type = district_EOE_ark_hardlight_foundry ignore_cap = yes }
+				add_building = building_EOE_hardlight_synthesizer
+				add_building = building_EOE_hardlight_synthesizer
+			}
+		}
+		else = {
+			EOE_restore_forerunner_ark_structures_from_snapshot = yes
+		}
+
+		if = {
+			limit = { exists = event_target:EOE_forerunner_ark_colony@this }
+			if = {
+				limit = { check_variable = { which = EOE_ark_snap_pops value < 1000 } }
+				set_variable = { which = EOE_ark_snap_pops value = 1600 }
+			}
+			event_target:EOE_forerunner_ark_colony@this = {
+				create_pop_group = {
+					species = owner_main_species
+					size = event_target:EOE_ark_snap_respawn_owner.EOE_ark_snap_pops
+				}
+			}
+		}
+
+		EOE_snapshot_forerunner_ark_state = yes
+	}
+}
+
+# 8. 方舟铸环核心效果：完全遵循原版 00_ring_world.txt 逻辑，在目标星系拆解死寂星体并铸造标准半径 45 的完整 4 段可殖民环形世界（Scope = Solar System）
+# 参数：$OWNER$ = 帝国
+EOE_ark_forge_complete_ringworld_effect = {
+	set_star_flag = ring_world_built
+	remove_system_terraforming_candidates = yes
+	every_system_planet = {
+		limit = { is_star = no }
+		clear_consecration_effect = yes
+		remove_planet = yes
+	}
+	set_asteroid_belt = {
+		radius = 0
+	}
+	every_system_ambient_object = {
+		limit = {
+			OR = {
+				is_ambient_object_type = large_debris_object
+				is_ambient_object_type = medium_debris_01_object
+				is_ambient_object_type = medium_debris_02_object
+				is_ambient_object_type = small_debris_object
+			}
+		}
+		destroy_ambient_object = this
+	}
+	star = {
+		set_planet_flag = has_megastructure
+	}
+	$OWNER$ = {
+		set_country_flag = has_built_or_repaired_megastructure
+		set_country_flag = has_ring_world
+	}
+	# 四象限（0° / 90° / 180° / 270°）各经由原版 ring_world_2 锚点（orbit_distance = 45）铸造 1 段科技区 + 1 段接缝区 + 1 段可殖民区
+	EOE_ark_spawn_ringworld_quadrant = { ANGLE = 0   HAB_NAME = "NAME_Habitable_Section_A" OWNER = $OWNER$ }
+	EOE_ark_spawn_ringworld_quadrant = { ANGLE = 90  HAB_NAME = "NAME_Habitable_Section_B" OWNER = $OWNER$ }
+	EOE_ark_spawn_ringworld_quadrant = { ANGLE = 180 HAB_NAME = "NAME_Habitable_Section_C" OWNER = $OWNER$ }
+	EOE_ark_spawn_ringworld_quadrant = { ANGLE = 270 HAB_NAME = "NAME_Habitable_Section_D" OWNER = $OWNER$ }
+}
+
+EOE_ark_spawn_ringworld_quadrant = {
+	# 严格复刻原版 ring_world_2_intermediate -> ring_world_3_intermediate 坐标定位：
+	# spawn_planet 不接受 orbit_distance/orbit_angle，必须先用 spawn_megastructure 在半径 45 与对应象限角放置临时锚点，
+	# 再以 location = 锚点 + orbit_angle_offset = 30 / 0 / -30 生成三段环带，最后立即移除临时锚点。
+	spawn_megastructure = {
+		type = "ring_world_2"
+		orbit_angle = $ANGLE$
+		orbit_distance = 45
+		owner = $OWNER$
+		graphical_culture = $OWNER$
+		planet = star
+		init_effect = {
+			save_event_target_as = EOE_rw_quad_anchor
+		}
+	}
+	spawn_planet = {
+		class = "pc_ringworld_tech"
+		location = event_target:EOE_rw_quad_anchor
+		orbit_angle_offset = 30
+		init_effect = {
+			set_name = "NAME_Ring_Section"
+			set_planet_entity = {
+				entity = "ringworld_tech_entity_01_entity"
+				graphical_culture = $OWNER$
+			}
+			set_surveyed = { surveyed = yes surveyor = $OWNER$ }
+			set_all_comms_surveyed = yes
+			set_planet_flag = megastructure
+		}
+	}
+	spawn_planet = {
+		class = "pc_ringworld_seam"
+		location = event_target:EOE_rw_quad_anchor
+		init_effect = {
+			set_name = "NAME_Ring_Section"
+			set_planet_entity = {
+				entity = "ringworld_seam_entity_01_entity"
+				graphical_culture = $OWNER$
+			}
+			set_surveyed = { surveyed = yes surveyor = $OWNER$ }
+			set_all_comms_surveyed = yes
+			set_planet_flag = megastructure
+		}
+	}
+	spawn_planet = {
+		class = "pc_ringworld_habitable"
+		location = event_target:EOE_rw_quad_anchor
+		orbit_angle_offset = -30
+		init_effect = {
+			set_name = $HAB_NAME$
+			set_planet_entity = {
+				entity = "ringworld_habitable_entity_01_entity"
+				graphical_culture = $OWNER$
+			}
+			set_surveyed = { surveyed = yes surveyor = $OWNER$ }
+			set_all_comms_surveyed = yes
+			clear_blockers = yes
+			trigger_megastructure_icon = yes
+			set_planet_flag = megastructure
+		}
+	}
+	remove_megastructure = event_target:EOE_rw_quad_anchor
+}
+
+# 9. 方舟铸环期间锁定 / 解锁移动舰体辅助效果（Scope = Country）
+EOE_lock_forerunner_ark_fleet = {
+	set_country_flag = EOE_ark_forging_in_progress
+	every_owned_fleet = {
+		limit = {
+			any_owned_ship = { is_ship_size = EOE_forerunner_ark }
+		}
+		clear_orders = yes
+		set_event_locked = yes
+		set_fleet_flag = EOE_ark_forging_locked
+	}
+}
+
+EOE_unlock_forerunner_ark_fleet = {
+	remove_country_flag = EOE_ark_forging_in_progress
+	every_owned_fleet = {
+		limit = {
+			OR = {
+				has_fleet_flag = EOE_ark_forging_locked
+				any_owned_ship = { is_ship_size = EOE_forerunner_ark }
+			}
+		}
+		remove_fleet_flag = EOE_ark_forging_locked
+		set_event_locked = no
+	}
+}

@@ -1,0 +1,57 @@
+﻿l_english:
+ # ============================================================================
+ # Phase 3 Wave B - W5 Radical Lv3 Bio-Colossus: Ecological Assimilation Deluge
+ # ============================================================================
+ PLANET_KILLER_EOE_BIO_FLOOD_RAIN:0 "Ecological Assimilation Fog-Bomb"
+ PLANET_KILLER_EOE_BIO_FLOOD_RAIN_DESC:0 "A Colossus-scale high-density bio-gel dispersal array. Once charged, it unleashes a planet-wide living fluid assimilation downpour across the target atmosphere—dissolving hostile garrisons and surface blockers, instantaneously reshaping all organic populations into our founder species, seizing planetary control, and bathing the biosphere in a lasting surge of vital growth (or seeding an initial founder pop cluster on uninhabited or inorganic worlds)."
+ PLANET_KILLER_EOE_BIO_FLOOD_RAIN_ACTION:0 "Unleash Assimilation Rain"
+ FLEETORDER_DESTROY_PLANET_WITH_PLANET_KILLER_EOE_BIO_FLOOD_RAIN:0 "Preparing to unleash Ecological Assimilation Rain on $PLANET|Y$"
+ MESSAGE_DESC_FOR_PLANET_KILLER_EOE_BIO_FLOOD_RAIN:0 "was engulfed in Ecological Assimilation Rain by"
+ EOE_bio_flood_rain_invalid_target_tt:0 "§R$TRIGGER_FAIL$Target must be a hostile/crisis colony, a pre-FTL world, or an uncolonized habitable world not held by a non-hostile empire§!"
+
+ tech_pk_EOE_bio_flood_rain:0 "Ecological Assimilation Fog-Bomb"
+ tech_pk_EOE_bio_flood_rain_desc:0 "The apex planetary assimilation weapon of Tier-3 Bio-Flood evolution: a Colossus dispersal chamber that detonates hyper-active fluid gel charges in the troposphere, folding an entire habitable world into the living tide in a single irreversible downpour."
+
+ opinion_EOE_bio_flood_rained_world:0 "Drowned a World in Assimilation Rain"
+ opinion_EOE_bio_flood_rained_my_world:0 "Engulfed Our Colony in Assimilation Rain"
+
+ EOE_bio_flood_rain_aftermath:0 "Gel-Rain Ecological Bloom"
+ EOE_bio_flood_rain_aftermath_desc:0 "A global downpour saturated with living nutrient gel has completely revitalized this world's biosphere. Lingering assimilation mist continues to enrich soil and atmosphere, accelerating growth, stability, and output."
+
+ EOE_bf_colossus.2.name:0 "Global Gel Rainfall: Biosphere Folded"
+ EOE_bf_colossus.2.desc:0 "The Ecological Assimilation Fog-Bomb launched by our Colossus has dispersed cleanly across the stratosphere of [From.GetName]. Within hours, towering pale-gold clouds condensed into a warm, viscous global downpour that seeped into every city, bunker, and ocean.\n\nAs local resistance fell silent, the planet's organic inhabitants were seamlessly remade into our founder species. The entire world now beats in unison with the Bio-Flood, and its vast genomic catalog has been uploaded directly into our empire's genetic codex."
+ EOE_bf_colossus.2.a:0 "§RAnother world joins the tide beneath gentle rain.§!"
+ EOE_bf_colossus.2.a.tt:0 "[From.GetName] has been seized and assimilated into our empire, clearing enemy armies and planetary blockers while granting §G$EOE_bio_flood_rain_aftermath$§!.\nGains substantial Fluid Biomass, Fluid Predation progress, and Genetic Codex samples (Total samples: §Y[Root.EOE_gene_codex_samples]§!, Active stacks: §G[Root.EOE_gene_codex_stacks]§!)."
+
+ # ============================================================================
+ # Phase 3 Wave B - W6 Hezi Adv Research cat4 B2 & Genetic Codex Synergy
+ # ============================================================================
+ EOE_bio_flood_gene_codex_mastery:0 "Broad-Spectrum Genetic Codex Mastery"
+ EOE_bio_flood_gene_codex_mastery_desc:0 "Our fluid hive-substrate has woven exotic genomic sequences harvested from alien empires, space fauna, and ancient leviathans into its living matrix. Every cataloged sample permanently enhances fleet bio-hull, armor, army lethality, society research, and population growth up to the mastery cap."
+
+ EOE_leader.10.gene_plunder:0 "§RInitiate 'Broad-Spectrum Gel-Genome Analysis'§!"
+ EOE_leader.10.gene_plunder.require:0 "Radical Bio-Flood path exclusive; requires §YFluid Infiltration Warfare Doctrine§!. Costs §Y1500§! Advanced Research Points and takes §Y540 days§!.\nEstablishes the cross-species Genetic Codex: immediately logs baseline samples and activates §G$EOE_bio_flood_gene_codex_mastery$§!, progressively enhancing Ship Hull, Ship Armor, Army Damage, Society Research, and Pop Growth. Defeating space fauna/leviathans, conquering new species classes, stealing genetic codices via espionage, and firing the Bio-Colossus all expand the Codex."
+ EOE_leader.10.gene_plunder.response:0 "If we have chosen to treat the entire galaxy as a living gene pool, not a single drop of exotic biology should go to waste—whether planetary citizens, drifting space amoebae, or primordial leviathans. Once research completes, I will wire this broad-spectrum gel transcription matrix into every fleet and bio-lab we command."
+ EOE_leader.10.gene_plunder_busy:0 "§YResearching§! Broad-Spectrum Gel-Genome Analysis"
+ EOE_leader.10.gene_plunder_done:0 "§G✓ Completed§! Broad-Spectrum Gel-Genome Analysis"
+ EOE_adv_task_gene_plunder:0 "§YIn Progress — Building Broad-Spectrum Gel-Genome Transcription Matrix§!"
+
+ EOE_leader.32.name:0 "Broad-Spectrum Gel-Genome Analysis: Matrix Online"
+ EOE_leader.32.desc:0 "Our cross-species gel transcription matrix is now fully operational. Our living fluid no longer merely overwrites a target's cellular architecture—it reverse-reads, distills, and permanently archives the finest physiological adaptations at the exact instant of assimilation or harvest.\n\nFrom wandering spaceborne fauna and dreaded leviathans to conquered alien lineages and pilfered genomic vaults, every evolutionary triumph in the galaxy now fuels the relentless ascent of the Bio-Flood."
+ EOE_leader.32.a:0 "§RThe evolutionary harvest of the galaxy belongs to us.§!"
+ EOE_leader.32.tooltip:0 "Activates the §YBroad-Spectrum Genetic Codex§!, logs baseline samples (Total samples: §Y[Root.EOE_gene_codex_samples]§!, Active stacks: §G[Root.EOE_gene_codex_stacks]§!), adds Fluid Predation progress, and refreshes §G$EOE_bio_flood_gene_codex_mastery$§!."
+
+ EOE_bf_codex.21.name:0 "Void-Fauna Harvest: Exotic Genome Archived"
+ EOE_bf_codex.21.desc:0 "Following our fleet's victory over a host of spaceborne fauna, bio-recovery skiffs swiftly secured viable cellular tissues before vacuum decay could set in. Processed through our broad-spectrum gel transcription matrix, their radiation-hardened void physiology has been permanently encoded into the empire's Genetic Codex."
+ EOE_bf_codex.21.a:0 "Splice these void-adapted traits into the living tide."
+ EOE_bf_codex.21.a.tt:0 "Gains a new Genetic Codex sample (Total samples: §Y[Root.EOE_gene_codex_samples]§!, Active stacks: §G[Root.EOE_gene_codex_stacks]§!), advances the §YBreed Bio-Fleet§! objective, adds Fluid Predation progress, and refreshes §G$EOE_bio_flood_gene_codex_mastery$§!."
+
+ EOE_bf_codex.22.name:0 "Leviathan Deconstruction: Primordial Genomic Leap"
+ EOE_bf_codex.22.desc:0 "As the ancient guardian collapsed into the void, our fluid salvage swarms descended immediately upon its still-pulsing colossal remains. This mythic organism embodies evolutionary marvels far beyond ordinary civilizations—and our broad-spectrum gel kilns are already transcribing its structure across the entire empire."
+ EOE_bf_codex.22.a:0 "§REven primordial titans become fuel for the Flood!§!"
+ EOE_bf_codex.22.a.tt:0 "Gains multiple rare Genetic Codex samples (Total samples: §Y[Root.EOE_gene_codex_samples]§!, Active stacks: §G[Root.EOE_gene_codex_stacks]§!), substantial Society Research, §YBreed Bio-Fleet§! crisis progress, and substantial Fluid Predation progress, immediately refreshing §G$EOE_bio_flood_gene_codex_mastery$§!."
+
+ EOE_bf_codex.26.name:0 "New Species Class Cataloged: Colony Genome Archived"
+ EOE_bf_codex.26.desc:0 "With [From.GetName] brought under our control, fluid sampling teams captured complete live genomic profiles from an organic species class never before archived in our vaults. Our broad-spectrum gel matrix has compiled its metabolic, immune, and neural models, elevating the entire empire's biological adaptability."
+ EOE_bf_codex.26.a:0 "Seek out every uncataloged lineage across the stars."
+ EOE_bf_codex.26.a.tt:0 "First-time cataloging of new organic species class(es) on this world: gains Genetic Codex sample(s) (Total samples: §Y[Root.EOE_gene_codex_samples]§!, Active stacks: §G[Root.EOE_gene_codex_stacks]§!), Fluid Predation progress, and refreshes §G$EOE_bio_flood_gene_codex_mastery$§!."

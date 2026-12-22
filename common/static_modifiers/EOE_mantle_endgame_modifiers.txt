@@ -1,0 +1,13 @@
+# ============================================================================
+# 温和线 Lv5「万物衣钵·永恒承继」终局守护者永久帝国修正
+# ============================================================================
+
+EOE_mantle_eternal_custodian = {
+	icon = "gfx/interface/icons/modifiers/mod_diplo_weight_mult.dds"
+	diplo_weight_mult = 0.50
+	country_unity_produces_mult = 0.30
+	all_technology_research_speed = 0.25
+	planet_stability_add = 10
+	country_sr_EOE_hardlight_produces_mult = 0.30
+	country_naval_cap_mult = 0.35
+}

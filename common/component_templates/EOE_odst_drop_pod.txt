@@ -1,0 +1,39 @@
+utility_component_template = {
+	key = "EOE_ODST_DROP_POD"
+	size = aux
+	icon = "GFX_ship_part_EOE_odst_drop_pod"
+	icon_frame = 1
+	power = -15
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 15
+		}
+	}
+
+	ship_modifier = {
+		EOE_odst_drop_pod_count = 1
+	}
+
+	scripted_action = { EOE_drop_odst_action }
+
+	custom_tooltip = "EOE_ODST_DROP_POD_TOOLTIP"
+
+	potential = {
+		from = {
+			has_origin = origin_transfur_eevee
+			is_ai = no
+		}
+		OR = {
+			is_ship_class = shipclass_military
+			is_ship_class = shipclass_military_special
+		}
+	}
+
+	component_set = "EOE_ODST_DROP_POD"
+	should_ai_use = no
+
+	ai_weight = {
+		weight = 0
+	}
+}

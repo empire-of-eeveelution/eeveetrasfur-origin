@@ -1,0 +1,68 @@
+# ============================================================================
+# Engine-linked targeting trigger for PLANET_KILLER_EOE_BIO_FLOOD_RAIN
+# Scope: this = target planet, from = firing Colossus ship
+# Targets hostile/primitive/crisis habitable worlds or unowned habitable worlds
+# ============================================================================
+can_destroy_planet_with_PLANET_KILLER_EOE_BIO_FLOOD_RAIN = {
+	custom_tooltip = {
+		fail_text = cant_target_this_planet
+		NOT = { has_planet_flag = EOE_keyship_interior_planet }
+	}
+	custom_tooltip = {
+		fail_text = is_own_consecrated_world
+		NOT = { has_planet_flag = consecrated@from.owner }
+	}
+	custom_tooltip = {
+		fail_text = is_not_a_habitable_planet_or_megastructure
+		is_a_habitable_planet_megastructure = yes
+	}
+	custom_tooltip = {
+		fail_text = is_shielded
+		NOR = {
+			is_planet_class = pc_shielded
+			is_planet_class = pc_ringworld_shielded
+			is_planet_class = pc_habitat_shielded
+		}
+	}
+	custom_tooltip = {
+		fail_text = lathe_cant_colossus
+		NOT = { is_planet_class = pc_cosmogenesis_world }
+	}
+	custom_tooltip = {
+		fail_text = cant_target_this_planet
+		NOT = { is_planet_class = pc_ai }
+	}
+	custom_tooltip = {
+		fail_text = fotd_cant_collossus
+		NOT = { has_planet_flag = fotd_seperatist_planet@from.owner }
+		exists = from.owner
+		from.owner = {
+			NOT = { has_country_flag = fotd_seperatist_country@from.owner }
+		}
+	}
+	custom_tooltip = {
+		fail_text = EOE_bio_flood_rain_invalid_target_tt
+		OR = {
+			planet_is_hostile_or_crisis = yes
+			AND = {
+				exists = owner
+				owner = {
+					is_country_type = primitive
+				}
+			}
+			AND = {
+				NOT = { exists = owner }
+				is_colony = no
+				OR = {
+					NOT = { exists = space_owner }
+					space_owner = {
+						OR = {
+							is_same_value = from.owner
+							is_at_war_with = from.owner
+						}
+					}
+				}
+			}
+		}
+	}
+}

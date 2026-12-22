@@ -1,0 +1,20 @@
+# Granted by EOE_leader.24 (or auto-synced when unlocking reverse-engineered Forerunner components), never by random tech draw.
+tech_EOE_forerunner_hardlight = {
+	area = physics
+	category = { particles }
+	tier = 5
+	cost = 50000
+	is_rare = yes
+	is_reverse_engineerable = no
+	weight = 0
+	potential = {
+		OR = {
+			has_country_flag = research_EOE_hardlight_industry
+			has_country_flag = can_research_forerunner_hardlight_cannon
+			has_country_flag = can_research_forerunner_computer
+			has_country_flag = can_research_forerunner_thruster
+			has_country_flag = beat_didact
+		}
+	}
+	ai_weight = { factor = 0 }
+}

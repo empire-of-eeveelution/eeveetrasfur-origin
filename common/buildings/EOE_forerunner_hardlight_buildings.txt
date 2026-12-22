@@ -1,0 +1,92 @@
+# Halo 4 Forerunner Hardlight Industrial Buildings
+
+building_EOE_hardlight_synthesizer = {
+	base_buildtime = 480
+	category = manufacturing
+	building_sets = { industrial factory foundry }
+
+	potential = {
+		NOT = { has_modifier = resort_colony }
+		NOT = { has_modifier = slave_colony }
+	}
+
+	prerequisites = { "tech_EOE_forerunner_hardlight" }
+
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = 800
+			alloys = 200
+		}
+		upkeep = {
+			energy = 5
+		}
+	}
+
+	planet_modifier = {
+		job_EOE_hardlight_engineer_add = 200
+		job_EOE_hardlight_engineer_automated_workforce_mult = 1.0
+	}
+}
+
+building_EOE_hardlight_foundry_matrix = {
+	base_buildtime = 600
+	base_cap_amount = 1
+	category = manufacturing
+	building_sets = { industrial foundry }
+
+	potential = {
+		NOT = { has_modifier = resort_colony }
+		NOT = { has_modifier = slave_colony }
+	}
+
+	prerequisites = { "tech_EOE_forerunner_hardlight" }
+
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = 1000
+			alloys = 200
+			sr_EOE_hardlight = 25
+		}
+		upkeep = {
+			energy = 10
+		}
+	}
+
+	planet_modifier = {
+		planet_metallurgists_alloys_produces_add = 3
+		planet_metallurgists_sr_EOE_hardlight_upkeep_add = 0.1
+	}
+}
+
+building_EOE_hardlight_artisan_matrix = {
+	base_buildtime = 600
+	base_cap_amount = 1
+	category = manufacturing
+	building_sets = { industrial factory }
+
+	potential = {
+		NOT = { has_modifier = resort_colony }
+		NOT = { has_modifier = slave_colony }
+	}
+
+	prerequisites = { "tech_EOE_forerunner_hardlight" }
+
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = 1000
+			alloys = 200
+			sr_EOE_hardlight = 25
+		}
+		upkeep = {
+			energy = 10
+		}
+	}
+
+	planet_modifier = {
+		planet_artisans_consumer_goods_produces_add = 6
+		planet_artisans_sr_EOE_hardlight_upkeep_add = 0.1
+	}
+}

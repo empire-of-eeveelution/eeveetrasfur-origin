@@ -1,0 +1,41 @@
+pc_halo_ring_world = {
+	entity = "halo_ring_entity"
+	entity_scale = 1.0
+	icon = GFX_planet_type_ringworld
+	fixed_entity_scale = yes
+
+	atmosphere_color		= hsv { 0.075 0.13 1.5 }
+	atmosphere_intensity	= 1.0
+	atmosphere_width		= 1.0
+
+	star = no
+
+	min_distance_from_sun = 0
+	max_distance_from_sun = 0
+	
+	modifier = {
+		planet_max_districts_add = 3
+		planet_orbital_bombardment_damage = -0.5
+		pop_housing_usage_mult = -0.10
+	}
+
+	spawn_odds = 0
+
+	extra_orbit_size = 0
+	extra_planet_count = 0
+
+	chance_of_ring = 0
+
+	planet_size = { min = 20 max = 35 }
+
+	colonizable = yes
+	ideal = yes
+	district_set = halo_ring
+	starting_district = district_halo_ring_housing
+	starting_planet = no
+	show_city = yes
+	
+	is_artificial_planet = no
+
+	carry_cap_per_free_district = 1
+}

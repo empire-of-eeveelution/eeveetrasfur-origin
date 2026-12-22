@@ -1,0 +1,72 @@
+spriteTypes = {	
+spriteType = {
+	name = "GFX_inner_forerunner_shield_world"
+	textureFile = "gfx/event_pictures/pc_halo_shield_world_sky.dds"
+	masking_texture = "gfx/interface/situation_log/event_mask.dds"
+}
+spriteType = {
+	name = "GFX_forerunner_sentine_base"
+	textureFile = "gfx/event_pictures/forerunner_sentine_base.dds"
+	masking_texture = "gfx/interface/situation_log/event_mask.dds"
+}
+spriteType = {
+	name = "GFX_forerunner_hub"
+	textureFile = "gfx/event_pictures/forerunner_hub.dds"
+	masking_texture = "gfx/interface/situation_log/event_mask.dds"
+}
+spriteType = {
+	name = "GFX_forerunner_neural_network_lab"
+	textureFile = "gfx/event_pictures/forerunner_neural_network_lab.dds"
+	masking_texture = "gfx/interface/situation_log/event_mask.dds"
+}
+spriteType = {
+	name = "GFX_forerunner_recombine"
+	textureFile = "gfx/event_pictures/forerunner_recombine.dds"
+	masking_texture = "gfx/interface/situation_log/event_mask.dds"
+}
+spriteType = {
+	name = "GFX_forerunner_scanner"
+	textureFile = "gfx/event_pictures/forerunner_scanner.dds"
+	masking_texture = "gfx/interface/situation_log/event_mask.dds"
+}
+spriteType = {
+	name = "GFX_forerunner_requiem"
+	textureFile = "gfx/event_pictures/forerunner_requiem.dds"
+	masking_texture = "gfx/interface/situation_log/event_mask.dds"
+}
+spriteType = {
+	name = "GFX_no_video_feed"
+	textureFile = "gfx/event_pictures/no_video_feed.dds"
+	masking_texture = "gfx/interface/situation_log/event_mask.dds"
+}
+spriteType = {
+	name = "GFX_didact_attack"
+	textureFile = "gfx/event_pictures/didact_attack.dds"
+	masking_texture = "gfx/interface/situation_log/event_mask.dds"
+}
+spriteType = {
+	name = "GFX_eevee_future"
+	textureFile = "gfx/event_pictures/eevee_future.dds"
+	masking_texture = "gfx/interface/situation_log/event_mask.dds"
+}
+spriteType = {
+	name = "GFX_ship_forerunner_hardlight_cannon"
+	textureFile = "gfx/interface/icons/ship_parts/forerunner_hardlight_cannon.dds"
+}
+spriteType = {
+	name = "GFX_ship_forerunner_computer"
+	textureFile = "gfx/interface/icons/ship_parts/forerunner_computer.dds"
+}
+spriteType = {
+	name = "GFX_ship_forerunner_thrusters"
+	textureFile = "gfx/interface/icons/ship_parts/forerunner_thrusters.dds"
+}
+spriteType = {
+	name = "GFX_EOE_big_event_1"
+	textureFile = "gfx/event_pictures/EOE_big_event_1.dds"
+}
+spriteType = {
+	name = "GFX_end_text_1"
+	textureFile = "gfx/event_pictures/EOE_end_event.dds"
+}
+}

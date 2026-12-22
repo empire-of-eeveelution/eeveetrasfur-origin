@@ -1,0 +1,29 @@
+spriteTypes = {
+	# 高级科研系统主视觉：先行者神经网络实验室横幅
+	spriteType = {
+		name = "GFX_EOE_adv_nn_lab"
+		textureFile = "gfx/event_pictures/forerunner_neural_network_lab.dds"
+	}
+	# 分隔条（深绿渐变细条）
+	spriteType = {
+		name = "GFX_EOE_adv_strip"
+		textureFile = "gfx/event_pictures/EOE_end_event.dds"
+	}
+	# 任务监控进度条：全息扫描线动画（青蓝光束在条框内循环滚动）
+	spriteType = {
+		name = "GFX_EOE_adv_progress"
+		textureFile = "gfx/interface/EOE_ui/adv_progress_frame.dds"
+		animation = {
+			animationmaskfile = "gfx/interface/EOE_ui/adv_progress_mask.dds"
+			animationtexturefile = "gfx/interface/EOE_ui/adv_progress_scan.dds"
+			animationrotation = 0.0
+			animationlooping = yes
+			animationtime = 45
+			animationdelay = 0.0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+	}
+}

@@ -1,0 +1,103 @@
+spriteTypes = {
+	# ========================================================================
+	# 鸿蒙之眼（Eye of Harmony）五阶段事件图片（450x150）
+	# ========================================================================
+	spriteType = {
+		name = "GFX_evt_EOE_eye_of_harmony_stage_0"
+		texturefile = "gfx/event_pictures/EOE_eye_of_harmony_stage_0.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_EOE_eye_of_harmony_stage_1"
+		texturefile = "gfx/event_pictures/EOE_eye_of_harmony_stage_1.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_EOE_eye_of_harmony_stage_2"
+		texturefile = "gfx/event_pictures/EOE_eye_of_harmony_stage_2.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_EOE_eye_of_harmony_stage_3"
+		texturefile = "gfx/event_pictures/EOE_eye_of_harmony_stage_3.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_EOE_eye_of_harmony_stage_4"
+		texturefile = "gfx/event_pictures/EOE_eye_of_harmony_stage_4.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+
+	# ========================================================================
+	# 鸿蒙之眼（Eye of Harmony）五阶段巨构面板背景图（570x222）
+	# ========================================================================
+	spriteType = {
+		name = "GFX_megastructure_EOE_eye_of_harmony_stage_0_background"
+		textureFile = "gfx/interface/planetview/megastructure_background/EOE_eye_of_harmony_stage_0.dds"
+	}
+	spriteType = {
+		name = "GFX_megastructure_EOE_eye_of_harmony_stage_1_background"
+		textureFile = "gfx/interface/planetview/megastructure_background/EOE_eye_of_harmony_stage_1.dds"
+	}
+	spriteType = {
+		name = "GFX_megastructure_EOE_eye_of_harmony_stage_2_background"
+		textureFile = "gfx/interface/planetview/megastructure_background/EOE_eye_of_harmony_stage_2.dds"
+	}
+	spriteType = {
+		name = "GFX_megastructure_EOE_eye_of_harmony_stage_3_background"
+		textureFile = "gfx/interface/planetview/megastructure_background/EOE_eye_of_harmony_stage_3.dds"
+	}
+	spriteType = {
+		name = "GFX_megastructure_EOE_eye_of_harmony_stage_4_background"
+		textureFile = "gfx/interface/planetview/megastructure_background/EOE_eye_of_harmony_stage_4.dds"
+	}
+
+	# ========================================================================
+	# 鸿蒙之眼（Eye of Harmony）巨构建造菜单与大纲图标（52x52，兼容更多巨构/UIOD）
+	# ========================================================================
+	spriteType = {
+		name = "GFX_EOE_eye_of_harmony_0_build_icon"
+		textureFile = "gfx/interface/icons/technologies/tech_EOE_eye_of_harmony.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_eye_of_harmony_1_build_icon"
+		textureFile = "gfx/interface/icons/technologies/tech_EOE_eye_of_harmony.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_eye_of_harmony_2_build_icon"
+		textureFile = "gfx/interface/icons/technologies/tech_EOE_eye_of_harmony.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_eye_of_harmony_3_build_icon"
+		textureFile = "gfx/interface/icons/technologies/tech_EOE_eye_of_harmony.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_eye_of_harmony_4_build_icon"
+		textureFile = "gfx/interface/icons/technologies/tech_EOE_eye_of_harmony.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_eye_of_harmony_0_outliner_icon"
+		textureFile = "gfx/interface/icons/technologies/tech_EOE_eye_of_harmony.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_eye_of_harmony_1_outliner_icon"
+		textureFile = "gfx/interface/icons/technologies/tech_EOE_eye_of_harmony.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_eye_of_harmony_2_outliner_icon"
+		textureFile = "gfx/interface/icons/technologies/tech_EOE_eye_of_harmony.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_eye_of_harmony_3_outliner_icon"
+		textureFile = "gfx/interface/icons/technologies/tech_EOE_eye_of_harmony.dds"
+	}
+	spriteType = {
+		name = "GFX_EOE_eye_of_harmony_4_outliner_icon"
+		textureFile = "gfx/interface/icons/technologies/tech_EOE_eye_of_harmony.dds"
+	}
+}

@@ -1,0 +1,206 @@
+# ============================================================================
+# 液化同化扩展 · Phase 3 双轨 5 阶阶段突破特殊项目（4 + 4 = 8 项）
+# 遵循 Stellaris 4.6 原版 nemesis / force_of_will 阶段突破规范：
+#   - 达成当前阶段后由升阶事件派发下一阶突破特殊项目
+#   - 项目完成设置 flag 并弹出简报事件，待流态质能 / 衣钵共鸣同步达标后自动解锁下一阶段
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# 一、激进线「生物洪流」突破项目（Lv1→Lv2 / Lv2→Lv3 / Lv3→Lv4 / Lv4→Lv5）
+# ----------------------------------------------------------------------------
+
+special_project = {
+	key = "EOE_BIO_FLOOD_SP_1"
+	cost = 3000
+	days_to_research = 0
+	tech_department = society_technology
+	picture = GFX_evt_genetic_modification
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	event_chain = EOE_bio_flood_chain
+	location = no
+
+	event_scope = country_event
+
+	requirements = {
+	}
+
+	on_success = {
+		set_country_flag = EOE_bio_flood_sp_1_complete
+		country_event = { id = EOE_phase3_prog.15 }
+	}
+
+	on_fail = {
+	}
+}
+
+special_project = {
+	key = "EOE_BIO_FLOOD_SP_2"
+	cost = 6000
+	days_to_research = 0
+	tech_department = society_technology
+	picture = GFX_evt_genetic_modification
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	event_chain = EOE_bio_flood_chain
+	location = no
+
+	event_scope = country_event
+
+	requirements = {
+	}
+
+	on_success = {
+		set_country_flag = EOE_bio_flood_sp_2_complete
+		country_event = { id = EOE_phase3_prog.25 }
+	}
+
+	on_fail = {
+	}
+}
+
+special_project = {
+	key = "EOE_BIO_FLOOD_SP_3"
+	cost = 12000
+	days_to_research = 0
+	tech_department = society_technology
+	picture = GFX_evt_genetic_modification
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	event_chain = EOE_bio_flood_chain
+	location = no
+
+	event_scope = country_event
+
+	requirements = {
+	}
+
+	on_success = {
+		set_country_flag = EOE_bio_flood_sp_3_complete
+		country_event = { id = EOE_phase3_prog.35 }
+	}
+
+	on_fail = {
+	}
+}
+
+special_project = {
+	key = "EOE_BIO_FLOOD_SP_4"
+	cost = 24000
+	days_to_research = 0
+	tech_department = society_technology
+	picture = GFX_evt_genetic_modification
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	event_chain = EOE_bio_flood_chain
+	location = no
+
+	event_scope = country_event
+
+	requirements = {
+	}
+
+	on_success = {
+		set_country_flag = EOE_bio_flood_sp_4_complete
+		country_event = { id = EOE_phase3_prog.45 }
+	}
+
+	on_fail = {
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 二、温和线「万物衣钵」突破项目（Lv1→Lv2 / Lv2→Lv3 / Lv3→Lv4 / Lv4→Lv5）
+# ----------------------------------------------------------------------------
+
+special_project = {
+	key = "EOE_MANTLE_SP_1"
+	cost = 3000
+	days_to_research = 0
+	tech_department = society_technology
+	picture = GFX_evt_society_research
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	event_chain = EOE_mantle_reclaimer_chain
+	location = no
+
+	event_scope = country_event
+
+	requirements = {
+	}
+
+	on_success = {
+		set_country_flag = EOE_mantle_sp_1_complete
+		country_event = { id = EOE_phase3_prog.115 }
+	}
+
+	on_fail = {
+	}
+}
+
+special_project = {
+	key = "EOE_MANTLE_SP_2"
+	cost = 6000
+	days_to_research = 0
+	tech_department = society_technology
+	picture = GFX_evt_society_research
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	event_chain = EOE_mantle_reclaimer_chain
+	location = no
+
+	event_scope = country_event
+
+	requirements = {
+	}
+
+	on_success = {
+		set_country_flag = EOE_mantle_sp_2_complete
+		country_event = { id = EOE_phase3_prog.125 }
+	}
+
+	on_fail = {
+	}
+}
+
+special_project = {
+	key = "EOE_MANTLE_SP_3"
+	cost = 12000
+	days_to_research = 0
+	tech_department = engineering_technology
+	picture = GFX_evt_megastructure_construction
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	event_chain = EOE_mantle_reclaimer_chain
+	location = no
+
+	event_scope = country_event
+
+	requirements = {
+	}
+
+	on_success = {
+		set_country_flag = EOE_mantle_sp_3_complete
+		country_event = { id = EOE_phase3_prog.135 }
+	}
+
+	on_fail = {
+	}
+}
+
+special_project = {
+	key = "EOE_MANTLE_SP_4"
+	cost = 24000
+	days_to_research = 0
+	tech_department = physics_technology
+	picture = GFX_evt_megastructure_construction
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	event_chain = EOE_mantle_reclaimer_chain
+	location = no
+
+	event_scope = country_event
+
+	requirements = {
+	}
+
+	on_success = {
+		set_country_flag = EOE_mantle_sp_4_complete
+		country_event = { id = EOE_phase3_prog.145 }
+	}
+
+	on_fail = {
+	}
+}

@@ -1,0 +1,32 @@
+utility_component_template = {
+	key = "FORERUNNER_COMBAT_COMPUTER"
+	size = small
+	icon = "GFX_ship_forerunner_computer"
+	icon_frame = 1
+	power = -25
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 30
+			sr_EOE_hardlight = 8
+		}
+	}
+	class_restriction = { shipclass_military }
+	component_set = "combat_computers"
+	ship_behavior = "line"
+	prerequisites = { "tech_forerunner_computer" }
+
+	ship_modifier = {
+		ship_fire_rate_mult = 0.875
+		ship_tracking_add = 87.5
+		ship_accuracy_add = 37.5
+	}
+
+	ai_weight = {
+		weight = 4
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = { RESOURCE = sr_EOE_hardlight }
+		}
+	}
+}

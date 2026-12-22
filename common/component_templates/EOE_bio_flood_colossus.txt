@@ -1,0 +1,44 @@
+# ============================================================================
+# 激进线「生物洪流」Lv3 专属巨像武器：生态同化雾弹（全球胶质降雨）
+# ============================================================================
+weapon_component_template = {
+	key = "PLANET_KILLER_EOE_BIO_FLOOD_RAIN"
+	size = planet_killer
+	type = planet_killer
+	use_ship_main_target = no
+
+	icon = "GFX_ship_part_EOE_pk_bio_flood_rain"
+	icon_frame = 1
+	power = -7500
+
+	prerequisites = { "tech_pk_EOE_bio_flood_rain" }
+	component_set = "PLANET_KILLER_EOE_BIO_FLOOD_RAIN"
+	planet_destruction_gfx = "assimilation_nanobots_gfx"
+
+	valid_for_country = {
+		OR = {
+			has_crisis_level = crisis_EOE_bio_flood_level_3
+			has_country_flag = EOE_bio_flood_crisis_level_3
+		}
+	}
+
+	potential = {
+		ship_uses_colossus_components = yes
+	}
+
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 800
+			food = 1200
+		}
+		upkeep = {
+			energy = 8
+			food = 10
+		}
+	}
+
+	ai_weight = {
+		factor = 10
+	}
+}

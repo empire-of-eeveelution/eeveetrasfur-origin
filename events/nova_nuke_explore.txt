@@ -1,0 +1,28 @@
+namespace = nova_nuke
+planet_event = {
+	id = nova_nuke.1
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_planet_flag = EOE_keyship_interior_planet }
+				any_ground_combat_attacker = {
+					army_type = nova_nuke_deployment_squad 
+				}
+			}
+			every_ground_combat_defender = {
+				remove_army = yes
+			}
+			every_ground_combat_attacker = {
+				remove_army = yes
+			}
+			every_owned_pop_group = {
+				kill_all_pop = yes
+			}
+			remove_all_buildings = yes
+			remove_all_districts = yes
+			change_pc = pc_shattered_2
+		}
+	}
+}

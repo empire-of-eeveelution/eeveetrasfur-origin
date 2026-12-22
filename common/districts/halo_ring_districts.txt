@@ -1,0 +1,823 @@
+district_halo_ring_housing = {
+	base_buildtime = 240
+
+	zone_slots = {
+		slot_city_government
+		slot_city_01
+		slot_city_02
+	}
+
+	show_on_uncolonized = {
+		uses_district_set = halo_ring
+	}
+
+	conversion_ratio = 1
+	convert_to = {
+		district_crashed_slaver_ship
+		district_arcology_housing
+		district_rw_city
+		district_nexus
+		district_hive
+		district_prison
+		district_craglands
+		district_mindlink
+		district_resort
+		district_slave
+		district_ark_city
+		district_city
+	}
+
+	potential = {
+		uses_district_set = halo_ring
+	}
+
+	resources = {
+		category = planet_districts
+		cost = {
+			minerals = 500
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	planet_modifier = {
+		planet_housing_add = 1000
+		planet_max_districts_add = 1
+		planet_amenities_add = 1000
+	}
+	
+	# triggered_planet_modifier = {
+	# 	potential = {
+	# 		exists = owner
+	# 		owner = {
+	# 			is_regular_empire = yes
+	# 			is_crafter_empire = no
+	# 			is_catalytic_empire = no
+	# 		}
+	# 	}
+	# 	modifier = {
+	# 		job_clerk_add = 200
+	# 	}
+	# }
+
+	triggered_planet_modifier = {
+		potential = {
+			or = {
+				has_designation = col_habitat_farming
+				has_designation = col_farming
+			}
+		}
+		modifier = {
+			planet_housing_add = -200
+			job_farmer_add = 100
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			or = {
+				has_designation = col_habitat_farming
+				has_designation = col_farming
+			}
+		}
+		modifier = {
+			planet_housing_add = -200
+			job_agri_drone_add = 100
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_gestalt = yes }
+		}
+		modifier = {
+			job_maintenance_drone_add = 200
+		}
+	}
+
+	triggered_desc = {
+		trigger = {
+			or = {
+				has_designation = col_habitat_farming
+				has_designation = col_farming
+			}
+		}
+		text = job_farmer_effect_desc
+	}
+
+	triggered_desc = {
+		trigger = {
+			or = {
+				has_designation = col_habitat_farming
+				has_designation = col_farming
+			}
+		}
+		text = job_agri_drone_effect_desc
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = { is_gestalt = yes }
+		}
+		text = job_maintenance_drone_effect_desc
+	}
+}
+
+district_halo_ring_energy = {
+	base_buildtime = 240
+
+	show_on_uncolonized = {
+		uses_district_set = halo_ring
+	}
+
+	potential = {
+		uses_district_set = halo_ring
+	}
+
+	zone_slots = {
+		slot_energy
+	}
+
+	conversion_ratio = 0.5
+
+	planet_modifier = {
+		planet_housing_add = 3000
+		planet_max_districts_add = 1
+	}
+
+	resources = {
+		category = planet_districts_hab_energy
+		cost = {
+			minerals = 500
+		}
+		produces = {
+			trigger = {
+				owner = { has_country_flag = research_shieldworld_automation }
+			}
+			energy = 12
+		}
+		upkeep = {
+			trigger = {
+				owner = { has_country_flag = research_shieldworld_automation }
+			}
+			minerals = 12
+		}
+	}
+	
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_gestalt = no
+				is_fallen_empire_spiritualist = no
+			}
+		}
+		modifier = {
+			job_technician_add = 200
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_fallen_empire_spiritualist = yes }
+		}
+		modifier = {
+			job_fe_acolyte_generator_add = 200
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_machine_empire = yes }
+		}
+		job_technician_drone_add = 300
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_hive_empire = yes }
+		}
+		job_technician_drone_add = 200
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = { has_country_flag = research_shieldworld_automation }
+		}
+		job_technician_automated_workforce_mult = 0.05
+		job_technician_drone_automated_workforce_mult = 0.05
+		technician_jobs_bonus_workforce_mult = 0.05
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = { is_gestalt = yes }
+		}
+		text = job_technician_drone_effect_desc
+	}
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = {
+				is_gestalt = no
+				is_fallen_empire_spiritualist = no
+			}
+		}
+		text = job_technician_effect_desc
+	}
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = { is_fallen_empire_spiritualist = yes }
+		}
+		text = job_fe_acolyte_generator_effect_desc
+	}
+}
+
+district_halo_ring_industrial = {
+	base_buildtime = 240
+	show_on_uncolonized = {
+		uses_district_set = halo_ring
+	}
+
+	potential = {
+		uses_district_set = halo_ring
+	}
+
+	zone_slots = {
+		slot_city_01
+	}
+
+	conversion_ratio = 0.5
+
+	resources = {
+		category = planet_districts
+		cost = {
+			minerals = 500
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	planet_modifier = {
+		planet_housing_add = 3000
+		planet_max_districts_add = 1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_gestalt = no }
+		}
+		modifier = {
+			job_foundry_add = 100
+			job_artisan_add = 100
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = { has_country_flag = research_shieldworld_automation }
+			nor = {
+				has_designation = col_habitat_factory
+				has_designation = col_capital_factory
+				has_designation = col_factory
+				has_designation = col_habitat_foundry
+				has_designation = col_capital_foundry
+				has_designation = col_foundry
+			}
+		}
+		foundry_jobs_bonus_workforce_mult = 0.05
+		artisan_jobs_bonus_workforce_mult = 0.05
+		job_foundry_automated_workforce_mult = 0.05
+		job_artisan_automated_workforce_mult = 0.05
+		job_alloy_drone_automated_workforce_mult = 0.05
+		job_artisan_drone_automated_workforce_mult = 0.05
+	}
+
+	#锻造世界特化 (Foundry Designation)
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_gestalt = no }
+			or = {
+				has_designation = col_habitat_foundry
+				has_designation = col_capital_foundry
+				has_designation = col_foundry
+			}
+		}
+		modifier = {
+			job_artisan_add = -100
+			job_foundry_add = 100
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = { has_country_flag = research_shieldworld_automation }
+			nor = {
+				has_designation = col_habitat_foundry
+				has_designation = col_capital_foundry
+				has_designation = col_foundry
+			}
+		}
+		foundry_jobs_bonus_workforce_mult = 0.1
+		job_foundry_automated_workforce_mult = 0.1
+		job_alloy_drone_automated_workforce_mult = 0.1
+	}
+
+	#工业世界特化 (Factory Designation)
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_gestalt = no }
+			or = {
+				has_designation = col_habitat_factory
+				has_designation = col_capital_factory
+				has_designation = col_factory
+			}
+		}
+		modifier = {
+			job_artisan_add = 100
+			job_foundry_add = -100
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = { has_country_flag = research_shieldworld_automation }
+			nor = {
+				has_designation = col_habitat_factory
+				has_designation = col_capital_factory
+				has_designation = col_factory
+			}
+		}
+		artisan_jobs_bonus_workforce_mult = 0.1
+		job_artisan_automated_workforce_mult = 0.1
+		job_artisan_drone_automated_workforce_mult = 0.1
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = { is_gestalt = no is_catalytic_empire = no }
+		}
+		text = job_foundry_effect_desc
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = { is_gestalt = no is_catalytic_empire = yes }
+		}
+		text = job_catalytic_technician_effect_desc
+	}
+}
+district_halo_ring_mining = {
+	base_buildtime = 240
+
+	show_on_uncolonized = {
+		uses_district_set = halo_ring
+	}
+
+	potential = {
+		uses_district_set = halo_ring
+	}
+
+	zone_slots = {
+		slot_minerals
+	}
+
+	resources = {
+		category = planet_districts
+		cost = {
+			minerals = 500
+		}
+		upkeep = {
+			energy = 2
+		}
+		produces = {
+			trigger = {
+				owner = { has_country_flag = research_shieldworld_automation }
+			}
+			minerals = 12
+		}
+		upkeep = {
+			trigger = {
+				owner = { has_country_flag = research_shieldworld_automation }
+			}
+			energy = 12
+		}
+	}
+
+	planet_modifier = {
+		planet_housing_add = 2000
+		planet_max_districts_add = 1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_valid_civic = civic_agrarian_idyll
+			}
+		}
+		modifier = {
+			planet_housing_add = 1000
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = { has_country_flag = research_shieldworld_automation }
+		}
+		miner_jobs_bonus_workforce_mult = 0.05
+		job_miner_automated_workforce_mult = 0.05
+		job_mining_drone_automated_workforce_mult = 0.05
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_hive_empire = yes }
+		}
+		modifier = {
+			job_mining_drone_add = 300
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_machine_empire = yes }
+		}
+		modifier = {
+			job_mining_drone_add = 200
+			planet_housing_add = 200
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_gestalt = no
+				is_fallen_empire_spiritualist = no
+			}
+		}
+		modifier = {
+			job_miner_add = 200
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_fallen_empire_spiritualist = yes }
+		}
+		modifier = {
+			job_fe_acolyte_mine_add = 200
+		}
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = { is_gestalt = yes }
+		}
+		text = job_mining_drone_effect_desc
+	}
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = {
+				is_gestalt = no
+				is_fallen_empire_spiritualist = no
+			}
+		}
+		text = job_miner_effect_desc
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = { is_fallen_empire_spiritualist = yes }
+		}
+		text = job_fe_acolyte_mine_effect_desc
+	}
+
+	prerequisites = {
+		tech_mechanized_mining
+	}
+}
+district_halo_ring_farming = {
+	base_buildtime = 240
+
+	show_on_uncolonized = {
+		uses_district_set = halo_ring
+	}
+
+	zone_slots = {
+		slot_food
+	}
+
+	potential = {
+		uses_district_set = halo_ring
+	}
+
+	resources = {
+		category = planet_districts
+		cost = {
+			minerals = 500
+		}
+		# Anglers Civic cost effect
+		cost = {
+			trigger = {
+				AND = {
+					exists = owner
+					owner = { is_anglers_empire = yes }
+					planet = { has_climate = wet }
+				}
+			}
+			minerals = -50
+		}
+		upkeep = {
+			energy = 2
+		}
+		produces = {
+			trigger = {
+				owner = { has_country_flag = research_shieldworld_automation }
+			}
+			food = 12
+		}
+		upkeep = {
+			trigger = {
+				owner = { has_country_flag = research_shieldworld_automation }
+			}
+			energy = 12
+		}
+	}
+
+	planet_modifier = {
+		planet_housing_add = 2000
+		planet_max_districts_add = 1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_valid_civic = civic_agrarian_idyll
+			}
+		}
+		modifier = {
+			planet_housing_add = 1000
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = { has_country_flag = research_shieldworld_automation }
+		}
+		farmer_jobs_bonus_workforce_mult = 0.05
+		job_farmer_automated_workforce_mult = 0.05
+		job_agri_drone_automated_workforce_mult = 0.05
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_technology = tech_housing_agrarian_idyll
+				has_valid_civic = civic_agrarian_idyll
+			}
+		}
+		modifier = {
+			planet_housing_add = 1000
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_hive_empire = yes }
+		}
+		modifier = {
+			job_agri_drone_add = 300
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_machine_empire = yes }
+		}
+		modifier = {
+			job_agri_drone_add = 200
+			planet_housing_add = 200
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_gestalt = no
+				is_fallen_empire_spiritualist = no
+				NAND = {
+					is_anglers_empire = yes
+					PREV = { planet = { is_wet = yes } }
+				}
+			}
+		}
+		modifier = {
+			job_farmer_add = 200
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_fallen_empire_spiritualist = yes }
+		}
+		modifier = {
+			job_fe_acolyte_farm_add = 200
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_anglers_empire = yes }
+			planet = { is_wet = yes }
+		}
+		modifier = {
+			job_angler_add = 100
+			job_pearl_diver_add = 100
+		}
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = { is_gestalt = yes }
+		}
+		text = job_agri_drone_effect_desc
+	}
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = {
+				is_gestalt = no
+				is_fallen_empire_spiritualist = no
+				NAND = {
+					is_anglers_empire = yes
+					PREV = { planet = { is_wet = yes } }
+				}
+			}
+		}
+		text = job_farmer_effect_desc
+	}
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = { is_fallen_empire_spiritualist = yes }
+		}
+		text = job_fe_acolyte_farm_effect_desc
+	}
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = { is_anglers_empire = yes }
+			planet = { is_wet = yes }
+		}
+		text = job_aqu_angler_effect_desc
+	}
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = { is_anglers_empire = yes }
+			planet = { is_wet = yes }
+		}
+		text = job_pearl_diver_effect_desc
+	}
+
+	prerequisites = {
+		tech_industrial_farming
+	}
+
+	destroy_trigger = {
+		exists = owner
+		AND = {
+			owner = { is_ai = yes }
+			owner = { country_uses_food = no }
+		}
+	}
+}
+district_halo_ring_defense_base = {
+	base_buildtime = 480
+
+	show_on_uncolonized = {
+		uses_district_set = halo_ring
+	}
+
+	potential = {
+		uses_district_set = halo_ring
+	}
+
+	zone_slots = {
+		slot_city_01
+		slot_city_02
+	}
+
+	resources = {
+		category = planet_districts
+		cost = {
+			minerals = 500
+		}
+		# Anglers Civic cost effect
+		cost = {
+			trigger = {
+				AND = {
+					exists = owner
+					owner = { is_anglers_empire = yes }
+					planet = { has_climate = wet }
+				}
+			}
+			minerals = -50
+		}
+		upkeep = {
+			energy = 2
+		}
+		produces = {
+			trigger = {
+				owner = { has_civic = civic_shared_burden }
+			}
+			food = 2
+		}
+	}
+
+	planet_modifier = {
+		planet_housing_add = 2000
+		planet_max_districts_add = 1
+	}
+
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_technology = tech_housing_agrarian_idyll
+				has_valid_civic = civic_agrarian_idyll
+			}
+		}
+		modifier = {
+			planet_housing_add = 1000
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = { has_country_flag = research_shieldworld_automation }
+		}
+		soldier_jobs_bonus_workforce_mult = 0.05
+		job_soldier_automated_workforce_mult = 0.05
+		job_warrior_drone_automated_workforce_mult = 0.05
+		job_knight_automated_workforce_mult = 0.05
+		job_knight_commander_automated_workforce_mult = 0.05
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_gestalt = yes }
+		}
+		modifier = {
+			job_patrol_drone_add = 100
+			job_warrior_drone_add = 100
+		}
+	}
+
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_gestalt = no
+			}
+		}
+		modifier = {
+			job_soldier_add = 100
+			job_enforcer_add = 100
+		}
+	}
+
+}

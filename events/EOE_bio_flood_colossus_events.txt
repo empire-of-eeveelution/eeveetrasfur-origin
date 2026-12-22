@@ -1,0 +1,272 @@
+namespace = EOE_bf_colossus
+
+# ============================================================================
+# Phase 3 Wave B · W5 激进线 Lv3 生物巨像「生态同化雾弹（全球胶质降雨）」
+# 挂接于 on_destroy_planet_with_PLANET_KILLER_EOE_BIO_FLOOD_RAIN
+# Scope: This/Root = Target Planet (Carrier), From = Firing Colossus Ship
+# ============================================================================
+
+carrier_event = {
+	id = EOE_bf_colossus.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		save_event_target_as = EOE_rain_target
+		from.owner = {
+			save_event_target_as = EOE_rain_owner
+			owner_main_species = {
+				save_event_target_as = EOE_rain_species
+			}
+		}
+
+		# 拆除观测站（若目标为前超光速星球）
+		if = {
+			limit = { has_observation_outpost = yes }
+			observation_outpost_owner = {
+				country_event = { id = planet_destruction.1000 days = 1 }
+			}
+		}
+
+		# 肃清肃正/虫群侵染世界事件链计数
+		if = {
+			limit = {
+				exists = owner
+				owner = { is_country_type = swarm }
+			}
+			every_country = {
+				limit = { has_event_chain = "prethoryn_scourge_chain" }
+				add_event_chain_counter = {
+					event_chain = "prethoryn_scourge_chain"
+					counter = "infested_worlds_cleansed"
+					amount = 1
+				}
+			}
+		}
+
+		# 星海共同体战争规则违规检测
+		if = {
+			limit = {
+				OR = {
+					is_active_resolution = "resolution_rulesofwar_independent_tribunals"
+					is_active_resolution = "resolution_rulesofwar_last_resort_doctrine"
+					is_active_resolution = "resolution_rulesofwar_demobilization_initiative"
+				}
+			}
+			event_target:EOE_rain_owner = {
+				set_timed_country_flag = {
+					flag = resolution_breached_fired_assimilator
+					days = 3600
+				}
+			}
+		}
+
+		# 易主前结算外交威胁、好感震荡、受害国修正与厌战度
+		if = {
+			limit = {
+				exists = owner
+				owner = {
+					NOT = { is_same_value = event_target:EOE_rain_owner }
+				}
+			}
+			owner = {
+				save_event_target_as = EOE_rain_victim
+			}
+			if = {
+				limit = {
+					owner = {
+						OR = {
+							is_country_type = default
+							is_country_type = fallen_empire
+							is_country_type = awakened_fallen_empire
+						}
+					}
+				}
+				add_threat = {
+					who = event_target:EOE_rain_owner
+					amount = 4
+				}
+				every_country = {
+					limit = {
+						NOR = {
+							is_same_value = event_target:EOE_rain_owner
+							is_same_value = event_target:EOE_rain_victim
+							AND = {
+								has_federation = yes
+								is_in_federation_with = event_target:EOE_rain_owner
+							}
+						}
+						OR = {
+							has_communications = event_target:EOE_rain_owner
+							has_communications = event_target:EOE_rain_victim
+						}
+						OR = {
+							is_country_type = default
+							is_country_type = fallen_empire
+							is_country_type = awakened_fallen_empire
+						}
+					}
+					add_opinion_modifier = {
+						modifier = opinion_EOE_bio_flood_rained_world
+						who = event_target:EOE_rain_owner
+					}
+				}
+				event_target:EOE_rain_victim = {
+					add_opinion_modifier = {
+						modifier = opinion_EOE_bio_flood_rained_my_world
+						who = event_target:EOE_rain_owner
+					}
+					if = {
+						limit = { NOT = { has_ethic = ethic_gestalt_consciousness } }
+						add_modifier = {
+							modifier = colossus_victim
+							days = 10800
+						}
+					}
+				}
+			}
+			event_target:EOE_rain_victim = {
+				if = {
+					limit = { is_at_war_with = from.fleet.owner }
+					add_static_war_exhaustion = {
+						attacker = from.fleet.owner
+						location = root
+						value_for_planet_destruction = 1.0
+					}
+				}
+			}
+		}
+
+		# 若为虫群感染星球，重塑为宜居生态
+		if = {
+			limit = { is_planet_class = pc_infested }
+			change_pc = pc_continental
+		}
+
+		# 避免同帧重复触发攻占殖民地目标计分
+		set_timed_planet_flag = {
+			flag = EOE_bf_conquer_scored_cd
+			days = 30
+		}
+
+		# 清除原驻军与星球阻隔
+		every_planet_army = {
+			limit = {
+				exists = owner
+				owner = {
+					NOT = { is_same_value = event_target:EOE_rain_owner }
+				}
+			}
+			remove_army = yes
+		}
+		clear_blockers = yes
+
+		# 接管殖民地并执行全球有机人口胶质同化（无有机人口或未殖民宜居星则注入 200 主物种人口）
+		if = {
+			limit = { is_colony = yes }
+			if = {
+				limit = {
+					NAND = {
+						exists = owner
+						owner = { is_same_value = event_target:EOE_rain_owner }
+					}
+				}
+				set_owner = event_target:EOE_rain_owner
+			}
+			set_controller = event_target:EOE_rain_owner
+
+			if = {
+				limit = {
+					any_owned_pop_group = {
+						species = {
+							is_organic_species = yes
+						}
+					}
+				}
+				every_owned_pop_group = {
+					limit = {
+						species = {
+							is_organic_species = yes
+						}
+					}
+					change_species = event_target:EOE_rain_species
+					if = {
+						limit = { has_modifier = pop_recently_conquered }
+						remove_modifier = pop_recently_conquered
+					}
+				}
+			}
+			else = {
+				create_pop_group = {
+					species = event_target:EOE_rain_species
+					size = 200
+				}
+			}
+			check_planet_employment = yes
+		}
+		else = {
+			create_colony = {
+				owner = event_target:EOE_rain_owner
+				species = event_target:EOE_rain_species
+			}
+			set_controller = event_target:EOE_rain_owner
+			create_pop_group = {
+				species = event_target:EOE_rain_species
+				size = 200
+			}
+			check_planet_employment = yes
+		}
+
+		# 赋予 15 年正面生态同化余韵修正
+		if = {
+			limit = { has_modifier = EOE_bio_flood_rain_aftermath }
+			remove_modifier = EOE_bio_flood_rain_aftermath
+		}
+		add_modifier = {
+			modifier = EOE_bio_flood_rain_aftermath
+			years = 15
+		}
+
+		# 刷新行星/巨构地表特效
+		if = {
+			limit = { is_planet_class = pc_habitat }
+			spawn_habitat_nanobot_effect = yes
+		}
+		else_if = {
+			limit = { is_planet_class = pc_ringworld_habitable }
+			spawn_ringworld_nanobot_effect = yes
+		}
+		else = {
+			change_pc = this
+		}
+
+		# 发射国结算：+600 流态质能、+150 流态吞噬进度、+2 基因图鉴样本、刷新图鉴并弹窗汇报
+		event_target:EOE_rain_owner = {
+			complete_crisis_objective = crisobj_EOE_colossus_rain
+			EOE_add_fluid_predation_progress = { AMOUNT = 150 }
+			change_variable = {
+				which = EOE_gene_codex_samples
+				value = 2
+			}
+			country_event = { id = EOE_bf_codex.10 }
+			country_event = { id = EOE_bf_colossus.2 }
+		}
+	}
+}
+
+# 生物巨像「全球胶质降雨」命中汇报弹窗
+# Scope: Root = Firing Country, From = Target Planet
+country_event = {
+	id = EOE_bf_colossus.2
+	title = "EOE_bf_colossus.2.name"
+	desc = "EOE_bf_colossus.2.desc"
+	picture = GFX_evt_genetic_modification
+	show_sound = event_mystic_reveal
+	location = from
+	is_triggered_only = yes
+
+	option = {
+		name = "EOE_bf_colossus.2.a"
+		custom_tooltip = "EOE_bf_colossus.2.a.tt"
+	}
+}

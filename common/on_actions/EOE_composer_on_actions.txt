@@ -1,0 +1,5 @@
+on_destroy_planet_with_EOE_PLANET_KILLER_COMPOSER = {
+	events = {
+		EOE_composer.1
+	}
+}

@@ -1,0 +1,146 @@
+namespace = EOE_transfur_ring
+country_event = { #特殊环开的开局布置
+	id = EOE_transfur_ring.1
+	is_triggered_only = yes
+	hide_window = yes
+	trigger = {
+		OR = { 
+			has_origin = origin_transfur_eevee
+		}
+	}
+	immediate = {
+		set_country_flag = starting_event #防止刷出奇怪的原版开局事件，虽然也不会有亚光速探测器、邪教徒和科学家失踪事件了
+		add_resource = {
+			food = 200
+		}
+		every_owned_colony = {
+			limit = {
+				uses_district_set = halo_ring
+			}
+			clear_deposits = yes
+			clear_blockers = yes
+			remove_all_districts = yes
+			create_pop_group = {
+				species = root
+				size = 200
+			}
+			add_district = district_halo_ring_farming
+			add_district = district_halo_ring_farming
+			add_district = district_halo_ring_farming
+			add_district = district_halo_ring_farming
+			add_district = district_halo_ring_housing
+			add_district = district_halo_ring_housing
+			add_district = district_halo_ring_industrial
+			add_district = district_halo_ring_industrial
+			add_district = district_halo_ring_energy
+			add_district = district_halo_ring_energy
+			add_district = district_halo_ring_energy
+			add_district = district_halo_ring_mining
+			add_district = district_halo_ring_mining
+			add_district = district_halo_ring_mining
+			# add_district = district_halo_ring_defense_base
+			add_deposit = d_EOE_ringworld_Ancient_ruins_1
+			add_deposit = d_EOE_ringworld_Ancient_ruins_2
+			# add_district = district_mining_uncapped
+			# add_district = district_mining_uncapped
+			# add_district = district_mining_uncapped
+			# add_district = district_farming_uncapped
+			# add_district = district_farming_uncapped
+			# add_district = district_srw_commercial
+			# add_district = district_srw_commercial
+			# add_district = district_srw_commercial
+			# add_district = district_city
+			# add_district = district_city
+			# add_district = district_city
+			# add_building = building_precinct_house
+			add_deposit = d_decrepit_dwellings
+			# add_deposit = d_segment_rubble_1
+			# add_deposit = d_segment_rubble_2
+			# add_deposit = d_segment_rubble_3
+			# add_deposit = d_segment_rubble_4
+			# add_deposit = d_EOE_ringworld_Broken_tunnel_1
+			# add_deposit = d_EOE_ringworld_Broken_tunnel_2
+			# add_deposit = d_EOE_ringworld_Broken_tunnel_3
+			# 原版 game_start.12 (authority_regular) 在 empire_init_capital_colony 阶段已添加行星首府，
+			# 且 remove_all_districts 不会移除政府区 (zone_default) 内建筑；此处仅在缺失首府时补建并去重。
+			if = {
+				limit = {
+					NOT = { capital_tier >= 1 }
+				}
+				add_building = {
+					district = district_halo_ring_housing
+					zone = zone_default
+					building = building_capital
+				}
+			}
+			else_if = {
+				limit = {
+					is_capital = yes
+					has_building = building_colony_shelter
+				}
+				remove_building = building_colony_shelter
+				if = {
+					limit = {
+						NOT = { capital_tier >= 2 }
+					}
+					add_building = {
+						district = district_halo_ring_housing
+						zone = zone_default
+						building = building_capital
+					}
+				}
+			}
+			while = {
+				limit = {
+					num_buildings = {
+						type = building_capital
+						value > 1
+					}
+				}
+				remove_building = building_capital
+			}
+			add_zone = {
+				district = district_halo_ring_housing
+				zone = zone_research_unity
+				zone_slot = 2
+			}
+			add_zone = {
+				district = district_halo_ring_industrial
+				zone = zone_industrial
+				zone_slot = 0
+			}
+			if = {
+				limit = {
+					NOT = { has_building = building_factory_1 }
+				}
+				add_building = {
+					district = district_halo_ring_industrial
+					zone = zone_industrial
+					building = building_factory_1
+				}
+			}
+			# add_zone = {
+			# 	district = district_halo_ring_housing
+			# 	zone = zone_research_unity
+			# 	zone_slot = slot_city_01
+			# }
+
+		}
+		if = {
+			limit = {
+				has_global_flag = cultural_overhaul_active
+			}
+			every_owned_colony = {
+				limit = {
+					uses_district_set = halo_ring
+				}
+				remove_district = district_halo_ring_industrial
+				add_district = district_halo_ring_mining
+			}
+		}
+		#country_event = {
+		#	id = eevent.2
+		#}
+	}
+	
+}

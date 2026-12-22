@@ -1,0 +1,190 @@
+# ============================================================================
+# 温和线「万物衣钵（Mantle Reclaimer）」5 阶星海野望等级（16 项完整特权：3/3/3/3/4）
+# Lv2~Lv4 依次解锁固定硬光造价先行者三阶主力舰（迅袭级 / 旅居者级 / 堡垒级）
+# Lv3 解锁盾世界巨构，Lv4~Lv5 解锁不朽移动殖民地巨舰「先行者方舟」，Lv5 解锁衣钵临世号旗舰（限1）
+# 严格遵循 Stellaris 4.6 规范：衣钵共鸣阈值 + 阶段突破特殊项目双重解锁 + 升阶叙事链
+# ============================================================================
+
+crisis_EOE_mantle_level_1 = {
+	required_crisis_currency = 0
+
+	perks = {
+		menp_EOE_mantle_objectives
+		menp_EOE_mantle_harmony_1
+		menp_EOE_mantle_sanctuary_net
+	}
+
+	on_unlock = {
+		hidden_effect = {
+			owner = {
+				set_country_flag = EOE_mantle_ambition_active
+				set_country_flag = EOE_mantle_transfur_harmony_complete
+				set_country_flag = EOE_mantle_ambition_level_1
+				set_variable = { which = EOE_mantle_ambition_level value = 1 }
+				EOE_snapshot_mantle_galaxy_factions = yes
+				country_event = { id = EOE_phase3_prog.110 }
+			}
+		}
+	}
+}
+
+crisis_EOE_mantle_level_2 = {
+	allow = {
+		custom_tooltip = {
+			success_text = EOE_mt_lvl2_req_clear
+			fail_text = EOE_mt_lvl2_req
+			has_country_flag = EOE_mantle_sp_1_complete
+		}
+		hidden_trigger = {
+			NOT = {
+				has_active_event = {
+					EOE_phase3_prog.115
+				}
+			}
+		}
+	}
+	required_crisis_currency = 1000
+
+	perks = {
+		menp_EOE_mantle_synergy
+		menp_EOE_mantle_hardlight_infra
+		menp_EOE_mantle_harrier_ship
+	}
+
+	on_unlock = {
+		hidden_effect = {
+			owner = {
+				set_country_flag = EOE_mantle_ambition_level_2
+				set_variable = { which = EOE_mantle_ambition_level value = 2 }
+				add_event_chain_counter = {
+					event_chain = "EOE_mantle_reclaimer_chain"
+					counter = "EOE_mantle_level_reached"
+					amount = 1
+				}
+				country_event = { id = EOE_phase3_prog.120 days = 2 }
+			}
+		}
+	}
+}
+
+crisis_EOE_mantle_level_3 = {
+	allow = {
+		custom_tooltip = {
+			success_text = EOE_mt_lvl3_req_clear
+			fail_text = EOE_mt_lvl3_req
+			has_country_flag = EOE_mantle_sp_2_complete
+		}
+		hidden_trigger = {
+			NOT = {
+				has_active_event = {
+					EOE_phase3_prog.125
+				}
+			}
+		}
+	}
+	required_crisis_currency = 2500
+
+	perks = {
+		menp_EOE_mantle_symbiosis
+		menp_EOE_mantle_shield_world
+		menp_EOE_mantle_sojourner_ship
+	}
+
+	on_unlock = {
+		hidden_effect = {
+			owner = {
+				set_country_flag = EOE_mantle_ambition_level_3
+				set_variable = { which = EOE_mantle_ambition_level value = 3 }
+				EOE_init_mantle_symbiosis_system = yes
+				add_event_chain_counter = {
+					event_chain = "EOE_mantle_reclaimer_chain"
+					counter = "EOE_mantle_level_reached"
+					amount = 1
+				}
+				country_event = { id = EOE_phase3_prog.130 days = 2 }
+			}
+		}
+	}
+}
+
+crisis_EOE_mantle_level_4 = {
+	allow = {
+		custom_tooltip = {
+			success_text = EOE_mt_lvl4_req_clear
+			fail_text = EOE_mt_lvl4_req
+			has_country_flag = EOE_mantle_sp_3_complete
+		}
+		hidden_trigger = {
+			NOT = {
+				has_active_event = {
+					EOE_phase3_prog.135
+				}
+			}
+		}
+	}
+	required_crisis_currency = 5000
+
+	perks = {
+		menp_EOE_mantle_bulwark
+		menp_EOE_mantle_fortress_ship
+		menp_EOE_mantle_ark_blueprint
+	}
+
+	on_unlock = {
+		hidden_effect = {
+			owner = {
+				set_country_flag = EOE_mantle_ambition_level_4
+				set_variable = { which = EOE_mantle_ambition_level value = 4 }
+				add_event_chain_counter = {
+					event_chain = "EOE_mantle_reclaimer_chain"
+					counter = "EOE_mantle_level_reached"
+					amount = 1
+				}
+				country_event = { id = EOE_phase3_prog.140 days = 2 }
+			}
+		}
+	}
+}
+
+crisis_EOE_mantle_level_5 = {
+	allow = {
+		custom_tooltip = {
+			success_text = EOE_mt_lvl5_req_clear
+			fail_text = EOE_mt_lvl5_req
+			has_country_flag = EOE_mantle_sp_4_complete
+		}
+		hidden_trigger = {
+			NOT = {
+				has_active_event = {
+					EOE_phase3_prog.145
+				}
+			}
+		}
+		is_subject = no
+	}
+	required_crisis_currency = 10000
+
+	perks = {
+		menp_EOE_mantle_eternal
+		menp_EOE_mantle_ark_awakening
+		menp_EOE_mantle_eternal_aegis
+		menp_EOE_mantle_approach_flagship
+	}
+
+	on_unlock = {
+		hidden_effect = {
+			owner = {
+				set_country_flag = EOE_mantle_ambition_level_5
+				set_variable = { which = EOE_mantle_ambition_level value = 5 }
+				add_event_chain_counter = {
+					event_chain = "EOE_mantle_reclaimer_chain"
+					counter = "EOE_mantle_level_reached"
+					amount = 1
+				}
+				end_event_chain = EOE_mantle_reclaimer_chain
+				EOE_trigger_mantle_coalition_total_war = yes
+				country_event = { id = EOE_phase3_prog.150 days = 3 }
+			}
+		}
+	}
+}

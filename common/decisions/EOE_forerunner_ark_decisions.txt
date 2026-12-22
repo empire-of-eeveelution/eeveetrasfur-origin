@@ -1,0 +1,125 @@
+# ============================================================================
+# 先行者方舟（Installation 00）移动殖民地专属星球决策：方舟铸环协议
+# 将方舟开往境内任意无宜居星球的单恒星系，即可直接铸造完整的 4 段可殖民环形世界
+# ============================================================================
+
+decision_EOE_ark_forge_ringworld = {
+	owned_planets_only = yes
+	sound = event_mega_structure_other_empire_build_complete
+
+	enactment_time = 360
+
+	resources = {
+		category = decisions
+		cost = {
+			sr_EOE_hardlight = 2000
+			energy = 10000
+			influence = 150
+		}
+	}
+
+	potential = {
+		is_planet_class = pc_EOE_forerunner_ark
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = "EOE_ark_forge_ring_cooldown_tt"
+			owner = {
+				NOT = { has_country_flag = EOE_ark_ringworld_forge_cooldown }
+			}
+		}
+		custom_tooltip = {
+			fail_text = "requires_inside_border"
+			solar_system = {
+				exists = owner
+				owner = { is_same_value = root.owner }
+			}
+		}
+		custom_tooltip = {
+			fail_text = "requires_no_black_hole"
+			solar_system = {
+				NOT = { is_star_class = sc_black_hole }
+			}
+		}
+		custom_tooltip = {
+			fail_text = "requires_no_binary_trinary"
+			solar_system = {
+				is_multiple_star = no
+			}
+		}
+		custom_tooltip = {
+			fail_text = "requires_no_habitable_planets"
+			solar_system = {
+				NOT = {
+					any_system_planet = {
+						colonizable_planet = yes
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = "requires_no_existing_megastructure"
+			solar_system = {
+				has_no_non_gate_megastructure = yes
+				NOT = { has_star_flag = ring_world_built }
+			}
+		}
+	}
+
+	on_queued = {
+		owner = {
+			EOE_lock_forerunner_ark_fleet = yes
+		}
+	}
+
+	on_unqueued = {
+		owner = {
+			EOE_unlock_forerunner_ark_fleet = yes
+		}
+	}
+
+	abort_trigger = {
+		OR = {
+			NOT = { exists = owner }
+			solar_system = {
+				OR = {
+					NOT = { exists = owner }
+					owner = { NOT = { is_same_value = root.owner } }
+					has_star_flag = ring_world_built
+				}
+			}
+		}
+	}
+
+	abort_effect = {
+		owner = {
+			EOE_unlock_forerunner_ark_fleet = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = decision_EOE_ark_forge_ringworld_effect_tt
+		hidden_effect = {
+			owner = {
+				EOE_unlock_forerunner_ark_fleet = yes
+				set_timed_country_flag = {
+					flag = EOE_ark_ringworld_forge_cooldown
+					days = 1800
+				}
+			}
+			solar_system = {
+				EOE_ark_forge_complete_ringworld_effect = {
+					OWNER = root.owner
+				}
+			}
+			owner = {
+				country_event = { id = EOE_ark.30 }
+			}
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}

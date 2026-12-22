@@ -1,0 +1,64 @@
+# Promethean Machine essence trait for pops created by the Forerunner Composer (重组机).
+# Stat budget calibrated directly to the full 9-trait biological Mega Evolution Eeveelution benchmark
+# from parent mod "empire-of-eeveelution" (Normal, Grass, Fire, Water, Electric, Psychic, Dark, Ice, Fairy).
+trait_EOE_promethean_essence = {
+	cost = 0
+	category = robotic
+	icon = "gfx/interface/icons/traits/trait_EOE_promethean_essence.dds"
+
+	initial = no
+	randomized = no
+	allowed_archetypes = { ROBOT MACHINE }
+	immortal_leaders = yes
+
+	tags = { machine positive pop_output research empire_size leader army upkeep pop_growth }
+
+	species_potential_add = { always = no }
+	species_possible_remove = { always = no }
+	species_possible_merge_remove = { always = no }
+
+	modifier = {
+		# Habitability (Normal Mega benchmark -> 100% adaptable synthetic bodies)
+		pop_environment_tolerance = 0.50
+		habitability_floor_add = 0.50
+
+		# Upkeep & Assembly (Grass + Water Mega benchmark adapted for Machine pops)
+		planet_pops_robotics_upkeep_mult = -0.50
+		planet_pop_assembly_mult = 0.30
+
+		# Workforce Output (combined Grass, Fire, Water, Electric, Psychic, Dark, Ice Mega benchmarks)
+		technician_jobs_bonus_workforce_mult = 1.00
+		miner_jobs_bonus_workforce_mult = 0.40
+		farmer_jobs_bonus_workforce_mult = 0.25
+		foundry_jobs_bonus_workforce_mult = 0.30
+		artisan_jobs_bonus_workforce_mult = 0.30
+		researcher_jobs_bonus_workforce_mult = 0.30
+		biologist_jobs_bonus_workforce_mult = 0.20
+		physicist_jobs_bonus_workforce_mult = 0.20
+		engineer_jobs_bonus_workforce_mult = 0.15
+		bureaucrat_jobs_bonus_workforce_mult = 0.30
+		trader_jobs_bonus_workforce_mult = 0.30
+		enforcer_jobs_bonus_workforce_mult = 0.30
+
+		# Empire Size & Mobility (Fairy Mega benchmark)
+		species_empire_size_mult = -0.40
+		pop_resettlement_cost_mult = -0.50
+
+		# Leaders (Psychic + Water Mega benchmark)
+		species_leader_exp_gain = 0.20
+		negative_leader_traits_species = -1
+		leader_skill_levels = 2
+
+		# Ground Combat (Fire + Electric + Grass + Water Mega benchmark)
+		army_damage_mult = 0.80
+		army_defense_damage_mult = 0.50
+		army_health = 0.25
+
+		# Ethics Alignment (Dark Mega benchmark)
+		pop_government_ethic_attraction = 0.50
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+}

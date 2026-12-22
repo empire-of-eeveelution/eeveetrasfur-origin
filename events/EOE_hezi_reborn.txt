@@ -1,0 +1,184 @@
+namespace = EOE_hezi_reborn
+
+# 第一层：死亡或解雇时当场无缝重建新机体（支持无限次触发）
+# This = Country
+# From = Dying / Fired Leader
+country_event = {
+	id = EOE_hezi_reborn.1
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+		exists = from
+		from = {
+			has_leader_flag = EOE_leader_hezi
+		}
+		NOT = {
+			any_owned_leader = {
+				NOT = { is_same_value = root.from }
+				has_leader_flag = EOE_leader_hezi
+			}
+		}
+	}
+
+	immediate = {
+		set_country_flag = EOE_hezi_recruited
+		from = {
+			set_leader_flag = leader_death_events_blocked
+		}
+		# 若原版“备用器官”(bio.765)在 on_leader_death_notify 阶段抢先生成了一个不带 flag 的克隆体，先将其清理，统一走下方标准重建流程
+		if = {
+			limit = {
+				from = {
+					has_leader_flag = leader_got_a_second_chance
+				}
+				exists = last_created_leader
+				last_created_leader = {
+					has_trait = trait_leader_second_chanced
+					NOT = { has_leader_flag = EOE_leader_hezi }
+				}
+			}
+			last_created_leader = {
+				set_leader_flag = leader_death_events_blocked
+				kill_leader = { show_notification = no }
+			}
+		}
+		clone_leader = {
+			target = from
+			gender = female
+			set_age = 0
+			skip_background_generation = yes
+			custom_catch_phrase = Hezi_catch_phrase
+			custom_description = Hezi_backstory
+			hide_age = yes
+			event_leader = yes
+			effect = {
+				set_gender = female
+				change_leader_portrait = EOEHezi_test
+				set_leader_flag = EOE_leader_hezi
+				set_leader_flag = legendary_leader
+				set_leader_flag = immune_to_negative_traits
+				set_leader_flag = leader_death_events_blocked
+				set_leader_flag = ignore_country_clone_pulse
+				save_global_event_target_as = EOE_hezi
+				set_years_served = from
+				restore_leader_location = yes
+			}
+		}
+	}
+}
+
+# 第二层：月度脉冲兜底重建（若旧机体因裂隙流放、被俘或特殊脚本直接抹除而未走死亡钩子，随时重建新机体）
+# This = Country
+country_event = {
+	id = EOE_hezi_reborn.2
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+		OR = {
+			has_country_flag = EOE_hezi_recruited
+			has_country_flag = EOE_adv_research
+		}
+		NOT = {
+			any_owned_leader = {
+				has_leader_flag = EOE_leader_hezi
+			}
+		}
+	}
+
+	immediate = {
+		set_country_flag = EOE_hezi_recruited
+		if = {
+			limit = {
+				exists = event_target:EOE_hezi
+			}
+			clone_leader = {
+				target = event_target:EOE_hezi
+				gender = female
+				set_age = 0
+				skip_background_generation = yes
+				custom_catch_phrase = Hezi_catch_phrase
+				custom_description = Hezi_backstory
+				hide_age = yes
+				event_leader = yes
+				effect = {
+					set_gender = female
+					change_leader_portrait = EOEHezi_test
+					set_leader_flag = EOE_leader_hezi
+					set_leader_flag = legendary_leader
+					set_leader_flag = immune_to_negative_traits
+					set_leader_flag = leader_death_events_blocked
+					set_leader_flag = ignore_country_clone_pulse
+					set_years_served = event_target:EOE_hezi
+					save_event_target_as = EOE_hezi_new
+				}
+			}
+			event_target:EOE_hezi = {
+				remove_leader_flag = EOE_leader_hezi
+				set_leader_flag = leader_death_events_blocked
+				kill_leader = { show_notification = no }
+			}
+			event_target:EOE_hezi_new = {
+				save_global_event_target_as = EOE_hezi
+			}
+		}
+		else = {
+			create_leader = {
+				class = scientist
+				species = owner_main_species
+				name = NAME_Hezi
+				skill = 5
+				gender = female
+				set_age = 0
+				skip_background_generation = yes
+				custom_catch_phrase = Hezi_catch_phrase
+				custom_description = Hezi_backstory
+				hide_age = yes
+				traits = {
+					trait = "leader_trait_forerunner_tech_nuclear_type"
+					trait = "leader_trait_spark_of_genius"
+					trait = "leader_trait_forerunner_tech_ai"
+				}
+				event_leader = yes
+				effect = {
+					set_gender = female
+					change_leader_portrait = EOEHezi_test
+					set_leader_flag = EOE_leader_hezi
+					set_leader_flag = legendary_leader
+					set_leader_flag = immune_to_negative_traits
+					set_leader_flag = leader_death_events_blocked
+					set_leader_flag = ignore_country_clone_pulse
+					save_global_event_target_as = EOE_hezi
+				}
+			}
+		}
+	}
+}
+
+# 月度脉冲：持续切断先行者钥匙舰内部结算恒星系可能被外部事件生成的任何超空间航道或虫洞连接；
+# 若旧存档已击败宣教士但结算星系仍残留，则触发安全清理并删除该星系
+country_event = {
+	id = EOE_hezi_reborn.3
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+		exists = event_target:EOE_keyship_interior_system
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = beat_didact
+					has_country_flag = EOE_keyship_didact_defeated
+				}
+			}
+			country_event = { id = didactevent.72 }
+		}
+		else = {
+			EOE_sever_keyship_interior_system_connections = yes
+		}
+	}
+}

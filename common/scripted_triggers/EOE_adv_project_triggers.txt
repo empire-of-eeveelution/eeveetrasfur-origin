@@ -1,0 +1,32 @@
+# ============================================================================
+# 高级科研系统 · 项目状态判定（机制化，集中声明）
+# ============================================================================
+# 目的：把「该项目是否已完成 / 是否正在研究 / 是否可研究」的判定集中到一处。
+#       新增项目时只在调用点传参一次，不必在多处 trigger 里各写一遍。
+#
+# 用法（在 option 的 trigger 块内）：
+#   EOE_adv_project_available = {
+#       KEY  = research_forerunner_hardlight_cannon      # 完成标志
+#       BUSY = researching_forerunner_hardlight_cannon   # 进行中标志
+#   }
+#
+# 注意：engine 的 scripted_trigger 参数没有隐式默认值，调用方必须传全所有参数。
+# ============================================================================
+
+# 可显示为待研究状态：未完成 且 该项目自身未在研究中
+# （是否有其它项目占用 EOE_adv_busy 放在 option 的 allow 中判定，使按钮在其它项目研究期间保持显示但不可选，而非隐藏）
+EOE_adv_project_available = {
+	NOT = { has_country_flag = $KEY$ }
+	NOT = { has_country_flag = $BUSY$ }
+}
+
+# 已完成：用于把已完成项目保留为灰色不可点条目
+EOE_adv_project_completed = {
+	has_country_flag = $KEY$
+}
+
+# 已完成「解析先行者硬光工业体系」并解锁硬光资源及其应用科技
+EOE_adv_hardlight_industry_completed = {
+	has_country_flag = research_EOE_hardlight_industry
+	has_technology = tech_EOE_forerunner_hardlight
+}

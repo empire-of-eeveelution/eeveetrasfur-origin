@@ -1,0 +1,10 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_tech_EOE_spartan_program"
+		texturefile = "gfx/interface/icons/technologies/tech_EOE_spartan_program.dds"
+	}
+	spriteType = {
+		name = "GFX_army_type_EOE_spartan"
+		texturefile = "gfx/interface/planetview/EOE_spartan_army_icon.dds"
+	}
+}

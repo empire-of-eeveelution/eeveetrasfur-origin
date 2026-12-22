@@ -1,0 +1,20 @@
+tech_EOE_automated_upgrade = {
+	area = engineering
+	cost = @repeatableTechBaseCost
+	cost_per_level = @repeatableTechLevelCost
+	tier = @repeatableTechTier
+	category = { industry }
+	levels = -1
+	potential = { has_country_flag = research_shieldworld_automation }
+	modifier = { bonus_automated_workforce_mult = 0.1 }
+	weight = 0
+	weight_groups = {
+		repeatable
+	}
+	mod_weight_if_group_picked = {
+		repeatable = 0
+	}
+	ai_weight = {
+		factor = 0
+	}
+}

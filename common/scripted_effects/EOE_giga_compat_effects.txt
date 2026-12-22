@@ -1,0 +1,44 @@
+# ============================================================================
+# 高级科研系统 × 更多巨构（Gigastructural Engineering）兼容层 · 效果
+# ============================================================================
+# 用途：把 giga 的收集/解锁动作包成可复用效果，供高级科研系统项目调用。
+#
+# 关键：这里全部复用 giga 原生的变量与效果，不自己另起变量，
+#       这样与原版情报局/研究局的进度完全同步，不会出现两套数据。
+# ============================================================================
+
+# --- 永世情报点 +1 ----------------------------------------------------------
+# 直接复用 giga 原生效果：它内部已处理 30/70 上限、成就、以及 aet_intel 修饰符刷新。
+# 调用：EOE_grant_aeternum_intel = yes
+EOE_grant_aeternum_intel = {
+	increase_aeternite_intel = yes
+}
+
+# --- 猫块知识 +N -----------------------------------------------------------
+# 变量 blokkat_knowledge_value 为小数累积（giga 原生用 value = 0.5）。
+# blokkat_knowledge_earned_by_repeatables 是"来源=循环项目"的统计变量，与主变量同步累加。
+# 调用：EOE_grant_blokkat_knowledge = { AMOUNT = 0.5 }
+EOE_grant_blokkat_knowledge = {
+	change_variable = {
+		which = blokkat_knowledge_value
+		value = $AMOUNT$
+	}
+	change_variable = {
+		which = blokkat_knowledge_earned_by_repeatables
+		value = $AMOUNT$
+	}
+}
+
+# --- 解锁「时间回溯」科技（跳过 giga 冗长事件链）----------------------------
+# giga 原链路（很长）：
+#   giga_blokkat.3324 得 can_do_blokkat_timetravel_project
+#     -> giga_blokkat.3325 启用特殊项目 INVESTIGATE_BLOKKAT_DISCREPANCY
+#       -> 项目 on_success -> giga_blokkat.3326 设置 blokkat_temporal_discrepancy_solved
+#         -> giga_tech_blokkat_timetravel 的 potential 满足
+# 本效果直接置上这两个标志并给出研究选项，等价于走完整条链。
+# 调用：EOE_unlock_blokkat_timetravel = yes
+EOE_unlock_blokkat_timetravel = {
+	set_country_flag = can_do_blokkat_timetravel_project
+	set_country_flag = blokkat_temporal_discrepancy_solved
+	add_research_option = giga_tech_blokkat_timetravel
+}

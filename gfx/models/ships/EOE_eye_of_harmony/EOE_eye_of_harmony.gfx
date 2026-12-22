@@ -1,0 +1,61 @@
+objectTypes = {
+	# Stage 0: Construction Site & Dimensional Anchor
+	pdxmesh = {
+		name = "EOE_eye_of_harmony_stage_0_mesh"
+		file = "gfx/models/ships/EOE_eye_of_harmony/EOE_eye_of_harmony_stage_0.mesh"
+		scale = 1.0
+	}
+
+	# Stage 1: Orthogonal Tri-Ring Skeletal Truss Frame
+	pdxmesh = {
+		name = "EOE_eye_of_harmony_stage_1_mesh"
+		file = "gfx/models/ships/EOE_eye_of_harmony/EOE_eye_of_harmony_stage_1.mesh"
+		scale = 1.0
+	}
+
+	# Stage 2: Complete Heavy Cobalt Armor, Stabilizer Pylons & Spacetime Cores (Pre-Ignition)
+	pdxmesh = {
+		name = "EOE_eye_of_harmony_stage_2_mesh"
+		file = "gfx/models/ships/EOE_eye_of_harmony/EOE_eye_of_harmony_stage_2.mesh"
+		scale = 1.0
+	}
+
+	# Stage 3: Static Outer Superstructure + Front-Face Culled Pocket Universe Sphere
+	pdxmesh = {
+		name = "EOE_eye_of_harmony_stage_3_mesh"
+		file = "gfx/models/ships/EOE_eye_of_harmony/EOE_eye_of_harmony_stage_3.mesh"
+		scale = 1.0
+	}
+
+	# Stage 4: Static Outer Superstructure + Front-Face Culled Pocket Universe Sphere
+	pdxmesh = {
+		name = "EOE_eye_of_harmony_stage_4_mesh"
+		file = "gfx/models/ships/EOE_eye_of_harmony/EOE_eye_of_harmony_stage_4.mesh"
+		scale = 1.0
+	}
+
+	# Legacy/Standalone Alias pointing to Stage 4 Outer Shell
+	pdxmesh = {
+		name = "EOE_eye_of_harmony_mesh"
+		file = "gfx/models/ships/EOE_eye_of_harmony/EOE_eye_of_harmony.mesh"
+		scale = 1.0
+	}
+
+	# Dedicated Lightweight Animated Solar System (Stage 3: Sun + Inner 4 Rocky Planets + Moon)
+	pdxmesh = {
+		name = "EOE_eye_of_harmony_solar_stage_3_mesh"
+		file = "gfx/models/ships/EOE_eye_of_harmony/EOE_eye_of_harmony_solar_stage_3.mesh"
+		scale = 1.0
+
+		animation = { id = "idle" type = "EOE_eye_of_harmony_solar_idle_animation" }
+	}
+
+	# Dedicated Lightweight Animated Solar System (Stage 4: Full 8 Planets + Moon + Saturn/Uranus Rings)
+	pdxmesh = {
+		name = "EOE_eye_of_harmony_solar_stage_4_mesh"
+		file = "gfx/models/ships/EOE_eye_of_harmony/EOE_eye_of_harmony_solar_stage_4.mesh"
+		scale = 1.0
+
+		animation = { id = "idle" type = "EOE_eye_of_harmony_solar_idle_animation" }
+	}
+}

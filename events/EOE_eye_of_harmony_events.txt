@@ -1,0 +1,148 @@
+# ============================================================================
+# 鸿蒙之眼（Eye of Harmony）五阶段推进事件
+# EOE_eye_of_harmony.0 : Stage 0 维度锚点选址完工
+# EOE_eye_of_harmony.1 : Stage 1 三轴时空桁架完工（星系清解与恒星归虚）
+# EOE_eye_of_harmony.2 : Stage 2 重装钴蓝稳定环阵完工
+# EOE_eye_of_harmony.3 : Stage 3 初开口袋宇宙完工（含宇宙创生分支）
+# EOE_eye_of_harmony.4 : Stage 4 完全体鸿蒙之眼完工（含宇宙创生分支）
+# ============================================================================
+
+namespace = EOE_eye_of_harmony
+
+# Stage 0：维度锚点选址完工
+country_event = {
+	id = EOE_eye_of_harmony.0
+	title = EOE_eye_of_harmony.0.name
+	desc = EOE_eye_of_harmony.0.desc
+	picture = GFX_evt_EOE_eye_of_harmony_stage_0
+	show_sound = event_dyson_sphere_build_start
+	location = from
+	is_triggered_only = yes
+
+	option = {
+		name = EOE_eye_of_harmony.0.a
+	}
+}
+
+# Stage 1：三轴时空桁架完工（清空天体、恒星归虚，兼容更多巨构大宗物质缓存空间站）
+country_event = {
+	id = EOE_eye_of_harmony.1
+	title = EOE_eye_of_harmony.1.name
+	desc = {
+		trigger = {
+			from = {
+				NOT = { has_star_flag = EOE_eoh_bm_cache_spawned }
+			}
+		}
+		text = EOE_eye_of_harmony.1.desc
+	}
+	desc = {
+		trigger = {
+			from = {
+				has_star_flag = EOE_eoh_bm_cache_spawned
+			}
+		}
+		text = EOE_eye_of_harmony.1.desc.bm_cache
+	}
+	picture = GFX_evt_EOE_eye_of_harmony_stage_1
+	show_sound = event_dyson_sphere_build_upgrade_frame
+	location = from
+	is_triggered_only = yes
+
+	option = {
+		name = EOE_eye_of_harmony.1.a
+	}
+
+	after = {
+		from = {
+			remove_star_flag = EOE_eoh_bm_cache_spawned
+		}
+	}
+}
+
+# Stage 2：重装钴蓝稳定环阵完工
+country_event = {
+	id = EOE_eye_of_harmony.2
+	title = EOE_eye_of_harmony.2.name
+	desc = EOE_eye_of_harmony.2.desc
+	picture = GFX_evt_EOE_eye_of_harmony_stage_2
+	show_sound = event_dyson_sphere_build_upgrade_panel
+	location = from
+	is_triggered_only = yes
+
+	option = {
+		name = EOE_eye_of_harmony.2.a
+	}
+}
+
+# Stage 3：初开口袋宇宙完工
+country_event = {
+	id = EOE_eye_of_harmony.3
+	title = EOE_eye_of_harmony.3.name
+	desc = {
+		trigger = {
+			NOT = { has_ascension_perk = ap_cosmogenesis }
+		}
+		text = EOE_eye_of_harmony.3.desc
+	}
+	desc = {
+		trigger = {
+			has_ascension_perk = ap_cosmogenesis
+		}
+		text = EOE_eye_of_harmony.3.desc.cosmogenesis
+	}
+	picture = GFX_evt_EOE_eye_of_harmony_stage_3
+	show_sound = event_dyson_sphere_build_upgrade_panel
+	location = from
+	is_triggered_only = yes
+
+	option = {
+		name = EOE_eye_of_harmony.3.a
+		trigger = {
+			NOT = { has_ascension_perk = ap_cosmogenesis }
+		}
+	}
+
+	option = {
+		name = EOE_eye_of_harmony.3.b
+		trigger = {
+			has_ascension_perk = ap_cosmogenesis
+		}
+	}
+}
+
+# Stage 4：完全体鸿蒙之眼完工
+country_event = {
+	id = EOE_eye_of_harmony.4
+	title = EOE_eye_of_harmony.4.name
+	desc = {
+		trigger = {
+			NOT = { has_ascension_perk = ap_cosmogenesis }
+		}
+		text = EOE_eye_of_harmony.4.desc
+	}
+	desc = {
+		trigger = {
+			has_ascension_perk = ap_cosmogenesis
+		}
+		text = EOE_eye_of_harmony.4.desc.cosmogenesis
+	}
+	picture = GFX_evt_EOE_eye_of_harmony_stage_4
+	show_sound = event_dyson_sphere_build_complete
+	location = from
+	is_triggered_only = yes
+
+	option = {
+		name = EOE_eye_of_harmony.4.a
+		trigger = {
+			NOT = { has_ascension_perk = ap_cosmogenesis }
+		}
+	}
+
+	option = {
+		name = EOE_eye_of_harmony.4.b
+		trigger = {
+			has_ascension_perk = ap_cosmogenesis
+		}
+	}
+}

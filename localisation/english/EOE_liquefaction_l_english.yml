@@ -1,0 +1,206 @@
+﻿l_english:
+ # Species & Leader Traits
+ trait_transfur_eevee_effect_tt:0 "§EFluid Emergency Reconstitution:§! Active Eeveelution leaders with this trait can expend a reserve of £food£ Food (or emergency energy if unavailable) upon facing death to liquefy, escape fatal harm, and reform, gaining the §Y$leader_trait_EOE_liquefied_reborn$§! trait (once per leader; does not interfere with Hezi's independent reboot)."
+ leader_trait_EOE_liquefied_reborn:0 "Fluid Reconstituted"
+ leader_trait_EOE_liquefied_reborn_desc:0 "This leader once liquefied completely on the brink of death and coalesced anew. The extreme phase transition strengthened their cellular resilience, though they cannot survive another total dissociation."
+
+ # Policy: Gel Phase Regulation
+ policy_EOE_gel_phase_policy:0 "Gel Phase Regulation"
+ policy_EOE_gel_phase_policy_desc:0 "Regulates the baseline colloidal state maintained across our citizenry—balancing solid cohesion for precision science, semi-fluid plasticity for compact housing and industrial work, or full liquid alert against orbital bombardment."
+ EOE_gel_phase_solid:0 "Solid Cohesion"
+ EOE_gel_phase_solid_name:0 "Gel Phase: Solid Cohesion"
+ EOE_gel_phase_solid_desc:0 "Maintains a firm physical structure and precise neural pathways, maximizing scientific research speed and societal unity."
+ EOE_gel_phase_semi_fluid:0 "Semi-Fluid Workstate"
+ EOE_gel_phase_semi_fluid_name:0 "Gel Phase: Semi-Fluid Workstate"
+ EOE_gel_phase_semi_fluid_desc:0 "Encourages partial fluidity in labor and living quarters, drastically cutting housing usage while letting workers seep into tight machinery to speed up construction and basic output."
+ EOE_gel_phase_liquid_alert:0 "Wartime Liquid Alert"
+ EOE_gel_phase_liquid_alert_name:0 "Gel Phase: Wartime Liquid Alert"
+ EOE_gel_phase_liquid_alert_desc:0 "Places society on high-fluidity emergency readiness, allowing populations to flow into subterranean shelters during orbital bombardment and bolstering defense armies at the cost of specialist output."
+
+ # Policy: Assimilation Neural Protocol
+ policy_EOE_assimilation_neural_policy:0 "Assimilation Neural Protocol"
+ policy_EOE_assimilation_neural_policy_desc:0 "Governs how neural patterns are handled during liquefied assimilation—whether we accept the ancestral EK-Class Consciousness Reset or deploy Forerunner neural anchoring to preserve memories intact."
+ EOE_assimilation_neural_raw:0 "Raw Fluid Assimilation"
+ EOE_assimilation_neural_raw_name:0 "Neural Protocol: Raw Fluid Assimilation"
+ EOE_assimilation_neural_raw_desc:0 "Retains the unrefined ancestral assimilation process: rapid physical conversion accompanied by severe memory loss. Newly assimilated citizens conform quickly and stabilize colonies, but lost knowledge hinders research and alarms foreign empires."
+ EOE_assimilation_neural_anchored:0 "Lossless Memory Anchoring"
+ EOE_assimilation_neural_anchored_name:0 "Neural Protocol: Lossless Memory Anchoring"
+ EOE_assimilation_neural_anchored_desc:0 "Uses Forerunner neural scanners to back up memories and personality graphs prior to liquefaction and restore them losslessly afterward.\n• Eliminates the EK-Class Consciousness Reset defect and improves diplomatic trust and weight.\n• Activates annual voluntary assimilation waves and extra bonuses from §Y$building_EOE_liquefaction_clinic$§!, plus periodic §GEchoes of Past Memories§! generating §BAdvanced Research Points§!."
+ EOE_assimilation_neural_radical_locked_tt:0 "§RHaving committed to the Radical Bio-Flood path, we can no longer adopt the gentle Lossless Memory Anchoring protocol!§!"
+
+ # Building: Rebirth Reconstitution Clinic
+ building_EOE_liquefaction_clinic:0 "Rebirth Reconstitution Clinic"
+ building_EOE_liquefaction_clinic_desc:0 "An advanced sanctuary combining lossless neural anchoring with thermal-stabilized liquefaction chambers, offering voluntary cellular rebirth to cure terminal ailments and reverse aging.\n\n§EAnnual Synergy:§! While §Y$EOE_assimilation_neural_anchored$§! is active and our borders accept migrants or refugees, volunteers from friendly organic empires arrive each year to join our species, with each active clinic (up to the imperial tally cap) steadily yielding §BAdvanced Research Points§! and £society_research£ Society Research."
+
+ # Static Modifiers
+ EOE_memory_echo_inspiration:0 "Echoes of Past Memories: Cross-Civilization Insight"
+ EOE_memory_echo_inspiration_desc:0 "Preserved memories of alien scholars have sparked unexpected breakthroughs across our scientific community."
+ EOE_memory_echo_harmony:0 "Echoes of Past Memories: Galactic Resonance"
+ EOE_memory_echo_harmony_desc:0 "Cherished cultural memories from across the galaxy unite our citizens under the ideals of the Mantle."
+
+ # Hezi Advanced Research: Project A1 (Neural Memory Anchoring)
+ EOE_leader.10.memory_anchoring:0 "§GDevelop 'Neural Memory Anchoring Protocol'§!"
+ EOE_leader.10.memory_anchoring.require:0 "Costs §Y600§! Advanced Research Points and takes §Y360 days§!.\nUnlocks the §Y$EOE_assimilation_neural_anchored$§! policy option, resolving the ancestral EK-Class Consciousness Reset defect and enabling §GEchoes of Past Memories§! events."
+ EOE_leader.10.memory_anchoring.response:0 "Mother Elena retaining her neural-science knowledge was a statistical miracle... yet now we hold the full Forerunner neural scanner blueprints! Give me a little time to standardize a lossless backup-liquefy-restore protocol."
+ EOE_leader.10.memory_anchoring_busy:0 "§YResearching§! Neural Memory Anchoring Protocol"
+ EOE_leader.10.memory_anchoring_done:0 "§G✓ Completed§! Neural Memory Anchoring Protocol"
+ EOE_adv_task_memory_anchoring:0 "§YIn Progress — Neural Memory Anchoring Protocol§!"
+ EOE_leader.27.name:0 "Neural Memory Anchoring Protocol: Complete"
+ EOE_leader.27.desc:0 "Good news, Commander! The flaw that even our Forerunner ancestors lacked time to fix a hundred millennia ago has finally been resolved.\n\nUsing Mother Elena's neural algorithms, we can now anchor an individual's complete memories and personality throughout liquefied assimilation. You may now switch to Lossless Memory Anchoring in the Policies menu."
+ EOE_leader.27.a:0 "§GThis is the future Dr. Elena hoped for.§!"
+ EOE_leader.27.tooltip:0 "Unlocks policy option §Y$EOE_assimilation_neural_anchored$§! and enables bio-engineering project §Y$EOE_leader.10.liquefaction_clinic$§!."
+
+ # Hezi Advanced Research: Project A2 (Liquefaction Reconstitution Sanctuary)
+ EOE_leader.10.liquefaction_clinic:0 "§GEstablish 'Liquefaction Reconstitution Sanctuaries'§!"
+ EOE_leader.10.liquefaction_clinic.require:0 "Requires §YNeural Memory Anchoring Protocol§!; costs §Y800§! Advanced Research Points and takes §Y480 days§!.\nUnlocks the §Y$building_EOE_liquefaction_clinic$§! planetary building, attracting peaceful voluntary assimilation and steady §BAdvanced Research Points§!."
+ EOE_leader.10.liquefaction_clinic.prereq:0 "§RRequires completing bio-engineering project 'Neural Memory Anchoring Protocol' first.§!"
+ EOE_leader.10.liquefaction_clinic.response:0 "Now that reconstitution preserves every memory intact, liquefaction is no longer merely a survival instinct—it is a medical miracle capable of curing terminal illnesses. I will standardize the Rebirth Reconstitution Clinic so weary lives across the galaxy can choose rebirth freely."
+ EOE_leader.10.liquefaction_clinic_busy:0 "§YResearching§! Liquefaction Reconstitution Sanctuaries"
+ EOE_leader.10.liquefaction_clinic_done:0 "§G✓ Completed§! Liquefaction Reconstitution Sanctuaries"
+ EOE_adv_task_liquefaction_clinic:0 "§YIn Progress — Liquefaction Reconstitution Sanctuaries§!"
+ EOE_leader.28.name:0 "Liquefaction Reconstitution Sanctuaries: Standardized"
+ EOE_leader.28.desc:0 "Blueprints for the Rebirth Reconstitution Clinic have been distributed across our colonies.\n\nAs long as Lossless Memory Anchoring remains active alongside migration treaties or open refugee policies, organic beings seeking relief from incurable illness or hardship will arrive voluntarily to embrace rebirth—enriching my research archives in the process."
+ EOE_leader.28.a:0 "§GWelcome them into a new life.§!"
+ EOE_leader.28.tooltip:0 "Unlocks planetary building §Y$building_EOE_liquefaction_clinic$§! (limited to one per colony)."
+
+ # Runtime Events
+ EOE_liquefaction.2.name:0 "Fluid Emergency Reconstitution: [event_target:EOE_liquefy_reborn_leader.GetName]"
+ EOE_liquefaction.2.desc:0 "Facing lethal peril, our leader §H[event_target:EOE_liquefy_reborn_leader.GetName]§! instinctively triggered their Forerunner-engineered survival response—instantaneously liquefying to slip clear of fatal harm and coalescing anew inside a recovery chamber!\n\nAlthough the extreme phase transition exhausted their cellular margin for another full reconstitution, they have miraculously survived and returned to duty."
+ EOE_liquefaction.2.a:0 "Thank goodness our fluid form saved them!"
+ EOE_liquefaction.2.a.tt:0 "§H[event_target:EOE_liquefy_reborn_leader.GetName]§! escaped death, returned to their post, and gained the permanent trait §Y$leader_trait_EOE_liquefied_reborn$§!."
+
+ EOE_liquefaction.11.name:0 "Rebirth Clinic: First Voluntary Arrivals"
+ EOE_liquefaction.11.desc:0 "Word of our Lossless Memory Anchoring has spread across neighboring star lanes. The first wave of voluntary applicants—ranging from scholars afflicted with hereditary diseases to refugees fleeing disaster—has arrived at the Rebirth Reconstitution Clinic on §Y[event_target:EOE_clinic_first_planet.GetName]§!.\n\nFollowing gentle reconstitution, they rejoiced to find their ailments gone and every memory intact, while Hezi archived a wealth of cross-civilization insights."
+ EOE_liquefaction.11.a:0 "This is what guardianship looks like."
+ EOE_liquefaction.11.a.tt:0 "While §Y$EOE_assimilation_neural_anchored$§! and open migration/refugee channels remain active, operational §Y$building_EOE_liquefaction_clinic$§! buildings will silently attract volunteers and generate §BAdvanced Research Points§! each year."
+
+ EOE_liquefaction.21.name:0 "Echoes of Past Memories"
+ EOE_liquefaction.21.desc:0 "Several newly reconstituted citizens who retained intact memories under Lossless Memory Anchoring have pieced together remarkable fragments of alien science, philosophy, and history—reminiscent of Dr. Elena's own awakening.\n\nHow should we channel this cross-species heritage?"
+ EOE_liquefaction.21.a:0 "Archive it directly into Hezi's research matrix"
+ EOE_liquefaction.21.a.tt:0 "Gain a cache of §BAdvanced Research Points§!."
+ EOE_liquefaction.21.b:0 "Convene an interdisciplinary symposium to inspire our scientists"
+ EOE_liquefaction.21.c:0 "Share these cultural memories to uplift the empire"
+
+ # ============================================================================
+ # Phase 2: Mid/Late-Game Path Choice, Mantle A3 (Shroud Insulation), Radical B1 (Fluid Warfare)
+ # ============================================================================
+
+ # Radical Policy Option
+ EOE_assimilation_neural_flood:0 "Bio-Flood Assimilation"
+ EOE_assimilation_neural_flood_name:0 "Neural Protocol: Bio-Flood Assimilation"
+ EOE_assimilation_neural_flood_desc:0 "Abandons all restraint to unleash liquefied assimilation as an apex biological weapon—boosting army lethality, slashing collateral damage, and stabilizing conquered worlds through aggressive colloidal resonance at the cost of galactic trust."
+
+ # Rare Technologies
+ tech_EOE_shroud_insulation:0 "Shroud-Insulating Gel Membrane"
+ tech_EOE_shroud_insulation_desc:0 "Reverse-engineers the original Forerunner genetic sequences designed to isolate liquefied Eeveelutions from Shroud-borne plagues, forging a biological shield against extradimensional threats."
+ tech_EOE_fluid_warfare:0 "Fluid Infiltration Warfare Doctrine"
+ tech_EOE_fluid_warfare_desc:0 "Systematically militarizes rapid contact assimilation and subterranean fluid penetration across our armies and orbital bombardment fleets."
+
+ # Aux Ship Component
+ EOE_SHROUD_INSULATION_MEMBRANE:0 "Shroud-Insulating Gel Membrane"
+ EOE_SHROUD_INSULATION_MEMBRANE_DESC:0 "An active liquefied colloidal lining embedded within ship hulls that blocks Shroud and extradimensional bypass fire with high shield hardening while regenerating hull and shields."
+
+ # Static Modifiers
+ EOE_shroud_insulation_doctrine:0 "Shroud-Insulating Colloidal Defense"
+ EOE_shroud_insulation_doctrine_desc:0 "Our perfected Forerunner anti-Shroud biological barrier boosts damage against extradimensional invaders, curbs cosmic storm devastation, uplifts army morale, halves Psionic Extractor penalties, and unlocks the toggleable 'Psionic Aura Suppression Protocol' policy."
+ EOE_fluid_purification_regen:0 "Fluid Ecological Regeneration"
+ EOE_fluid_purification_regen_desc:0 "Liquefied engineering teams have blanketed and purified damaged terrain, accelerating biosphere recovery."
+
+ # Planetary Decision: Fluid Purification Blanket
+ decision_EOE_fluid_purification:0 "Fluid Purification Blanket"
+ decision_EOE_fluid_purification_desc:0 "Deploys specialized liquefied colloidal teams across the planet to absorb pollutants and repair devastation; while Psionic Aura Suppression is enabled, it also purges foreign Psionic Auras from the star system."
+ decision_EOE_fluid_purification_active_tt:0 "§RThis planet is already undergoing Fluid Ecological Regeneration.§!"
+ decision_EOE_fluid_purification_effects_tt:0 "• Instantly clears all Planet Devastation on this world.\n• While §Y$EOE_shroud_suppression_enabled$§! is active, immediately dispels any §Yforeign Psionic Aura§! in this system (substantially weakens an End of the Cycle aura instead).\n• Grants the lasting planetary modifier §G$EOE_fluid_purification_regen$§!, boosting habitability, population growth, and stability while mitigating cosmic storm devastation."
+
+ # Starbase Building: Colloidal Shroud Dampener
+ sm_EOE_shroud_insulation_dampener:0 "Colloidal Shroud Dampener"
+ sm_EOE_shroud_insulation_dampener_desc:0 "A Zro-free biological starbase installation woven from Shroud-insulating gel. While Psionic Aura Suppression is enabled, it grants immense local aura resistance and neutralizes foreign Psionic Auras across nearby systems."
+ sm_EOE_shroud_insulation_dampener_effect_tt:0 "§EActive Psionic Aura Suppression (requires 'Psionic Aura Suppression Protocol' enabled):§! Grants massive local Psionic Aura resistance, steadily drains §Yforeign Psionic Aura§! intensity each month in this and adjacent owned systems, and dispels non-End auras suppressed to their lowest tier."
+
+ # Policy: Psionic Aura Suppression Protocol
+ policy_EOE_shroud_suppression_policy:0 "Psionic Aura Suppression Protocol"
+ policy_EOE_shroud_suppression_policy_desc:0 "Toggles empire-wide biological Psionic Aura suppression. Psionically ascended empires may disable this protocol at any time to avoid interfering with their own Shroud traditions."
+ EOE_shroud_suppression_enabled:0 "Enable Aura Suppression"
+ EOE_shroud_suppression_enabled_name:0 "Psionic Aura Suppression: Enabled"
+ EOE_shroud_suppression_enabled_desc:0 "Activates empire-wide colloidal Shroud insulation and active aura damping:\n• Enables empire-wide Psionic Aura resistance, monthly foreign aura damping (further amplified in clinic systems), §Y$sm_EOE_shroud_insulation_dampener$§!, and decision aura purging.\n• §GMindwarden Alignment:§! Steadily increases Mindwarden Enclave trust each month; §RShroudwalker Estrangement:§! Steadily reduces Shroudwalker Enclave trust each month.\n• §EEarly Shroud Seal Access:§! Non-psionic empires may purchase §YShroud Seal§! (§Y$tech_psionic_suppression$§!) insight from the Mindwarden Enclave early without waiting to encounter a hostile aura."
+ EOE_shroud_suppression_disabled:0 "Disable Aura Suppression"
+ EOE_shroud_suppression_disabled_name:0 "Psionic Aura Suppression: Disabled"
+ EOE_shroud_suppression_disabled_desc:0 "Suspends empire-wide Psionic Aura resistance, monthly aura damping, starbase dampeners, and enclave trust shifts while retaining baseline anti-extradimensional and storm defenses—fully compatible with Psionic Ascension."
+
+ # Radical Army: Fluid Infiltrator Vanguard
+ EOE_fluid_infiltrator_army:0 "Fluid Infiltrator Vanguard"
+ EOE_fluid_infiltrator_army_plural:0 "Fluid Infiltrator Vanguards"
+ EOE_fluid_infiltrator_army_desc:0 "Bio-warfare specialists capable of liquefying through bunker vents and armor seams with minimal collateral damage.\n\n§EField Assimilation:§! Whenever this unit participates in killing an enemy §Yorganic army§! in ground combat, it has a substantial chance to assimilate the fallen into a new Fluid Infiltrator Vanguard on the spot (ineffective against machines and constructs)."
+ NAME_EOE_fluid_infiltrator_army:0 "Fluid Infiltrator Vanguard"
+
+ # Radical Bombardment Stance: Aerosol Assimilation
+ bombardment_EOE_transfur_aerosol:0 "Aerosol Assimilation"
+ bombardment_EOE_transfur_aerosol_desc:0 "$bombardment_EOE_transfur_aerosol$ blankets target planets in active micro-liquefied assimilation aerosols from orbit.\n—Deals §RHeavy§! damage to §YArmies§!\n—Deals §GMinimal§! collateral damage to §YPlanets§!\n—Periodically converts batches of enemy §Yorganic pops§! directly into our Eeveelution species during sustained dispersal\n—Over sustained bombardment cycles, spawns sleeper Fluid Infiltrator Vanguard units directly on the surface"
+
+ # Mid/Late-Game Path Choice Event
+ EOE_liquefaction.30.name:0 "Crossroads of Fluidity: Mantle or Flood"
+ EOE_liquefaction.30.desc:0 "With the truth of our hundred-millennia origin laid bare and the Didact defeated, our civilization stands divided before an irreversible crossroads.\n\nOur Forerunner ancestors granted us these liquefied, assimilating bodies in desperate flight from a Shroud-borne plague. Now that we master both neural anchoring and bio-engineering, two mutually exclusive destinies beckon:\n\nOne path embraces Dr. Elena's legacy and the true §G'Mantle of Responsibility'§!—refining our colloidal immunity to shelter life across the galaxy from Shroud and extradimensional catastrophes.\n\nThe other unleashes the primordial terror even the Didact feared—stripping away every bio-safety lock to sweep across the stars as an unstoppable §R'Bio-Flood'§!, folding every organic empire into our fluid tide.\n\n§YThis choice will permanently shape our bio-engineering tree and ideological destiny.§!"
+ EOE_liquefaction.30.a:0 "§GUphold the Mantle — Shelter All Life With Our Fluid Form§!"
+ EOE_liquefaction.30.a.tt:0 "§GLocks in the Mantle Salvation Path (irreversible):§!\n• Preserves eligibility for the §Y$tenet_EOE_mantle_of_responsibility$§! ideological tenet; adopting and upgrading the Mantle progressively eases foreign opinion penalties against Eeveelution Assimilators and fully resolves them at the endgame node.\n• Retains §Y$EOE_assimilation_neural_anchored$§! synergy and unlocks Hezi Bio-Engineering project §GShroud-Insulating Gel Membrane§!.\n• Foregoes Radical Bio-Flood armies, aerosol bombardment, and radical endgame weapons."
+ EOE_liquefaction.30.b:0 "§RUnleash the Flood — Dissolve the Galaxy Into Our Tide§!"
+ EOE_liquefaction.30.b.tt:0 "§RLocks in the Radical Bio-Flood Path (irreversible):§!\n• §RPermanently forfeits access to the 'Mantle' ideological tenet!§!\n• Disables §Y$EOE_assimilation_neural_anchored$§! and immediately switches to §R$EOE_assimilation_neural_flood$§!.\n• Unlocks Hezi Bio-Engineering project §RFluid Infiltration Warfare Doctrine§!.\n• §HCrisis Prelude:§! Completing 'Fluid Infiltration Warfare Doctrine' unlocks eligibility for our origin-exclusive §R'Bio-Flood' Player Crisis path§! (requires independence, no other Player Crisis, and not being Custodian/Emperor)."
+ EOE_liquefaction.30.b.mantle_conflict_tt:0 "§RWe have already adopted the 'Mantle' ideological tenet, which is mutually exclusive with the Radical Bio-Flood path!§!"
+
+ # Post-Bifurcation Ambition Entry Guidance Events (Purely Explanatory)
+ EOE_liquefaction.31.name:0 "Reclaimer Guide: Entering the 'Mantle of Responsibility' Ambition"
+ EOE_liquefaction.31.desc:0 "We have committed to the §GModerate Mantle Redemption Path§!. Hezi has compiled the exact steps required to enter our origin-exclusive Galactic Ambition, §G'$ap_EOE_mantle_reclaimer$'§!:\n\n§H[How to Enter the 'Mantle Reclaimer' Ambition]§!\n• §GStep 1 (Hezi Bio-Engineering):§! In Hezi's §YBio-Engineering§! tab, complete §Y'Neural Memory Anchoring Protocol'§!, then unlock and complete the Mantle-exclusive project §G'Shroud-Insulating Gel Membrane'§!.\n• §GStep 2 (Ideological Tenet):§! Adopt and keep active the §G'$tenet_EOE_mantle_of_responsibility$'§! tenet in the Ideology interface.\n• §GStep 3 (Independence & Exclusivity):§! Remain an independent empire (not a subject) and do not embark on any other Player Crisis or Galactic Ambition path.\n• §GStep 4 (Ascension Perk):§! Once all prerequisites above are met, select the Ascension Perk §G'$ap_EOE_mantle_reclaimer$'§! to open the Mantle Ambition progression panel.\n\n§ETip:§! Advancing the Mantle Ambition unlocks fixed-hardlight Forerunner fleets, Resonant Gene Weaving, Shield Worlds, the immortal mobile colony 'Forerunner Ark', and the unique flagship 'Mantle's Approach'. Starting the ambition snapshots galactic diplomacy: friendly powers will rally to us, whereas unfriendly empires and all non-Machine vanilla Fallen Empires will ultimately launch an un-peaceable total war—prepare your alliances and fleets accordingly."
+ EOE_liquefaction.31.a:0 "§GUnderstood. Prepare to reclaim the Mantle.§!"
+ EOE_liquefaction.31.a.tt:0 "Complete Hezi's bio-engineering project §G'Shroud-Insulating Gel Membrane'§! while keeping §G'$tenet_EOE_mantle_of_responsibility$'§! active, then select the §G'$ap_EOE_mantle_reclaimer$'§! Ascension Perk."
+
+ EOE_liquefaction.32.name:0 "Flood Guide: Entering the 'Bio-Flood' Player Crisis"
+ EOE_liquefaction.32.desc:0 "We have cast off all restraint and committed to the §RRadical Bio-Flood Path§!. Hezi has compiled the exact steps required to enter our origin-exclusive Player Crisis, §R'$ap_EOE_bio_flood$'§!:\n\n§H[How to Enter the 'Bio-Flood' Player Crisis]§!\n• §RStep 1 (Hezi Bio-Engineering):§! In Hezi's §YBio-Engineering§! tab, unlock and complete the Radical-exclusive project §R'Fluid Infiltration Warfare Doctrine'§! (which also opens 'Broad-Spectrum Gel-Genome Analysis' to build our Genetic Codex).\n• §RStep 2 (Independence & Status):§! Remain an independent empire (not a subject), and must not serve as §YGalactic Custodian§! or §YGalactic Emperor§!.\n• §RStep 3 (Exclusivity):§! Must not have entered any other Player Crisis or Galactic Ambition path.\n• §RStep 4 (Ascension Perk):§! Once all prerequisites above are met, select the Ascension Perk §R'$ap_EOE_bio_flood$'§! to open the Bio-Flood Crisis progression panel.\n\n§ETip:§! Advancing the Bio-Flood unlocks traceless fluid espionage, the repeatable 'Fluid Gene Predation' situation, the Ecological Assimilation Colossus, and the endgame 'Pan-Galactic Dispersal Array' megastructure. Reaching the terminal tier will expel us from the Galactic Community and ignite total war across the galaxy—build up your fleets and bio-forces beforehand."
+ EOE_liquefaction.32.a:0 "§RUnderstood. Ready the coming fluid tide.§!"
+ EOE_liquefaction.32.a.tt:0 "Complete Hezi's bio-engineering project §R'Fluid Infiltration Warfare Doctrine'§!, then select the §R'$ap_EOE_bio_flood$'§! Ascension Perk to enter the Bio-Flood Player Crisis."
+
+ # Hezi Advanced Research: Mantle A3 (Shroud Insulation)
+ EOE_leader.10.shroud_insulation:0 "§GDevelop 'Shroud-Insulating Gel Membrane'§!"
+ EOE_leader.10.shroud_insulation.require:0 "Mantle Path exclusive; requires §YNeural Memory Anchoring Protocol§!; costs §Y1000§! Advanced Research Points and takes §Y540 days§!.\nGrants permanent modifier §G$EOE_shroud_insulation_doctrine$§!, toggleable policy §Y$policy_EOE_shroud_suppression_policy$§! (suppresses foreign auras, raises Mindwarden / lowers Shroudwalker trust, and grants non-psionic empires early Mindwarden Shroud Seal purchase access), starbase building §Y$sm_EOE_shroud_insulation_dampener$§!, aux component §Y$EOE_SHROUD_INSULATION_MEMBRANE$§!, and decision §Y$decision_EOE_fluid_purification$§!."
+ EOE_leader.10.shroud_insulation.prereq:0 "§RRequires completing bio-engineering project 'Neural Memory Anchoring Protocol' first.§!"
+ EOE_leader.10.shroud_insulation.response:0 "If we truly mean to shoulder the Mantle, we must confront the very threat that drove the Forerunners to extinction—the Shroud! I will isolate the anti-Shroud insulation sequences buried in our colloidal genome and bind them to a toggleable imperial policy."
+ EOE_leader.10.shroud_insulation_busy:0 "§YResearching§! Shroud-Insulating Gel Membrane"
+ EOE_leader.10.shroud_insulation_done:0 "§G✓ Completed§! Shroud-Insulating Gel Membrane"
+ EOE_adv_task_shroud_insulation:0 "§YIn Progress — Shroud-Insulating Gel Membrane§!"
+ EOE_leader.29.name:0 "Shroud-Insulating Gel Membrane: Complete"
+ EOE_leader.29.desc:0 "Good news, Commander! We have fully decoded the anti-Shroud biological barrier our Forerunner ancestors encoded into our liquefied physiology.\n\nTo accommodate every ascension path, aura suppression is now governed by the §Y'Psionic Aura Suppression Protocol'§! policy (enabled by default for non-psionic empires, disabled for psionic ones): when active, it dampens foreign Psionic Auras, builds Mindwarden Enclave trust while alienating Shroudwalkers, and allows non-psionic empires to buy §YShroud Seal§! tech insight from the Mindwardens early."
+ EOE_leader.29.a:0 "§GEven should the Shroud strike again, we shall endure.§!"
+ EOE_leader.29.tooltip:0 "Grants §Y$tech_EOE_shroud_insulation$§! and §G$EOE_shroud_insulation_doctrine$§!; unlocks policy §Y$policy_EOE_shroud_suppression_policy$§! (early Mindwarden Shroud Seal purchase for non-psionic empires), starbase building §Y$sm_EOE_shroud_insulation_dampener$§!, aux component §Y$EOE_SHROUD_INSULATION_MEMBRANE$§!, decision §Y$decision_EOE_fluid_purification$§!, and halves §YPsionic Extractor§! habitability penalty."
+
+ # Hezi Advanced Research: Radical B1 (Fluid Warfare)
+ EOE_leader.10.fluid_warfare:0 "§RFormulate 'Fluid Infiltration Warfare Doctrine'§!"
+ EOE_leader.10.fluid_warfare.require:0 "Radical Bio-Flood Path exclusive; costs §Y1000§! Advanced Research Points and takes §Y540 days§!.\nUnlocks self-replicating army §Y$EOE_fluid_infiltrator_army$§!, bombardment stance §Y$bombardment_EOE_transfur_aerosol$§!, and unlocks eligibility for our exclusive §R'Bio-Flood' Player Crisis path§!."
+ EOE_leader.10.fluid_warfare.response:0 "...Honestly, Mother would have fallen silent seeing this draft. Yet if you are resolved to unchain every fang of the Forerunners' biological weapon, I will strip away the final safeties. Once the doctrine is finalized, our armies and fleets will become an unstoppable fluid tide."
+ EOE_leader.10.fluid_warfare_busy:0 "§YResearching§! Fluid Infiltration Warfare Doctrine"
+ EOE_leader.10.fluid_warfare_done:0 "§G✓ Completed§! Fluid Infiltration Warfare Doctrine"
+ EOE_adv_task_fluid_warfare:0 "§YIn Progress — Fluid Infiltration Warfare Doctrine§!"
+ EOE_leader.30.name:0 "Fluid Infiltration Warfare Doctrine: Deployed"
+ EOE_leader.30.desc:0 "All biological safeties are off. Fluid Infiltrator Vanguards and orbital Aerosol Assimilation pods have been issued to military command.\n\nOur fleets can now convert enemy organic populations from orbit with minimal collateral damage while spawning sleeper units on the surface, and our vanguards will assimilate fallen organic defenders mid-battle.\n\nAt the same time, Hezi has charted the threshold beyond—we now meet the doctrinal prerequisite to embark upon our exclusive §R'Bio-Flood' Player Crisis path§!."
+ EOE_leader.30.a:0 "§RLet the fluid tide swallow every fortress.§!"
+ EOE_leader.30.tooltip:0 "Grants §Y$tech_EOE_fluid_warfare$§!; unlocks army §Y$EOE_fluid_infiltrator_army$§! and orbital bombardment stance §Y$bombardment_EOE_transfur_aerosol$§!; unlocks prerequisite eligibility for our exclusive §R'Bio-Flood' Player Crisis path§!."
+
+ # ============================================================================
+ # Phase 3 Pre-Wiring: Dual-Track Endgame (Mantle Relief / Exclusive Bio-Flood Crisis Hooks)
+ # ============================================================================
+
+ # Opinion Modifiers
+ triggered_opinion_EOE_mantle_assimilator_reassurance:0 "Mantle Stewardship: Eased Assimilation Fears"
+ triggered_opinion_EOE_radical_flood_stage_1:0 "Fluid Expansionism (Abandoned Mantle)"
+ triggered_opinion_EOE_radical_flood_stage_2:0 "Bio-Warfare Alarm (Crisis Prelude)"
+ triggered_opinion_EOE_bio_flood_crisis_opinion:0 "Bio-Flood Crisis Threat"
+
+ # Final Crisis Stage Total War Containment CB & War Goal
+ casus_belli_cb_EOE_contain_bio_flood:0 "Contain Bio-Flood Crisis"
+ war_goal_wg_EOE_contain_bio_flood:0 "End Bio-Flood Crisis"
+ war_goal_wg_EOE_contain_bio_flood_desc:0 "This empire has reached the terminal stage of its Bio-Flood Crisis path. Total war is required to stop the biological tide from consuming the entire galaxy."
+
+ # Crisis Stage 5 Apotheosis Modifier & Proclamation Event Pre-Wiring
+ EOE_bio_flood_crisis_apotheosis:0 "Bio-Flood Crisis: Terminal Tide"
+ EOE_bio_flood_crisis_apotheosis_desc:0 "Having crossed the final threshold of the Bio-Flood Crisis, the entire civilization casts aside diplomacy and channels every ounce of its colloidal mastery into galaxy-wide assimilation."
+ EOE_liquefaction.50.name:0 "Galactic Crisis: The Bio-Flood Ascendant"
+ EOE_liquefaction.50.desc:0 "The galaxy's darkest nightmare has come to pass. With our Bio-Flood Crisis reaching its terminal stage, every power across the stars—organic, machine, gestalt, and Fallen Empire alike—now recognizes us as an §Rexistent crisis§! threatening to end the galactic era.\n\nWe have been expelled from the Galactic Community and any federation, and every default empire now wields a §RContain Bio-Flood Crisis§! total war casus belli against us. Let the fluid tide drown the galaxy."
+ EOE_liquefaction.50.a:0 "§RAll life shall become one tide.§!"
+ EOE_liquefaction.50.a.tt:0 "• All galactic powers now view us as an existential Bio-Flood Crisis, and default empires gain the §R$casus_belli_cb_EOE_contain_bio_flood$§! total war casus belli.\n• Expelled from the Galactic Community and federations, gaining permanent crisis modifier §G$EOE_bio_flood_crisis_apotheosis$§!."

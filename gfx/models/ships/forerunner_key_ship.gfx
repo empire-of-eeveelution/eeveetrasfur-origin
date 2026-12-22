@@ -1,0 +1,43 @@
+objectTypes = {
+	pdxmesh = {
+		name = "forerunner_key_ship_mesh"
+		file = "gfx/models/ships/forerunner_key_ship.mesh"
+		
+		scale = 4.0
+		
+		meshsettings = {
+			name = "forerunner_shipShape"
+			index = 0
+			texture_diffuse = "forerunner_key_ship_arm_shell_Diff.dds"
+			texture_normal = "forerunner_key_ship_arm_shell_nrom.dds"
+			texture_specular = "forerunner_key_ship_arm_shell_Spec.dds"
+			shader = "PdxMeshShip"
+		}
+
+		meshsettings = {
+			name = "forerunner_shipShape"
+			index = 1
+			texture_diffuse = "forerunner_key_ship_hull_Diff.dds"
+			texture_normal = "forerunner_key_ship_hull_norm.dds"
+			texture_specular = "forerunner_key_ship_hull_Spec.dds"
+			shader = "PdxMeshShip"
+		}
+
+		meshsettings = {
+			name = "forerunner_shipShape"
+			index = 2
+			texture_diffuse = "forerunner_key_ship_core_Diff.dds"
+			texture_normal = "forerunner_key_ship_core_norm.dds"
+			texture_specular = "forerunner_key_ship_core_Spec.dds"
+			shader = "PdxMeshShip"
+		}
+	}
+	
+	pdxmesh = {
+		name = "forerunner_key_ship_frame_mesh"
+		file = "gfx/models/ships/forerunner_key_ship_frame.mesh"
+		
+		scale = 4.0
+
+	}
+}

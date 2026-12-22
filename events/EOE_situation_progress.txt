@@ -1,0 +1,82 @@
+namespace = EOE_situation
+situation_event = {
+		id = EOE_situation.1
+		title = EOE_situation.1.name
+		desc = EOE_situation.1.desc
+		picture = GFX_evt_shroudwalker_enclave
+		location = from
+		is_triggered_only = yes
+		trigger = {
+			has_situation_flag = cracking_the_programmable_hard_light_hull
+		}
+		option = {
+			name = EOE_situation.1.a
+			allow = {
+				root.owner = {
+					has_resource = { 
+						type = energy amount >= 500
+					}
+				}
+			}
+			root.owner = { add_resource = { energy = -500 } }
+			add_situation_progress = 10
+		}
+		option = {
+			name = EOE_situation.1.b
+			add_situation_progress = 0
+		}
+	}
+country_event = {
+	id = EOE_situation.2
+	title = "EOE_situation.2.name"
+	desc = "EOE_situation.2.desc"
+	picture = GFX_evt_shroudwalker_enclave
+	is_triggered_only = yes
+	option = {
+		name = EOE_situation.2.a
+		enable_special_project = {
+			name = "Deploy_the_Nova_Nuke"
+			location = event_target:Forerunner_keyship
+			owner = root
+		}
+	}
+}
+
+# 自动检查并启动“自动化建筑效率优化”循环局势（兼容旧存档与循环完成后保底重启）
+country_event = {
+	id = EOE_situation.10
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = research_shieldworld_automation
+		NOT = {
+			any_situation = {
+				is_situation_type = situation_EOE_automated_upgrade
+			}
+		}
+	}
+	immediate = {
+		EOE_update_eng_research_produce_var = yes
+		start_situation = {
+			type = situation_EOE_automated_upgrade
+			target = this
+		}
+	}
+}
+
+# 每月刷新工程学产出变量，供“举国之力研究”方案实时计算局势进度
+situation_event = {
+	id = EOE_situation.11
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		is_situation_type = situation_EOE_automated_upgrade
+		exists = owner
+	}
+	immediate = {
+		owner = {
+			EOE_update_eng_research_produce_var = yes
+		}
+	}
+}
+

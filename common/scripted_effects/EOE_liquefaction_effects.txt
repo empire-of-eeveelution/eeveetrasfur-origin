@@ -1,0 +1,480 @@
+# ============================================================================
+# 液化同化扩展 · Phase 3 专属灾飞路线预埋效果（集中封装）
+# ============================================================================
+
+# 1. 激进线完成 B1「流态渗透作战学说」时调用：正式授予开启专属生物洪流灾飞路线的资格
+EOE_mark_bio_flood_crisis_eligible = {
+	if = {
+		limit = {
+			has_origin = origin_transfur_eevee
+			has_country_flag = EOE_transfur_path_radical
+		}
+		set_country_flag = EOE_bio_flood_crisis_eligible
+	}
+}
+
+# 2. 供 Phase 3 专属灾飞飞升天赋 / 启动入口调用：正式激活「生物洪流」灾飞路线
+#    使用 Stellaris 4.6 官方为 MOD 灾飞预留的 is_player_crisis 标志，并接入原生 5 阶 EOE_bio_flood_path
+EOE_enter_bio_flood_crisis = {
+	set_country_flag = is_player_crisis
+	set_country_flag = EOE_bio_flood_crisis_active
+	set_country_flag = EOE_bio_flood_crisis_level_1
+	set_variable = { which = EOE_bio_flood_crisis_level value = 1 }
+	activate_crisis_progression = EOE_bio_flood_path
+}
+
+# 2b. 生物洪流 Lv3（演化猎食）解锁时调用：初始化类演化猎手「流态基因吞噬」循环进化局势
+EOE_init_fluid_predation_system = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = EOE_fluid_predation_unlocked }
+		}
+		set_country_flag = EOE_fluid_predation_unlocked
+		set_variable = { which = EOE_fluid_predation_cycles value = 1 }
+		set_variable = { which = EOE_fluid_predation_bank value = 0 }
+	}
+	if = {
+		limit = {
+			NOT = {
+				any_situation = {
+					is_situation_type = situation_EOE_fluid_predation
+				}
+			}
+		}
+		start_situation = {
+			type = situation_EOE_fluid_predation
+			target = this
+		}
+	}
+}
+
+# 2c. 统一向类演化猎手「流态基因吞噬」局势灌注进度（同步记账并直接推进局势进度）
+# 用法：EOE_add_fluid_predation_progress = { AMOUNT = 25 }
+EOE_add_fluid_predation_progress = {
+	if = {
+		limit = {
+			EOE_has_fluid_predation_active = yes
+		}
+		change_variable = {
+			which = EOE_fluid_predation_bank
+			value = $AMOUNT$
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_situation = {
+						is_situation_type = situation_EOE_fluid_predation
+					}
+				}
+			}
+			start_situation = {
+				type = situation_EOE_fluid_predation
+				target = this
+			}
+		}
+		random_situation = {
+			limit = {
+				is_situation_type = situation_EOE_fluid_predation
+				NOT = { has_situation_flag = EOE_sit_awaiting_choice }
+			}
+			add_situation_progress = $AMOUNT$
+		}
+	}
+}
+
+# 3. 供 Phase 3 专属灾飞第 5 阶（终末天灾）调用：触发星海驱逐、全面战争威胁与终末天灾宣告
+EOE_trigger_bio_flood_crisis_final_war = {
+	if = {
+		limit = {
+			EOE_is_bio_flood_crisis_active = yes
+			has_country_flag = EOE_bio_flood_crisis_level_5
+			NOT = { has_country_flag = EOE_bio_flood_crisis_final_proclaimed }
+		}
+		set_country_flag = EOE_bio_flood_crisis_final_proclaimed
+		set_variable = { which = EOE_bio_flood_crisis_level value = 5 }
+		if = {
+			limit = { is_galactic_community_member = yes }
+			remove_from_galactic_community = yes
+		}
+		if = {
+			limit = { has_federation = yes }
+			leave_alliance = {
+				override_requirements = yes
+				apply_opinion_penalty = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_modifier = EOE_bio_flood_crisis_apotheosis } }
+			add_modifier = {
+				modifier = EOE_bio_flood_crisis_apotheosis
+				days = -1
+			}
+		}
+		every_country = {
+			limit = {
+				NOT = { is_same_value = prev }
+				has_communications = prev
+				OR = {
+					is_country_type = default
+					is_country_type = fallen_empire
+					is_country_type = awakened_fallen_empire
+				}
+			}
+			add_threat = {
+				who = prev
+				amount = 100
+			}
+		}
+		country_event = { id = EOE_liquefaction.50 }
+	}
+}
+
+# ============================================================================
+# 温和线「万物衣钵（Mantle Reclaimer）」5 阶星海野望预埋效果（Phase 3 对接）
+# ============================================================================
+
+# 4a. 温和线全图阵营快照（幂等，无论经由飞升天赋还是控制台 activate_crisis_progression 激活 Lv1 都会自动执行）
+#     - 对全图 AI 帝国按当下与玩家的关系分流为「敌对（EOE_mantle_hostile_at_start@prev）」与「友好（EOE_mantle_friendly_at_start@prev）」
+#     - 未建交/中立帝国保持中立，后续若宣敌/开战亦由 triggered_opinion 动态捕获
+#     - 标记除机械失落帝国外的全部原版失落/觉醒帝国并选举盟主与失落先锋
+EOE_snapshot_mantle_galaxy_factions = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = EOE_mantle_factions_snapshotted }
+		}
+		set_country_flag = EOE_mantle_factions_snapshotted
+		save_global_event_target_as = EOE_mantle_ambition_owner
+
+		# 对全图所有 AI 默认帝国按启动野望当下与玩家的关系打上阵营快照标志（必须用 @prev，不可用 @event_target:）
+		every_country = {
+			limit = {
+				is_country_type = default
+				is_ai = yes
+				NOT = { is_same_value = prev }
+			}
+			if = {
+				limit = {
+					OR = {
+						is_subject = no
+						overlord = { NOT = { is_same_value = prev.prev } }
+					}
+					NOT = { is_in_federation_with = prev }
+					OR = {
+						opinion = { who = prev value < 0 }
+						is_rival = prev
+						is_hostile = prev
+						is_at_war_with = prev
+						is_homicidal = yes
+					}
+				}
+				set_country_flag = EOE_mantle_hostile_at_start@prev
+			}
+			else_if = {
+				limit = {
+					OR = {
+						opinion = { who = prev value >= 20 }
+						is_in_federation_with = prev
+						AND = {
+							is_subject = yes
+							overlord = { is_same_value = prev.prev }
+						}
+						has_defensive_pact = prev
+						has_non_aggression_pact = prev
+						has_migration_access = prev
+						is_friendly_to = prev
+					}
+				}
+				set_country_flag = EOE_mantle_friendly_at_start@prev
+			}
+		}
+
+		# 标记除机械失落帝国以外的所有原版失落/觉醒帝国
+		every_country = {
+			limit = {
+				EOE_is_vanilla_non_machine_fallen_empire = yes
+			}
+			set_country_flag = EOE_mantle_fe_challenger@prev
+		}
+
+		# 从不友好 AI 阵营中选举综合舰队最强的帝国作为全局目标 EOE_mantle_coalition_leader（反衣钵联盟盟主）
+		ordered_country = {
+			limit = {
+				is_country_type = default
+				is_ai = yes
+				has_country_flag = EOE_mantle_hostile_at_start@prev
+			}
+			position = 0
+			order_by = trigger:fleet_power
+			save_global_event_target_as = EOE_mantle_coalition_leader
+		}
+
+		# 从非机械原版失落/觉醒帝国中选举最强者作为全局目标 EOE_mantle_fe_vanguard（失落领衔挑战者）
+		ordered_country = {
+			limit = {
+				EOE_is_vanilla_non_machine_fallen_empire = yes
+				has_country_flag = EOE_mantle_fe_challenger@prev
+			}
+			position = 0
+			order_by = trigger:fleet_power
+			save_global_event_target_as = EOE_mantle_fe_vanguard
+		}
+	}
+}
+
+# 4. 供 Phase 3 温和线野望飞升天赋 / 启动入口调用：
+#    - 激活原生 5 阶路径 EOE_mantle_reclaimer_path
+#    - 执行全图阵营快照分流并选定反衣钵联盟盟主与失落领衔挑战者
+EOE_enter_mantle_reclaimer_ambition = {
+	save_global_event_target_as = EOE_mantle_ambition_owner
+	set_country_flag = EOE_mantle_ambition_active
+	set_country_flag = EOE_mantle_transfur_harmony_complete
+	set_country_flag = EOE_mantle_ambition_level_1
+	set_variable = { which = EOE_mantle_ambition_level value = 1 }
+	EOE_snapshot_mantle_galaxy_factions = yes
+	activate_crisis_progression = EOE_mantle_reclaimer_path
+}
+
+# 5. 温和线 Lv3（万灵礼赞）解锁时调用：初始化温和版演化猎手「共鸣基因编织」循环进化局势
+EOE_init_mantle_symbiosis_system = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = EOE_mantle_symbiosis_unlocked }
+		}
+		set_country_flag = EOE_mantle_symbiosis_unlocked
+		set_variable = { which = EOE_mantle_symbiosis_cycles value = 1 }
+		set_variable = { which = EOE_mantle_symbiosis_bank value = 0 }
+	}
+	if = {
+		limit = {
+			NOT = {
+				any_situation = {
+					is_situation_type = situation_EOE_mantle_symbiosis
+				}
+			}
+		}
+		start_situation = {
+			type = situation_EOE_mantle_symbiosis
+			target = this
+		}
+	}
+}
+
+# 5b. 统一向温和版演化猎手「共鸣基因编织」局势灌注进度（同步记账并直接推进局势进度）
+EOE_add_mantle_symbiosis_progress = {
+	if = {
+		limit = {
+			EOE_has_mantle_symbiosis_active = yes
+		}
+		change_variable = {
+			which = EOE_mantle_symbiosis_bank
+			value = $AMOUNT$
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_situation = {
+						is_situation_type = situation_EOE_mantle_symbiosis
+					}
+				}
+			}
+			start_situation = {
+				type = situation_EOE_mantle_symbiosis
+				target = this
+			}
+		}
+		random_situation = {
+			limit = {
+				is_situation_type = situation_EOE_mantle_symbiosis
+				NOT = { has_situation_flag = EOE_sit_awaiting_choice }
+			}
+			add_situation_progress = $AMOUNT$
+		}
+	}
+}
+
+# 6. 温和线 Lv5（永恒衣钵）终局触发：
+#    - 战线 A：将启动野望时与玩家不友好的所有健在 AI 组成「反衣钵同盟」，向玩家发动无法和谈的全面战争
+#    - 战线 B：除机械失落帝国以外的所有原版失落/觉醒帝国，同时各自独立对玩家发动无法和谈的全面战争
+EOE_trigger_mantle_coalition_total_war = {
+	if = {
+		limit = {
+			EOE_is_mantle_ambition_active = yes
+			NOT = { has_country_flag = EOE_mantle_coalition_war_fired }
+		}
+		set_country_flag = EOE_mantle_coalition_war_fired
+		save_global_event_target_as = EOE_mantle_ambition_owner
+
+		# --- 战线 A：一开始不友好的普通 AI 组成反衣钵同盟并对玩家宣战 ---
+		if = {
+			limit = {
+				OR = {
+					NOT = { exists = event_target:EOE_mantle_coalition_leader }
+					event_target:EOE_mantle_coalition_leader = {
+						OR = {
+							NOT = { is_country_type = default }
+							is_homicidal = yes
+							AND = {
+								is_subject = yes
+								overlord = { is_same_value = event_target:EOE_mantle_ambition_owner }
+							}
+						}
+					}
+				}
+			}
+			ordered_country = {
+				limit = {
+					is_country_type = default
+					is_ai = yes
+					is_homicidal = no
+					NOT = { is_same_value = prev }
+					OR = {
+						has_country_flag = EOE_mantle_hostile_at_start@prev
+						is_rival = prev
+						is_hostile = prev
+					}
+					OR = {
+						is_subject = no
+						overlord = { NOT = { is_same_value = event_target:EOE_mantle_ambition_owner } }
+					}
+				}
+				position = 0
+				order_by = trigger:fleet_power
+				save_global_event_target_as = EOE_mantle_coalition_leader
+			}
+		}
+
+		if = {
+			limit = { exists = event_target:EOE_mantle_coalition_leader }
+			event_target:EOE_mantle_coalition_leader = {
+				if = {
+					limit = {
+						has_federation = yes
+						is_in_federation_with = event_target:EOE_mantle_ambition_owner
+					}
+					leave_alliance = { override_requirements = yes }
+				}
+				save_event_target_as = EOE_mantle_coalition_initiator
+			}
+			every_country = {
+				limit = {
+					is_country_type = default
+					is_ai = yes
+					is_homicidal = no
+					is_subject = no
+					NOT = { is_same_value = event_target:EOE_mantle_coalition_leader }
+					NOT = { is_same_value = prev }
+					OR = {
+						has_country_flag = EOE_mantle_hostile_at_start@prev
+						is_rival = prev
+						is_hostile = prev
+					}
+				}
+				if = {
+					limit = {
+						has_federation = yes
+						NOT = { is_in_federation_with = event_target:EOE_mantle_coalition_leader }
+					}
+					leave_alliance = { override_requirements = yes }
+				}
+				if = {
+					limit = {
+						NOT = { is_in_federation_with = event_target:EOE_mantle_coalition_leader }
+					}
+					join_alliance = {
+						who = event_target:EOE_mantle_coalition_leader
+						override_requirements = yes
+					}
+				}
+			}
+		}
+
+		# 若没有可建联邦的常规不友好 AI，但仍有不友好灭绝政体 AI，由最强不友好 AI 作为同盟战线发起者
+		if = {
+			limit = { NOT = { exists = event_target:EOE_mantle_coalition_initiator } }
+			ordered_country = {
+				limit = {
+					is_country_type = default
+					is_ai = yes
+					NOT = { is_same_value = prev }
+					OR = {
+						has_country_flag = EOE_mantle_hostile_at_start@prev
+						is_rival = prev
+						is_hostile = prev
+						is_homicidal = yes
+					}
+					OR = {
+						is_subject = no
+						overlord = { NOT = { is_same_value = event_target:EOE_mantle_ambition_owner } }
+					}
+				}
+				position = 0
+				order_by = trigger:fleet_power
+				save_event_target_as = EOE_mantle_coalition_initiator
+			}
+		}
+
+		if = {
+			limit = { exists = event_target:EOE_mantle_coalition_initiator }
+			event_target:EOE_mantle_coalition_initiator = {
+				set_country_flag = EOE_mantle_hostile_at_start@prev
+				if = {
+					limit = { NOT = { is_at_war_with = event_target:EOE_mantle_ambition_owner } }
+					declare_war = {
+						target = event_target:EOE_mantle_ambition_owner
+						name = NAME_EOE_mantle_coalition_war
+						attacker_war_goal = wg_EOE_shatter_mantle_hegemony
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					is_country_type = default
+					is_ai = yes
+					NOT = { is_same_value = event_target:EOE_mantle_coalition_initiator }
+					NOT = { is_same_value = event_target:EOE_mantle_ambition_owner }
+					NOT = { is_at_war_with = event_target:EOE_mantle_ambition_owner }
+					OR = {
+						has_country_flag = EOE_mantle_hostile_at_start@prev
+						is_rival = prev
+						is_hostile = prev
+						is_homicidal = yes
+					}
+					OR = {
+						is_subject = no
+						overlord = { NOT = { is_same_value = event_target:EOE_mantle_ambition_owner } }
+					}
+				}
+				set_country_flag = EOE_mantle_hostile_at_start@prev
+				join_war = event_target:EOE_mantle_coalition_initiator
+			}
+			set_country_flag = EOE_mantle_any_war_started
+		}
+
+		# --- 战线 B：除机械失落帝国以外的所有原版失落/觉醒帝国，同时各自独立向玩家宣战 ---
+		every_country = {
+			limit = {
+				EOE_is_vanilla_non_machine_fallen_empire = yes
+				NOT = { is_at_war_with = event_target:EOE_mantle_ambition_owner }
+			}
+			set_country_flag = EOE_mantle_fe_challenger@prev
+			declare_war = {
+				target = event_target:EOE_mantle_ambition_owner
+				name = NAME_EOE_mantle_fe_war
+				attacker_war_goal = wg_EOE_shatter_mantle_hegemony
+			}
+			event_target:EOE_mantle_ambition_owner = {
+				set_country_flag = EOE_mantle_any_war_started
+			}
+		}
+
+		if = {
+			limit = { has_country_flag = EOE_mantle_any_war_started }
+			remove_country_flag = EOE_mantle_any_war_started
+			country_event = { id = EOE_liquefaction.55 }
+		}
+		else = {
+			# 和平银河无任何反衣钵势力存在时，5 日后触发终局胜利评估
+			country_event = { id = EOE_mantle_end.5 days = 5 }
+		}
+	}
+}

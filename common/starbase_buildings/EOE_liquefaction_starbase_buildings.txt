@@ -1,0 +1,75 @@
+# 温和·衣钵救赎线 A3：虚境胶质抑光阵列（星港建筑，无需泽洛，抑制本星系及邻接星系的外来虚境光环）
+EOE_shroud_insulation_dampener = {
+	icon = "GFX_EOE_starbase_shroud_gel_relay"
+	construction_days = 180
+	category = sm_aura_cat
+
+	potential = {
+		exists = owner
+		owner = {
+			has_origin = origin_transfur_eevee
+			has_country_flag = research_EOE_shroud_insulation
+		}
+		OR = {
+			is_normal_starbase = yes
+			is_orbital_ring = yes
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			fail_text = "requires_starport_or_ring"
+			OR = {
+				has_starbase_size >= starbase_starport
+				is_orbital_ring = yes
+			}
+		}
+		solar_system = {
+			count_starbase_buildings = {
+				type = EOE_shroud_insulation_dampener
+				count < 1
+				include_being_constructed = yes
+			}
+		}
+	}
+
+	abort_construction_trigger = {
+		solar_system = {
+			count_starbase_buildings = {
+				type = EOE_shroud_insulation_dampener
+				count > 1
+				include_being_constructed = yes
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_buildings
+		cost = {
+			alloys = 150
+			food = 150
+		}
+		upkeep = {
+			energy = 2
+			food = 2
+		}
+	}
+
+	triggered_system_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_policy_flag = EOE_shroud_suppression_enabled
+			}
+		}
+		psionic_aura_resistance_mult = 1.0
+	}
+
+	custom_tooltip = sm_EOE_shroud_insulation_dampener_effect_tt
+
+	show_in_tech = "tech_EOE_shroud_insulation"
+
+	ai_weight = {
+		weight = 100
+	}
+}

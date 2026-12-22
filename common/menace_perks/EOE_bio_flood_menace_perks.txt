@@ -1,0 +1,218 @@
+# ============================================================================
+# 生物洪流（Bio-Flood）专属灾飞路线 · 15 项完整危机特权（全定制 Nano Banana 3 六边形图标）
+# ============================================================================
+
+# --- Lv 1：初潮涌动（3 项） ---
+menp_EOE_bio_flood_objectives = {
+	swappable_data = {
+		default = {
+			portrait = "GFX_EOE_crisis_icon_bf_objectives"
+		}
+	}
+
+	on_unlock = {
+		custom_tooltip = unlocks_EOE_bio_flood_objectives
+	}
+}
+
+menp_EOE_bio_flood_tide_1 = {
+	swappable_data = {
+		default = {
+			portrait = "GFX_EOE_crisis_icon_bf_tide_1"
+		}
+	}
+
+	modifier = {
+		logistic_growth_mult = 0.15
+		armies_cost_mult = -0.20
+	}
+}
+
+menp_EOE_bio_flood_metabolism = {
+	swappable_data = {
+		default = {
+			portrait = "GFX_EOE_crisis_icon_bf_metabolism"
+		}
+	}
+
+	modifier = {
+		planet_jobs_food_produces_mult = 0.20
+		planet_jobs_alloys_produces_mult = 0.10
+		planet_jobs_unity_produces_mult = 0.10
+	}
+}
+
+# --- Lv 2：暗流渗透（3 项） ---
+menp_EOE_bio_flood_infiltration = {
+	swappable_data = {
+		default = {
+			portrait = "GFX_EOE_crisis_icon_bf_infiltration"
+		}
+	}
+
+	modifier = {
+		army_health = 0.25
+		ship_speed_mult = 0.15
+		planet_jobs_produces_mult = 0.10
+	}
+}
+
+menp_EOE_bio_flood_espionage = {
+	swappable_data = {
+		default = {
+			portrait = "GFX_EOE_crisis_icon_bf_espionage"
+		}
+	}
+
+	modifier = {
+		spy_network_daily_value_mult = 0.35
+		espionage_operation_speed_mult = 0.30
+		espionage_operation_cost_mult = -0.25
+		intel_encryption_add = 2
+		intel_decryption_add = 2
+	}
+}
+
+menp_EOE_bio_flood_bio_armor = {
+	swappable_data = {
+		default = {
+			portrait = "GFX_EOE_crisis_icon_bf_bio_armor"
+		}
+	}
+
+	modifier = {
+		ship_hull_mult = 0.15
+		ship_armor_mult = 0.20
+		ship_hull_regen_add_perc = 0.02
+	}
+}
+
+# --- Lv 3：演化猎食（3 项） ---
+menp_EOE_bio_flood_fluid_predation = {
+	swappable_data = {
+		default = {
+			portrait = "GFX_EOE_crisis_icon_bf_fluid_predation"
+		}
+	}
+
+	on_unlock = {
+		custom_tooltip = unlocks_EOE_fluid_predation_tt
+	}
+
+	modifier = {
+		pop_environment_tolerance = 0.10
+	}
+}
+
+menp_EOE_bio_flood_colossus_rain = {
+	swappable_data = {
+		default = {
+			portrait = "GFX_EOE_crisis_icon_bf_colossus_rain"
+		}
+	}
+
+	modifier = {
+		ship_hull_regen_add_perc = 0.05
+		country_war_exhaustion_mult = -0.25
+	}
+}
+
+menp_EOE_bio_flood_colossus_weapon = {
+	swappable_data = {
+		default = {
+			portrait = "GFX_EOE_crisis_icon_bf_colossus_weapon"
+		}
+	}
+
+	modifier = {
+		ship_orbital_bombardment_mult = 0.35
+		ship_fire_rate_mult = 0.10
+		army_damage_mult = 0.15
+	}
+}
+
+# --- Lv 4：星海归流（3 项） ---
+menp_EOE_bio_flood_array_blueprint = {
+	swappable_data = {
+		default = {
+			portrait = "GFX_EOE_crisis_icon_bf_array_blueprint"
+		}
+	}
+
+	modifier = {
+		country_naval_cap_mult = 0.25
+		ship_hull_mult = 0.20
+		army_damage_mult = 0.25
+	}
+}
+
+menp_EOE_bio_flood_hive_mobilization = {
+	swappable_data = {
+		default = {
+			portrait = "GFX_EOE_crisis_icon_bf_hive_mobilization"
+		}
+	}
+
+	modifier = {
+		starbase_shipyard_build_speed_mult = 0.40
+		starbase_shipyard_capacity_add = 2
+		ships_upkeep_mult = -0.15
+	}
+}
+
+menp_EOE_bio_flood_biomass_grid = {
+	swappable_data = {
+		default = {
+			portrait = "GFX_EOE_crisis_icon_bf_biomass_grid"
+		}
+	}
+
+	modifier = {
+		all_technology_research_speed = 0.15
+		empire_size_mult = -0.15
+		planet_jobs_unity_produces_mult = 0.20
+	}
+}
+
+# --- Lv 5：终末洪流（3 项） ---
+menp_EOE_bio_flood_apotheosis = {
+	swappable_data = {
+		default = {
+			portrait = "GFX_EOE_crisis_icon_bf_apotheosis"
+		}
+	}
+
+	modifier = {
+		ship_fire_rate_mult = 0.20
+		ship_weapon_damage = 0.20
+		army_damage_mult = 0.30
+	}
+}
+
+menp_EOE_bio_flood_final_array = {
+	swappable_data = {
+		default = {
+			portrait = "GFX_EOE_crisis_icon_bf_final_array"
+		}
+	}
+
+	modifier = {
+		megastructure_build_speed_mult = 0.50
+		country_megastructure_build_cap_add = 1
+		country_naval_cap_mult = 0.35
+	}
+}
+
+menp_EOE_bio_flood_endless_tide = {
+	swappable_data = {
+		default = {
+			portrait = "GFX_EOE_crisis_icon_bf_endless_tide"
+		}
+	}
+
+	modifier = {
+		starbase_shipyard_build_cost_mult = -0.25
+		ship_windup_mult = -0.30
+		ship_speed_mult = 0.25
+	}
+}

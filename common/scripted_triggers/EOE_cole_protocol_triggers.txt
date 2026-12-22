@@ -1,0 +1,34 @@
+# Planets that turn into pc_nuked (Tomb World) under Cole Protocol:
+# natural habitable planets + Ecumenopolises (pc_city) + Relic/Hive/Machine/Tomb worlds,
+# excluding artificial worlds (Habitats, Ringworlds, Shield Worlds, Halo Rings).
+EOE_cole_protocol_turns_tomb_world = {
+	NOR = {
+		is_planet_class = pc_halo_ring_world
+		is_planet_class = pc_halo_shield_world
+		is_artificial = yes
+		uses_district_set = ring_world
+		uses_district_set = habitat
+		uses_district_set = shattered_ring_world
+		uses_district_set = halo_ring
+	}
+	OR = {
+		habitable_planet = yes
+		is_planet_class = pc_city
+		is_planet_class = pc_relic
+		is_planet_class = pc_hive
+		is_planet_class = pc_machine
+		is_planet_class = pc_nuked
+		AND = {
+			is_artificial = no
+			is_colonizable = yes
+		}
+	}
+}
+
+# Country scope: checks if any owned colony (excluding temporary Keyship battle planet) is currently occupied
+EOE_has_occupied_colony = {
+	any_owned_colony = {
+		NOT = { has_planet_flag = EOE_keyship_interior_planet }
+		NOT = { is_controlled_by = owner }
+	}
+}

@@ -1,0 +1,444 @@
+# ============================================================================
+# Phase 3 Wave A · 双线 Lv3 类演化猎手无限循环进化局势（零 DLC 依赖）
+# 1. situation_EOE_fluid_predation（激进线：流态基因吞噬）
+# 2. situation_EOE_mantle_symbiosis（温和线：共鸣基因编织）
+# ============================================================================
+
+situation_EOE_fluid_predation = {
+	picture = GFX_evt_genetic_modification
+	category = positive
+	complete_icon = GFX_situation_outcome_ascension
+	complete_icon_frame = GFX_situation_outcome_frame_green
+	situation_log_category = empire_concerns
+	initial_progress = 0
+	start_value = 0
+
+	on_start = {
+		hidden_effect = {
+			if = {
+				limit = {
+					owner = { has_country_flag = EOE_fp_approach_overdrive_flag }
+				}
+				set_situation_approach = EOE_fp_approach_overdrive
+			}
+			else_if = {
+				limit = {
+					owner = { has_country_flag = EOE_fp_approach_dormant_flag }
+				}
+				set_situation_approach = EOE_fp_approach_dormant
+			}
+			else = {
+				owner = {
+					remove_country_flag = EOE_fp_approach_overdrive_flag
+					remove_country_flag = EOE_fp_approach_dormant_flag
+					set_country_flag = EOE_fp_approach_balanced_flag
+				}
+				set_situation_approach = EOE_fp_approach_balanced
+			}
+		}
+	}
+
+	on_progress_complete = {
+		custom_tooltip = situation_EOE_fluid_predation_outcome_tt
+		hidden_effect = {
+			set_situation_flag = EOE_sit_awaiting_choice
+			set_situation_locked = yes
+			situation_event = { id = EOE_phase3_sit.10 }
+		}
+	}
+
+	abort_trigger = {
+		owner = {
+			NOT = { EOE_has_fluid_predation_active = yes }
+		}
+	}
+
+	on_abort = {
+		destroy_situation = this
+	}
+
+	stages = {
+		EOE_fp_stage_1 = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_orange
+			end = 33
+			custom_tooltip = EOE_fp_stage_1_tt
+		}
+		EOE_fp_stage_2 = {
+			icon = GFX_situation_stage_2
+			icon_background = GFX_situation_stage_frame_red
+			end = 66
+			modifier = {
+				country_society_tech_research_speed = 0.05
+			}
+			custom_tooltip_with_modifiers = EOE_fp_stage_2_tt
+		}
+		EOE_fp_stage_3 = {
+			icon = GFX_situation_stage_3
+			icon_background = GFX_situation_stage_frame_green
+			end = 100
+			modifier = {
+				country_society_tech_research_speed = 0.10
+				army_damage_mult = 0.10
+			}
+			custom_tooltip_with_modifiers = EOE_fp_stage_3_tt
+		}
+	}
+
+	monthly_progress = {
+		base = 1.5
+		modifier = {
+			add = 1.0
+			desc = EOE_fp_prog_balanced_desc
+			current_situation_approach = EOE_fp_approach_balanced
+		}
+		modifier = {
+			add = 3.0
+			desc = EOE_fp_prog_overdrive_desc
+			current_situation_approach = EOE_fp_approach_overdrive
+		}
+		modifier = {
+			add = -0.5
+			desc = EOE_fp_prog_dormant_desc
+			current_situation_approach = EOE_fp_approach_dormant
+		}
+		modifier = {
+			add = 1.0
+			desc = EOE_fp_prog_war_catalysis_desc
+			owner = {
+				is_at_war = yes
+			}
+		}
+		modifier = {
+			mult = 0.85
+			desc = EOE_fp_prog_cycle_scaling_1_desc
+			owner = {
+				check_variable = { which = EOE_fluid_predation_cycles value >= 6 }
+				check_variable = { which = EOE_fluid_predation_cycles value < 12 }
+			}
+		}
+		modifier = {
+			mult = 0.75
+			desc = EOE_fp_prog_cycle_scaling_2_desc
+			owner = {
+				check_variable = { which = EOE_fluid_predation_cycles value >= 12 }
+				check_variable = { which = EOE_fluid_predation_cycles value < 20 }
+			}
+		}
+		modifier = {
+			mult = 0.65
+			desc = EOE_fp_prog_cycle_scaling_3_desc
+			owner = {
+				check_variable = { which = EOE_fluid_predation_cycles value >= 20 }
+			}
+		}
+	}
+
+	approach = {
+		name = EOE_fp_approach_balanced
+		icon = GFX_situation_approach_genetics
+		icon_background = GFX_situation_approach_bg_yellow
+		default = yes
+		on_select = {
+			custom_tooltip = EOE_fp_approach_balanced_tt
+			hidden_effect = {
+				owner = {
+					remove_country_flag = EOE_fp_approach_overdrive_flag
+					remove_country_flag = EOE_fp_approach_dormant_flag
+					set_country_flag = EOE_fp_approach_balanced_flag
+				}
+			}
+		}
+		modifier = {
+			country_society_tech_research_speed = 0.05
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				food = 25
+			}
+		}
+		ai_weight = {
+			base = 5
+		}
+	}
+
+	approach = {
+		name = EOE_fp_approach_overdrive
+		icon = GFX_situation_approach_fist
+		icon_background = GFX_situation_approach_bg_red
+		on_select = {
+			custom_tooltip = EOE_fp_approach_overdrive_tt
+			hidden_effect = {
+				owner = {
+					remove_country_flag = EOE_fp_approach_balanced_flag
+					remove_country_flag = EOE_fp_approach_dormant_flag
+					set_country_flag = EOE_fp_approach_overdrive_flag
+				}
+			}
+		}
+		modifier = {
+			army_damage_mult = 0.10
+			logistic_growth_mult = 0.05
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				food = 80
+				energy = 30
+			}
+		}
+		ai_weight = {
+			base = 3
+			modifier = {
+				add = 10
+				owner = { is_at_war = yes }
+			}
+		}
+	}
+
+	approach = {
+		name = EOE_fp_approach_dormant
+		icon = GFX_situation_approach_scales
+		icon_background = GFX_situation_approach_bg_green
+		on_select = {
+			custom_tooltip = EOE_fp_approach_dormant_tt
+			hidden_effect = {
+				owner = {
+					remove_country_flag = EOE_fp_approach_balanced_flag
+					remove_country_flag = EOE_fp_approach_overdrive_flag
+					set_country_flag = EOE_fp_approach_dormant_flag
+				}
+			}
+		}
+		modifier = {
+			planet_stability_add = 5
+			country_unity_produces_mult = 0.05
+		}
+		ai_weight = {
+			base = 1
+		}
+	}
+}
+
+situation_EOE_mantle_symbiosis = {
+	picture = GFX_evt_society_research
+	category = positive
+	complete_icon = GFX_situation_outcome_ascension
+	complete_icon_frame = GFX_situation_outcome_frame_blue
+	situation_log_category = empire_concerns
+	initial_progress = 0
+	start_value = 0
+
+	on_start = {
+		hidden_effect = {
+			if = {
+				limit = {
+					owner = { has_country_flag = EOE_ms_approach_hardlight_flag }
+				}
+				set_situation_approach = EOE_ms_approach_hardlight
+			}
+			else_if = {
+				limit = {
+					owner = { has_country_flag = EOE_ms_approach_serene_flag }
+				}
+				set_situation_approach = EOE_ms_approach_serene
+			}
+			else = {
+				owner = {
+					remove_country_flag = EOE_ms_approach_hardlight_flag
+					remove_country_flag = EOE_ms_approach_serene_flag
+					set_country_flag = EOE_ms_approach_balanced_flag
+				}
+				set_situation_approach = EOE_ms_approach_balanced
+			}
+		}
+	}
+
+	on_progress_complete = {
+		custom_tooltip = situation_EOE_mantle_symbiosis_outcome_tt
+		hidden_effect = {
+			set_situation_flag = EOE_sit_awaiting_choice
+			set_situation_locked = yes
+			situation_event = { id = EOE_phase3_sit.20 }
+		}
+	}
+
+	abort_trigger = {
+		owner = {
+			NOT = { EOE_has_mantle_symbiosis_active = yes }
+		}
+	}
+
+	on_abort = {
+		destroy_situation = this
+	}
+
+	stages = {
+		EOE_ms_stage_1 = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_blue
+			end = 33
+			custom_tooltip = EOE_ms_stage_1_tt
+		}
+		EOE_ms_stage_2 = {
+			icon = GFX_situation_stage_2
+			icon_background = GFX_situation_stage_frame_blue
+			end = 66
+			modifier = {
+				country_unity_produces_mult = 0.05
+			}
+			custom_tooltip_with_modifiers = EOE_ms_stage_2_tt
+		}
+		EOE_ms_stage_3 = {
+			icon = GFX_situation_stage_3
+			icon_background = GFX_situation_stage_frame_green
+			end = 100
+			modifier = {
+				country_unity_produces_mult = 0.10
+				all_technology_research_speed = 0.05
+			}
+			custom_tooltip_with_modifiers = EOE_ms_stage_3_tt
+		}
+	}
+
+	monthly_progress = {
+		base = 1.5
+		modifier = {
+			add = 1.0
+			desc = EOE_ms_prog_balanced_desc
+			current_situation_approach = EOE_ms_approach_balanced
+		}
+		modifier = {
+			add = 3.0
+			desc = EOE_ms_prog_hardlight_desc
+			current_situation_approach = EOE_ms_approach_hardlight
+		}
+		modifier = {
+			add = -0.5
+			desc = EOE_ms_prog_serene_desc
+			current_situation_approach = EOE_ms_approach_serene
+		}
+		modifier = {
+			add = 0.5
+			desc = EOE_ms_prog_peace_harmony_desc
+			owner = {
+				is_at_war = no
+			}
+		}
+		modifier = {
+			mult = 0.85
+			desc = EOE_ms_prog_cycle_scaling_1_desc
+			owner = {
+				check_variable = { which = EOE_mantle_symbiosis_cycles value >= 6 }
+				check_variable = { which = EOE_mantle_symbiosis_cycles value < 12 }
+			}
+		}
+		modifier = {
+			mult = 0.75
+			desc = EOE_ms_prog_cycle_scaling_2_desc
+			owner = {
+				check_variable = { which = EOE_mantle_symbiosis_cycles value >= 12 }
+				check_variable = { which = EOE_mantle_symbiosis_cycles value < 20 }
+			}
+		}
+		modifier = {
+			mult = 0.65
+			desc = EOE_ms_prog_cycle_scaling_3_desc
+			owner = {
+				check_variable = { which = EOE_mantle_symbiosis_cycles value >= 20 }
+			}
+		}
+	}
+
+	approach = {
+		name = EOE_ms_approach_balanced
+		icon = GFX_situation_approach_handshake
+		icon_background = GFX_situation_approach_bg_yellow
+		default = yes
+		on_select = {
+			custom_tooltip = EOE_ms_approach_balanced_tt
+			hidden_effect = {
+				owner = {
+					remove_country_flag = EOE_ms_approach_hardlight_flag
+					remove_country_flag = EOE_ms_approach_serene_flag
+					set_country_flag = EOE_ms_approach_balanced_flag
+				}
+			}
+		}
+		modifier = {
+			country_unity_produces_mult = 0.05
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 25
+			}
+		}
+		ai_weight = {
+			base = 5
+		}
+	}
+
+	approach = {
+		name = EOE_ms_approach_hardlight
+		icon = GFX_situation_approach_energy_credits
+		icon_background = GFX_situation_approach_bg_green
+		on_select = {
+			custom_tooltip = EOE_ms_approach_hardlight_tt
+			hidden_effect = {
+				owner = {
+					remove_country_flag = EOE_ms_approach_balanced_flag
+					remove_country_flag = EOE_ms_approach_serene_flag
+					set_country_flag = EOE_ms_approach_hardlight_flag
+				}
+			}
+		}
+		modifier = {
+			all_technology_research_speed = 0.05
+			pop_happiness = 0.05
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				trigger = {
+					owner = { has_technology = tech_EOE_forerunner_hardlight }
+				}
+				energy = 60
+				sr_EOE_hardlight = 2
+			}
+			upkeep = {
+				trigger = {
+					owner = { NOT = { has_technology = tech_EOE_forerunner_hardlight } }
+				}
+				energy = 90
+			}
+		}
+		ai_weight = {
+			base = 4
+		}
+	}
+
+	approach = {
+		name = EOE_ms_approach_serene
+		icon = GFX_situation_approach_heart
+		icon_background = GFX_situation_approach_bg_green
+		on_select = {
+			custom_tooltip = EOE_ms_approach_serene_tt
+			hidden_effect = {
+				owner = {
+					remove_country_flag = EOE_ms_approach_balanced_flag
+					remove_country_flag = EOE_ms_approach_hardlight_flag
+					set_country_flag = EOE_ms_approach_serene_flag
+				}
+			}
+		}
+		modifier = {
+			planet_stability_add = 5
+			pop_environment_tolerance = 0.05
+		}
+		ai_weight = {
+			base = 1
+		}
+	}
+}

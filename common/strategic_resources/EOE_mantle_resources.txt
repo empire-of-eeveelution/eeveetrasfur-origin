@@ -1,0 +1,10 @@
+# 温和线「万物衣钵（Mantle Reclaimer）」5 阶星海野望路线专属货币（Phase 3 预埋）
+# 参考原版 integrity / willpower：不可交易、不占用常规顶部资源栏
+EOE_mantle_resonance = {
+	tradable = no
+	category = other
+
+	ai_weight = {
+		weight = 1
+	}
+}

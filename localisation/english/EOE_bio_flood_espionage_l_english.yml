@@ -1,0 +1,56 @@
+﻿l_english:
+ ##############################################################################
+ # Radical Path "Bio-Flood" Lv2 Exclusive Fluid Espionage Operations & Modifiers
+ ##############################################################################
+
+ # --- Operation 1: Seed Assimilator Cells ---
+ operation_EOE_seed_assimilator_cells:0 "Seed Assimilator Cells"
+ operation_EOE_seed_assimilator_cells_desc:0 "Dispatch liquefied Eevee operatives to slip silently through the target empire's water mains and atmospheric ducts, culturing dormant catalytic gel vesicles deep beneath an organic colony. When triggered, they unleash a prolonged traceless fluid outbreak while siphoning newly assimilated reflux biomass and main-species pops straight back to our capital."
+ operation_EOE_seed_assimilator_cells_on_success:0 "$IF_SUCCESSFUL|E$\nApplies §R$EOE_latent_gel_outbreak$§! to a random organic colony of the target empire. Siphons a cohort of main-species pops and £food£ Food to our capital, grants the §Y$crisobj_EOE_fluid_espionage_name$§! crisis objective reward, and adds Fluid Predation progress if active."
+ operation_EOE_seed_assimilator_cells_cooldown_tt:0 "§RThis Spy Network has recently seeded assimilator cells here; local environmental quarantine alerts remain heightened.§!"
+ operation_EOE_seed_assimilator_cells_needs_organic_tt:0 "§RThe target empire must own at least one colony with organic pops.§!"
+
+ # --- Operation 2: Steal Xeno Genetic Codex ---
+ operation_EOE_steal_genetic_codex:0 "Steal Xeno Genetic Codex"
+ operation_EOE_steal_genetic_codex_desc:0 "Exploiting our fluid physiology's innate ability to liquefy past micrometer seals and biometric locks, infiltrate the target empire's (or Fallen Empire's) classified genome vaults to extract priceless xeno evolutionary codices without leaving a trace, fueling both our Bio-Flood evolution and Broad-Spectrum Gel Gene Analysis."
+ operation_EOE_steal_genetic_codex_on_success:0 "$IF_SUCCESSFUL|E$\nGrants a substantial £society£ §GSociety Research§! windfall, grants the §Y$crisobj_EOE_fluid_espionage_name$§! crisis objective reward, adds Fluid Predation progress if active, and permanently logs a new §HXeno Genetic Codex Sample§! (synergizes with Broad-Spectrum Gel Gene Analysis to scale Codex Mastery)."
+ operation_EOE_steal_genetic_codex_cooldown_tt:0 "§RThis Spy Network has recently raided the target's genetic vaults; we must wait for their biometric key rotation cycle to lapse.§!"
+
+ # --- Planet Static Modifier ---
+ EOE_latent_gel_outbreak:0 "Unexplained Fluid Outbreak"
+ EOE_latent_gel_outbreak_desc:0 "Translucent, faintly warm gel spores of unknown origin have colonized this world's hydrological and ventilation networks. Citizens vanish overnight from locked rooms leaving only iridescent droplets behind, fueling rampant panic and black-market unrest."
+
+ # --- Operation 1 Event Chain: Seed Assimilator Cells ---
+ EOE_bf_esp.10.name:0 "Liquefied Infiltration: Breaching the Conduits"
+ EOE_bf_esp.10.desc:0 "Abandoning conventional cover identities, our fluid operatives have dissolved into translucent streams indistinguishable from ordinary condensation, slipping straight through the drainage mains and atmospheric scrubbers of §Y[Root.Target.GetName]§!'s starports.\n\nBiometric gates and thermal sensors registered nothing out of the ordinary—to their automated watchers, our agents were merely damp vapor drifting through subterranean pipes. They are now converging on the densest urban water hubs."
+
+ EOE_bf_esp.11.name:0 "Silent Proliferation: Culturing Gel Vesicles"
+ EOE_bf_esp.11.desc:0 "Clinging to the dark reservoir walls and damp maintenance shafts beneath §Y[Root.Target.GetName]§!'s cities, our sleeper operatives have secreted tens of thousands of microscopic assimilator gel vesicles.\n\nEach vesicle has been precisely tuned to the cellular biochemistry of the local organic population and remains completely dormant and transparent—awaiting only a sub-audible harmonic pulse to aerosolize simultaneously through morning mist and tap water."
+
+ EOE_bf_esp.12.name:0 "Vesicles Primed: Covert Dispersal Ready"
+ EOE_bf_esp.12.desc:0 "Our infiltration cell reports complete conduit saturation across the §Y[Root.Target.GetName]§! colony of §Y[event_target:EOE_gel_outbreak_planet.GetName]§!.\n\nOn our command, catalytic gel mist will blanket dense residential districts overnight, silently siphoning newly reshaped reflux pops and biomass through smuggling bilges back to our homeworld while plunging the colony into a prolonged mystery epidemic—without a single trail leading back to us."
+
+ EOE_bf_esp.13.name:0 "Beneath the Surface: Fluid Outbreak Triggered"
+ EOE_bf_esp.13.desc:0 "The activation pulse rippled through the subterranean conduits of §Y[event_target:EOE_gel_outbreak_planet.GetName]§!. Before dawn, faintly iridescent mist seeped from countless air vents and water taps.\n\nBy the time §Y[Root.Target.GetName]§!'s quarantine authorities scrambled to lock down the affected wards, our fluid agents had already slipped back through starport outflow lines—delivering a freshly reshaped cohort of main-species reflux pops and rich biomass straight to §Y[Root.Owner.Capital.GetName]§!. All that remains behind is lingering paranoia, crime, and creeping translucent dread."
+ EOE_bf_esp.13.a:0 "Let them tremble in the dark."
+ EOE_bf_esp.13.a.tt:0 "If the Fluid Predation situation is active, immediately adds a surge of predation progress."
+
+ EOE_bf_esp.14.name:0 "Biohazard Alert: Unexplained Fluid Outbreak"
+ EOE_bf_esp.14.desc:0 "An urgent encrypted dispatch from §Y[event_target:EOE_gel_outbreak_planet.GetName]§! has left the planetary governor's office in stunned silence: over the past several cycles, faintly warm translucent gel droplets have begun seeping from municipal water mains and air vents across core residential districts. Numerous citizens have vanished overnight from sealed rooms, leaving behind only shimmering, sweet-scented puddles.\n\nQuarantine investigators have found no trace of foreign saboteurs or any known pathogen. Rumors and black-market hoarding are spiraling out of control, and epidemiologists warn it will take a long time to purge the lingering dread."
+ EOE_bf_esp.14.a:0 "Initiate planetary quarantine at once... who is behind this?!"
+ EOE_bf_esp.14.a.tt:0 "§Y[event_target:EOE_gel_outbreak_planet.GetName]§! now suffers from §R$EOE_latent_gel_outbreak$§!."
+
+ # --- Operation 2 Event Chain: Steal Xeno Genetic Codex ---
+ EOE_bf_esp.20.name:0 "Signal Trace: Genetic Vault Located"
+ EOE_bf_esp.20.desc:0 "By shadowing encrypted bio-archive traffic across §Y[Root.Target.GetName]§!'s scientific backbone, our intelligence network has pinpointed the exact bunker coordinates and guard rotations of their premier cryogenic genome repository.\n\nConventional spies could never bypass its layered biometric bulkheads, yet to fluid organisms capable of collapsing into living liquid at will, every rigid fortress is full of seams."
+
+ EOE_bf_esp.21.name:0 "Traceless Breach: Liquefying Past Biometric Locks"
+ EOE_bf_esp.21.desc:0 "Tripping neither laser grids nor cyber-intrusion logs, our fluid operatives dissolved into translucent cellular slurry and seeped directly through coolant gasket tolerances and nitrogen relief valves into the sterile inner archive.\n\nRe-coalescing inside the cryogenic chamber, our agents are pressing membrane tendrils against the containment vials, absorbing and copying §Y[Root.Target.GetName]§!'s most prized xeno genetic blueprints at the molecular level."
+
+ EOE_bf_esp.22.name:0 "Codex Encoded: Ready for Traceless Extraction"
+ EOE_bf_esp.22.desc:0 "Every high-value genome sequence and adaptive protein template has been losslessly encoded inside our operatives' own fluid nuclei. Not a single original sample tube has been disturbed, and not a single alarm has sounded.\n\nThe extraction window is opening—on our signal, the team will liquefy once more through the exhaust shafts and carry this priceless xeno codex home."
+
+ EOE_bf_esp.23.name:0 "Archive Enriched: Xeno Genetic Codex Extracted"
+ EOE_bf_esp.23.desc:0 "Our fluid operatives exited §Y[Root.Target.GetName]§!'s classified genetic vault without a trace and discharged the encoded biological blueprints into §Y[Root.Owner.GetName]§!'s central evolutionary analysis pool.\n\nTroves of novel cellular architectures, resilient protein folds, and alien evolutionary pathways now flood our society research banks—another priceless volume added to the Bio-Flood's grand genetic codex."
+ EOE_bf_esp.23.a:0 "Inscribe it into our living genetic codex!"
+ EOE_bf_esp.23.a.tt:0 "Records a new §HXeno Genetic Codex Sample§! (automatically updates §HGenetic Codex Mastery§! once Broad-Spectrum Gel Gene Analysis or Bio-Flood evolution is active); if the Fluid Predation situation is active, immediately adds substantial predation progress."

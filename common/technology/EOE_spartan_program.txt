@@ -1,0 +1,20 @@
+# Granted by EOE_leader.26 after the Advanced Research System Spartan Program project completes, never drawn randomly.
+tech_EOE_spartan_program = {
+	area = society
+	category = { biology }
+	tier = 4
+	cost = @tier4cost3
+	is_rare = yes
+	weight = 0
+
+	modifier = {
+		army_damage_mult = 0.25
+		army_health = 0.25
+		army_experience_gain_mult = 0.50
+		commander_exp_gain = 0.20
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+}

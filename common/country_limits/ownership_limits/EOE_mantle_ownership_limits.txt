@@ -1,0 +1,6 @@
+# Additive extension to vanilla default ownership_limits (does NOT overwrite 00_ownership_limits.txt)
+default = {
+	ship_of_size_limits = {
+		EOE_mantles_approach_ships_limit
+	}
+}

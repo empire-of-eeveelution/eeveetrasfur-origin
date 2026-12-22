@@ -1,0 +1,49 @@
+# 激进线 Phase 3 专属灾飞终末阶段预埋：当专属生物洪流灾飞进入第 5 阶（或被星海定性为天灾）时，所有其他默认帝国自动获得全面战争遏制借口
+cb_EOE_contain_bio_flood = {
+	show_in_diplomacy = yes
+	show_notification = yes
+
+	potential = {
+		is_country_type = default
+		NOT = { is_same_value = from }
+		from = {
+			EOE_is_bio_flood_crisis_total_war = yes
+		}
+	}
+
+	is_valid = {
+		OR = {
+			is_subject = no
+			overlord = { NOT = { is_same_value = from } }
+		}
+		NOT = { is_overlord_to = from }
+		from = {
+			EOE_is_bio_flood_crisis_total_war = yes
+		}
+	}
+}
+
+# 温和线「万物衣钵」Lv5 终局预埋：反衣钵联盟与除机械失落外全部原版失落帝国发动的无法和谈全面战争借口
+cb_EOE_shatter_mantle_hegemony = {
+	show_in_diplomacy = yes
+	show_notification = yes
+
+	potential = {
+		NOT = { is_same_value = from }
+		from = {
+			EOE_is_mantle_ambition_active = yes
+			has_country_flag = EOE_mantle_ambition_level_5
+		}
+		OR = {
+			has_country_flag = EOE_mantle_hostile_at_start@from
+			EOE_is_vanilla_non_machine_fallen_empire = yes
+		}
+	}
+
+	is_valid = {
+		from = {
+			EOE_is_mantle_ambition_active = yes
+			has_country_flag = EOE_mantle_ambition_level_5
+		}
+	}
+}

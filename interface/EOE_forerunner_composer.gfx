@@ -1,0 +1,10 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_ship_part_EOE_pk_composer"
+		texturefile = "gfx/interface/icons/ship_parts/EOE_pk_composer.dds"
+	}
+	spriteType = {
+		name = "GFX_tech_EOE_pk_composer"
+		texturefile = "gfx/interface/icons/technologies/tech_EOE_pk_composer.dds"
+	}
+}

@@ -1,0 +1,5 @@
+component_set = {
+	key = "PLANET_KILLER_EOE_BIO_FLOOD_RAIN"
+	icon = "GFX_ship_part_EOE_pk_bio_flood_rain"
+	icon_frame = 1
+}

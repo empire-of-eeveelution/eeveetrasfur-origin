@@ -1,0 +1,25 @@
+# ============================================================================
+# 激进线「生物洪流」Lv3 自动授予：生态同化雾弹（巨像武器科技）
+# 图标自动匹配 gfx/interface/icons/technologies/tech_pk_EOE_bio_flood_rain.dds
+# ============================================================================
+tech_pk_EOE_bio_flood_rain = {
+	area = society
+	category = { biology }
+	tier = 5
+	cost = 50000
+	is_rare = yes
+	is_reverse_engineerable = no
+	weight = 0
+	prerequisites = { "tech_colossus" }
+
+	potential = {
+		OR = {
+			has_crisis_level = crisis_EOE_bio_flood_level_3
+			has_country_flag = EOE_bio_flood_crisis_level_3
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+}

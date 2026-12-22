@@ -1,0 +1,249 @@
+# ============================================================================
+# 激进线「生物洪流（Bio-Flood）」终局巨构与星海归流大结局事件链
+#   - EOE_bio_flood_end.1：Stage 4 完工终局归流点火大事件（终极飞升 + 敌国孢子崩溃 + 胜利结算 / 继续统治二选一）
+#   - EOE_bio_flood_end.2：Stage 3 完工建造者警报弹窗（同步广播全银河危机通告）
+#   - EOE_bio_flood_end.3：全银河其他帝国危机威胁与外交震慑通告
+# ============================================================================
+
+namespace = EOE_bio_flood_end
+
+# 1. 星海归流·终极点火（Stage 4 完工触发，防重 EOE_bio_flood_endgame_won）
+country_event = {
+	id = EOE_bio_flood_end.1
+	title = "EOE_bio_flood_end.1.name"
+	desc = "EOE_bio_flood_end.1.desc"
+	picture = GFX_evt_vortex
+	show_sound = event_mega_structure_other_empire_build_complete
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		NOT = { has_country_flag = EOE_bio_flood_endgame_won }
+	}
+
+	immediate = {
+		set_country_flag = EOE_bio_flood_endgame_won
+
+		# 确保用于本地化的阵列星系事件目标一定存在（兼容控制台直接调试触发）
+		if = {
+			limit = {
+				NOT = { exists = event_target:EOE_bio_flood_array_system }
+			}
+			if = {
+				limit = {
+					any_owned_megastructure = {
+						has_megastructure_flag = EOE_bio_flood_array_mega
+					}
+				}
+				random_owned_megastructure = {
+					limit = {
+						has_megastructure_flag = EOE_bio_flood_array_mega
+					}
+					solar_system = {
+						save_event_target_as = EOE_bio_flood_array_system
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					exists = capital_scope
+				}
+				capital_scope.solar_system = {
+					save_event_target_as = EOE_bio_flood_array_system
+				}
+			}
+		}
+
+		# 授予终局胜利分与永恒帝国飞升修正
+		add_victory_score = {
+			source = EOE_bio_flood_convergence_score
+			score = 500000
+		}
+		if = {
+			limit = {
+				NOT = { has_modifier = EOE_bio_flood_galactic_apotheosis }
+			}
+			add_modifier = {
+				modifier = EOE_bio_flood_galactic_apotheosis
+				days = -1
+			}
+		}
+
+		# 锁定玩家主物种（流态伊布），向所有正在与玩家交战的敌对帝国施加泛银河孢子崩溃与人口同化潮
+		owner_main_species = {
+			save_event_target_as = EOE_flood_convergence_species
+		}
+
+		every_country = {
+			limit = {
+				NOT = { is_same_value = root }
+				is_at_war_with = root
+				OR = {
+					is_country_type = default
+					is_country_type = fallen_empire
+					is_country_type = awakened_fallen_empire
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_modifier = EOE_bio_flood_spore_collapse }
+				}
+				add_modifier = {
+					modifier = EOE_bio_flood_spore_collapse
+					days = -1
+				}
+			}
+			every_owned_colony = {
+				limit = {
+					any_owned_pop_group = {
+						species = {
+							is_organic_species = yes
+						}
+						NOT = { is_same_species = event_target:EOE_flood_convergence_species }
+					}
+				}
+				random_owned_pop_group = {
+					limit = {
+						species = {
+							is_organic_species = yes
+						}
+						NOT = { is_same_species = event_target:EOE_flood_convergence_species }
+					}
+					if = {
+						limit = {
+							pop_group_size > 150
+						}
+						prev = {
+							kill_pop_group = {
+								pop_group = prev
+								amount = 150
+							}
+							create_pop_group = {
+								species = event_target:EOE_flood_convergence_species
+								size = 150
+							}
+						}
+					}
+					else = {
+						change_species = event_target:EOE_flood_convergence_species
+					}
+				}
+			}
+		}
+	}
+
+	# 选项 A：宣告流态银河纪元——立即胜利结算
+	option = {
+		name = "EOE_bio_flood_end.1.a"
+		custom_tooltip = "EOE_bio_flood_end.1.a.tt"
+		win = yes
+	}
+
+	# 选项 B：继续统治流态星海（保留全部终极加成与巨构，不结束存档）
+	option = {
+		name = "EOE_bio_flood_end.1.b"
+		custom_tooltip = "EOE_bio_flood_end.1.b.tt"
+	}
+}
+
+# 2. Stage 3 完工全银河危机警报弹窗（泛银河孢子谐振器就绪，同步广播全星海）
+country_event = {
+	id = EOE_bio_flood_end.2
+	title = "EOE_bio_flood_end.2.name"
+	desc = "EOE_bio_flood_end.2.desc"
+	picture = GFX_evt_crisis_declared
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = EOE_bio_flood_array_stage3_alerted }
+	}
+
+	immediate = {
+		set_country_flag = EOE_bio_flood_array_stage3_alerted
+		save_event_target_as = EOE_bio_flood_array_builder
+
+		if = {
+			limit = {
+				NOT = { exists = event_target:EOE_bio_flood_array_system }
+			}
+			if = {
+				limit = {
+					any_owned_megastructure = {
+						has_megastructure_flag = EOE_bio_flood_array_mega
+					}
+				}
+				random_owned_megastructure = {
+					limit = {
+						has_megastructure_flag = EOE_bio_flood_array_mega
+					}
+					solar_system = {
+						save_event_target_as = EOE_bio_flood_array_system
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					exists = capital_scope
+				}
+				capital_scope.solar_system = {
+					save_event_target_as = EOE_bio_flood_array_system
+				}
+			}
+		}
+
+		every_country = {
+			limit = {
+				NOT = { is_same_value = root }
+				OR = {
+					is_country_type = default
+					is_country_type = fallen_empire
+					is_country_type = awakened_fallen_empire
+				}
+			}
+			country_event = { id = EOE_bio_flood_end.3 }
+		}
+	}
+
+	option = {
+		name = "EOE_bio_flood_end.2.a"
+		custom_tooltip = "EOE_bio_flood_end.2.a.tt"
+	}
+}
+
+# 3. 全银河帝国危机通告与威胁震慑（Stage 3 完工时派发给其他所有 AI / 玩家帝国）
+country_event = {
+	id = EOE_bio_flood_end.3
+	title = "EOE_bio_flood_end.3.name"
+	desc = "EOE_bio_flood_end.3.desc"
+	picture = GFX_evt_crisis_declared
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				exists = event_target:EOE_bio_flood_array_builder
+			}
+			if = {
+				limit = {
+					NOT = { has_communications = event_target:EOE_bio_flood_array_builder }
+				}
+				establish_communications_no_message = event_target:EOE_bio_flood_array_builder
+			}
+			add_threat = {
+				who = event_target:EOE_bio_flood_array_builder
+				amount = 500
+			}
+			add_opinion_modifier = {
+				who = event_target:EOE_bio_flood_array_builder
+				modifier = opinion_destroying_galaxy
+			}
+		}
+	}
+
+	option = {
+		name = "EOE_bio_flood_end.3.a"
+		custom_tooltip = "EOE_bio_flood_end.3.a.tt"
+	}
+}

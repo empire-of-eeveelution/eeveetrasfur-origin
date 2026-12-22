@@ -1,0 +1,6 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_tenet_EOE_mantle_of_responsibility"
+		texturefile = "gfx/interface/icons/tenets/tenet_EOE_mantle_of_responsibility.dds"
+	}
+}

@@ -1,0 +1,128 @@
+# Forerunner Promethean Garrison (Halo 4 Promethean Knights, Watchers, and Crawlers)
+# Single unit base stats calibrated to match a Fallen Empire planetary defense army with 20x repeatable techs (~4035 combat power per army)
+forerunner_promethean_garrison = {
+	defensive = no
+	damage = 20
+	health = 20
+	has_morale = no
+	morale_damage = 15.00
+	collateral_damage = 0.0
+	war_exhaustion = 0.0
+	icon = GFX_army_type_forerunner_promethean
+	has_species = no
+
+	potential_country = {
+		always = no
+	}
+}
+
+# The Ur-Didact BOSS & Elite Promethean Command Guard (Center Room 3-3)
+forerunner_didact_boss_army = {
+	defensive = no
+	damage = 45.00
+	health = 60.00
+	has_morale = no
+	morale_damage = 35.00
+	collateral_damage = 0.0
+	war_exhaustion = 0.0
+	icon = GFX_army_type_forerunner_didact_boss
+	has_species = no
+
+	potential_country = {
+		always = no
+	}
+}
+
+# Boarding Expeditionary Army inside the Forerunner Keyship (Defensive = yes so it stays on the Keyship Arena surface instead of embarking into orbit)
+EOE_keyship_boarding_army = {
+	defensive = yes
+	damage = 9.00
+	health = 9.00
+	morale = 9.00
+	morale_damage = 6.00
+	collateral_damage = 0.0
+	war_exhaustion = 0.0
+	icon = GFX_army_type_assault
+	has_species = yes
+
+	potential_country = {
+		always = no
+	}
+}
+
+# Boarding Nova Nuke Squad inside the Forerunner Keyship (Defensive = yes so it stays on the Keyship Arena surface)
+EOE_keyship_nova_nuke_army = {
+	defensive = yes
+	damage = 35.00
+	health = 15.00
+	has_morale = no
+	morale_damage = 35.00
+	collateral_damage = 0.0
+	war_exhaustion = 0.0
+	icon = GFX_army_type_primitive
+	has_species = yes
+
+	potential_country = {
+		always = no
+	}
+}
+
+# Shield World Aggressor Sentinel Swarm (Recruitable on pc_halo_shield_world after reverse-engineering the Sentinel Control System)
+EOE_shield_world_sentinel_army = {
+	damage = 0.80
+	health = 0.80
+	has_morale = no
+	morale_damage = 0.80
+	collateral_damage = 0.25
+	war_exhaustion = 0.0
+	time = 3
+	icon = GFX_army_type_robot
+	has_species = no
+	pop_limited = no
+
+	resources = {
+		category = armies
+	}
+
+	potential_country = {
+		has_country_flag = research_sentinel_control_system
+	}
+
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = research_sentinel_control_system
+		}
+		planet = {
+			is_planet_class = pc_halo_shield_world
+		}
+	}
+
+	ai_weight = {
+		base = 100
+	}
+}
+
+# Promethean Assault Army generated from digitized pops by the Composer (100:1 conversion mode)
+EOE_promethean_composer_army = {
+	defensive = no
+	damage = 10.00
+	health = 10.00
+	has_morale = no
+	morale_damage = 10.00
+	collateral_damage = 0.25
+	war_exhaustion = 0.0
+	icon = GFX_army_type_forerunner_promethean
+	has_species = yes
+
+	resources = {
+		category = armies
+		upkeep = {
+			energy = 3
+		}
+	}
+
+	potential_country = {
+		always = no
+	}
+}

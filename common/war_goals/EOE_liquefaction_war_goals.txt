@@ -1,0 +1,87 @@
+# 激进线 Phase 3 专属灾飞终末阶段预埋：全银河遏制生物洪流天灾全面战争目标（零覆盖原版 wg_end_threat）
+wg_EOE_contain_bio_flood = {
+	casus_belli = cb_EOE_contain_bio_flood
+
+	hide = no_cb
+	total_war = yes
+	set_defender_wargoal = wg_evassimilation
+
+	forbidden_peace_offers = {
+		demand_surrender = ""
+		surrender = ""
+	}
+
+	surrender_acceptance = -1000
+
+	potential = {
+		from = {
+			EOE_is_bio_flood_crisis_total_war = yes
+		}
+	}
+
+	possible = {
+		always = yes
+	}
+
+	ai_weight = {
+		weight = 150
+	}
+}
+
+# 温和线「万物衣钵」Lv5 终局预埋：反衣钵联盟与非机械原版失落帝国的无法和谈全面战争目标
+wg_EOE_shatter_mantle_hegemony = {
+	casus_belli = cb_EOE_shatter_mantle_hegemony
+
+	hide = no_cb
+	total_war = yes
+	defeat_nomad_on_all_arkships_lost = yes
+	set_defender_wargoal = wg_EOE_enforce_mantle_peace
+
+	forbidden_peace_offers = {
+		demand_surrender = ""
+		status_quo = ""
+		surrender = ""
+	}
+
+	surrender_acceptance = -1000
+
+	potential = {
+		from = {
+			EOE_is_mantle_ambition_active = yes
+			has_country_flag = EOE_mantle_ambition_level_5
+		}
+	}
+
+	possible = {
+		always = yes
+	}
+
+	ai_weight = {
+		weight = 200
+	}
+}
+
+# 温和线玩家在「反衣钵全面战争」中的防御反攻目标（同样无法和谈，直战到底）
+wg_EOE_enforce_mantle_peace = {
+	casus_belli = cb_EOE_shatter_mantle_hegemony
+
+	hide = no_cb
+	total_war = yes
+	defeat_nomad_on_all_arkships_lost = yes
+
+	forbidden_peace_offers = {
+		demand_surrender = ""
+		status_quo = ""
+		surrender = ""
+	}
+
+	surrender_acceptance = -1000
+
+	potential = {
+		always = no
+	}
+
+	possible = {
+		always = yes
+	}
+}

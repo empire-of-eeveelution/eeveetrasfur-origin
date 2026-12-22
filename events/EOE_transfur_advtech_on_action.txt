@@ -1,0 +1,45 @@
+namespace = adv_tech
+country_event = {		#高级科研点
+	id = adv_tech.1
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+	OR = { 
+		has_country_flag = EOE_adv_research
+		}
+	}
+	immediate = {
+		if = {
+			limit = { has_country_flag = research_EOE_adv_point_boost }
+			change_variable = { which = adv_research_point value = 20 }
+		}
+		else = {
+			change_variable = { which = adv_research_point value = 10 }
+		}
+	}
+}
+ship_event = {
+	id = adv_tech.2
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		exists = owner
+		this.leader = { has_trait = leader_trait_forerunner_tech_ai }
+	}
+	immediate = {
+		owner = {
+			add_monthly_resource_mult = {
+				resource = physics_research
+				value = 1
+			}
+			add_monthly_resource_mult = {
+				resource = society_research
+				value = 1
+			}
+			add_monthly_resource_mult = {
+				resource = engineering_research
+				value = 1
+			}
+		}
+	}
+}

@@ -1,0 +1,47 @@
+# ============================================================================
+# 温和线「万物衣钵（Mantle Reclaimer）」5 阶星海野望 · 宏图目标骨架（Phase 3 预埋）
+# 通过 complete_crisis_objective = <key> 发放「衣钵共鸣」（EOE_mantle_resonance）
+# 未激活 EOE_mantle_reclaimer_path 时调用无任何副作用
+# ============================================================================
+
+# 1. 新生重塑诊所吸纳自愿同化者（已在 EOE_liquefaction.10 埋点）
+crisobj_EOE_mantle_voluntary_rebirth = {
+	reward = {
+		base = 80
+	}
+}
+
+# 2. 触发「前世记忆回响」归档异星记忆（已在 EOE_liquefaction.21 埋点）
+crisobj_EOE_mantle_memory_echo = {
+	reward = {
+		base = 120
+	}
+}
+
+# 3. 发动「流态净化覆盖」或驱散外来虚境光环（已在 decision_EOE_fluid_purification 埋点）
+crisobj_EOE_mantle_purify_world = {
+	reward = {
+		base = 100
+	}
+}
+
+# 4. 缔结联邦/移民条约/防御协定或拥立附庸（Phase 3 年度脉冲挂接）
+crisobj_EOE_mantle_diplomatic_bonds = {
+	reward = {
+		base = 150
+	}
+}
+
+# 5. 每击毁 1 艘终局天灾、星海公敌、敌对失落/觉醒帝国或反衣钵联盟军舰（挂载于 on_ship_destroyed_perp）
+crisobj_EOE_mantle_defend_galaxy = {
+	reward = {
+		base = 7
+	}
+}
+
+# 6. 提升「衣钵」信条阶位或推动星海共同体通过决议（Phase 3 挂接）
+crisobj_EOE_mantle_ideology_ascend = {
+	reward = {
+		base = 300
+	}
+}

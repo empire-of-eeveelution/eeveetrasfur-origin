@@ -1,0 +1,560 @@
+# ============================================================================
+# 鸿蒙之眼（Eye of Harmony）五阶段终局巨构
+# - 实体：EOE_eye_of_harmony_stage_{0..4}_entity（1.5x 戴森球尺度，含 20 骨骼口袋太阳系公转/自转动画）
+# - 建造：消耗海量先行者硬光（总计 29,500，单阶段上限 12,000，兼容基础 15,000 储存上限）与巨量合金
+# - 运行：阶段 3（初开口袋宇宙）消耗 8,000 能量币/月；阶段 4（完全体）消耗 20,000 能量币/月
+# - 产出：海量矿物、食物、合金、消费品、物理/社会/工程科研点、全部原版与模组稀有资源
+#         （涵盖 Universal Resource Patch 全部受支持稀有资源）、
+#         若采用「宇宙创生（Cosmogenesis）」天灾飞升路线则额外产出大量超然逻辑（advanced_logic）
+# ============================================================================
+
+@eoh_stage0_alloys = 10000
+@eoh_stage0_hardlight = 1500
+@eoh_stage0_influence = 300
+
+@eoh_stage1_alloys = 25000
+@eoh_stage1_hardlight = 3000
+
+@eoh_stage2_alloys = 40000
+@eoh_stage2_hardlight = 5000
+
+@eoh_stage3_alloys = 60000
+@eoh_stage3_hardlight = 8000
+
+@eoh_stage4_alloys = 80000
+@eoh_stage4_hardlight = 12000
+@eoh_stage4_energy = 50000
+
+@eoh_urp_stage3 = 100
+@eoh_urp_stage4 = 300
+
+@eoh_basic_stage3 = 15000
+@eoh_basic_stage4 = 50000
+@eoh_adv_stage3 = 8000
+@eoh_adv_stage4 = 25000
+@eoh_research_stage3 = 10000
+@eoh_research_stage4 = 30000
+@eoh_strat_stage3 = 200
+@eoh_strat_stage4 = 600
+@eoh_rare_stage3 = 150
+@eoh_rare_stage4 = 500
+@eoh_exc_stage3 = 100
+@eoh_exc_stage4 = 300
+@eoh_logic_stage3 = 600
+@eoh_logic_stage4 = 2000
+
+# ----------------------------------------------------------------------------
+# Stage 0：维度锚点选址（EOE_eye_of_harmony_stage_0_entity）
+# ----------------------------------------------------------------------------
+EOE_eye_of_harmony_0 = {
+	entity = "EOE_eye_of_harmony_stage_0_entity"
+	construction_entity = "EOE_eye_of_harmony_stage_0_entity"
+	portrait = "GFX_megastructure_EOE_eye_of_harmony_stage_0_background"
+	place_entity_on_planet_plane = no
+	entity_offset = { x = 0 y = 0 }
+	build_time = 1080
+	show_galactic_map_icon = yes
+	show_in_outliner = yes
+
+	prerequisites = { "tech_EOE_eye_of_harmony" }
+
+	resources = {
+		category = megastructures
+		cost = {
+			alloys = @eoh_stage0_alloys
+			sr_EOE_hardlight = @eoh_stage0_hardlight
+			influence = @eoh_stage0_influence
+		}
+		upkeep = {
+			energy = 500
+		}
+	}
+
+	possible = {
+		hidden_trigger = {
+			exists = starbase
+		}
+		custom_tooltip = {
+			fail_text = "requires_inside_border"
+			is_inside_border = from
+		}
+		custom_tooltip = {
+			fail_text = "EOE_eye_of_harmony_one_per_empire"
+			from = {
+				OR = {
+					has_relic = r_contingency_core
+					NOT = { has_country_flag = EOE_eye_of_harmony_built }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = "EOE_eye_of_harmony_two_per_empire"
+			from = {
+				NOT = { has_country_flag = EOE_eye_of_harmony_built_contingency }
+			}
+		}
+		custom_tooltip = {
+			fail_text = "requires_surveyed_system"
+			NOT = {
+				any_system_planet = {
+					is_surveyed = {
+						who = prev.from
+						status = no
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = "requires_no_existing_megastructure"
+			has_no_non_gate_megastructure = yes
+		}
+		custom_tooltip = {
+			fail_text = "requires_no_colonies"
+			NOT = {
+				any_system_planet = {
+					is_colony = yes
+				}
+			}
+		}
+	}
+
+	placement_rules = {
+		planet_possible = {
+			custom_tooltip = {
+				fail_text = "must_build_around_star"
+				is_star = yes
+			}
+			custom_tooltip = {
+				fail_text = "requires_no_anomaly"
+				NOT = { has_anomaly = yes }
+			}
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+
+	on_build_start = {
+		set_star_flag = EOE_eye_of_harmony_construction
+	}
+
+	on_build_cancel = {
+		remove_star_flag = EOE_eye_of_harmony_construction
+	}
+
+	on_build_complete = {
+		remove_star_flag = EOE_eye_of_harmony_construction
+		set_star_flag = EOE_eye_of_harmony_built
+		from = {
+			if = {
+				limit = {
+					has_relic = r_contingency_core
+					has_country_flag = EOE_eye_of_harmony_built
+				}
+				set_country_flag = EOE_eye_of_harmony_built_contingency
+			}
+			set_country_flag = EOE_eye_of_harmony_built
+		}
+		fromfrom.planet = {
+			if = {
+				limit = { has_orbital_station = yes }
+				orbital_station = {
+					dismantle = yes
+				}
+			}
+		}
+		from = {
+			country_event = { id = EOE_eye_of_harmony.0 }
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# Stage 1：三轴时空桁架（EOE_eye_of_harmony_stage_1_entity）
+# ----------------------------------------------------------------------------
+EOE_eye_of_harmony_1 = {
+	entity = "EOE_eye_of_harmony_stage_1_entity"
+	construction_entity = "EOE_eye_of_harmony_stage_1_entity"
+	construction_scale = 1.005
+	portrait = "GFX_megastructure_EOE_eye_of_harmony_stage_1_background"
+	place_entity_on_planet_plane = no
+	entity_offset = { x = 0 y = 0 }
+	build_time = 1800
+	victory_score = 2500
+	show_galactic_map_icon = yes
+	show_in_outliner = yes
+
+	upgrade_from = {
+		EOE_eye_of_harmony_0
+	}
+
+	prerequisites = { "tech_EOE_eye_of_harmony" }
+
+	resources = {
+		category = megastructures
+		cost = {
+			alloys = @eoh_stage1_alloys
+			sr_EOE_hardlight = @eoh_stage1_hardlight
+		}
+		upkeep = {
+			energy = 1500
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+
+	on_build_complete = {
+		# 1. 若加载了「更多巨构 (Gigastructures)」且开局未禁用大宗物质机制，
+		#    按其原生规则统计即将拆除的全部非恒星天体规模作为大宗物质缓存量
+		if = {
+			limit = {
+				has_global_flag = gigastructures_enabled
+				NOT = { has_global_flag = giga_bulk_matter_cost_disabled }
+			}
+			set_variable = {
+				which = giga_system_bm
+				value = 0
+			}
+			every_system_planet = {
+				limit = {
+					is_star = no
+					is_astral_scar = no
+				}
+				export_trigger_value_to_variable = {
+					trigger = planet_size
+					variable = EOE_eoh_planet_bm
+				}
+				solar_system = {
+					change_variable = {
+						which = giga_system_bm
+						value = prev.EOE_eoh_planet_bm
+					}
+				}
+				clear_variable = EOE_eoh_planet_bm
+			}
+			if = {
+				limit = {
+					check_variable = {
+						which = giga_system_bm
+						value > 0
+					}
+				}
+				set_variable = {
+					which = giga_system_bm_cache
+					value = giga_system_bm
+				}
+				set_star_flag = EOE_eoh_spawn_giga_bm_cache
+			}
+		}
+
+		# 2. 移除星系内全部非恒星天体与小行星带
+		every_system_planet = {
+			limit = {
+				is_star = no
+				is_astral_scar = no
+			}
+			if = {
+				limit = { has_orbital_station = yes }
+				orbital_station = {
+					dismantle = yes
+				}
+			}
+			if = {
+				limit = { is_colony = yes }
+				destroy_colony = yes
+			}
+			remove_planet = yes
+		}
+		set_asteroid_belt = { radius = 0 }
+
+		# 3. 将星系类型切换为无图标「虚空」星系，并将星系内所有恒星（含多星系统伴星）转为无模型「虚空」恒星
+		set_star_class = sc_EOE_void_system
+		every_system_planet = {
+			limit = { is_star = yes }
+			if = {
+				limit = { has_orbital_station = yes }
+				orbital_station = {
+					dismantle = yes
+				}
+			}
+			clear_deposits = yes
+			change_pc = pc_EOE_void_star
+		}
+
+		# 4. 生成「更多巨构」原生大宗物质缓存空间站（自动兼容其回收决议与轨道采集器）
+		if = {
+			limit = { has_star_flag = EOE_eoh_spawn_giga_bm_cache }
+			remove_star_flag = EOE_eoh_spawn_giga_bm_cache
+			set_star_flag = EOE_eoh_bm_cache_spawned
+			spawn_planet = {
+				class = "pc_bulk_matter_cache"
+				location = fromfrom
+				orbit_distance_offset = 150
+				orbit_angle_offset = 0
+				init_effect = {
+					set_planet_size = solar_system.giga_system_bm_cache
+					set_name = "Bulk Matter Cache"
+					set_surveyed = { surveyed = yes surveyor = from }
+					set_all_comms_surveyed = yes
+					add_modifier = {
+						modifier = giga_bulk_matter_cache
+						days = -1
+					}
+				}
+			}
+		}
+
+		from = {
+			country_event = { id = EOE_eye_of_harmony.1 }
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# Stage 2：重装钴蓝稳定环阵与 48 枚时空核心（EOE_eye_of_harmony_stage_2_entity）
+# ----------------------------------------------------------------------------
+EOE_eye_of_harmony_2 = {
+	entity = "EOE_eye_of_harmony_stage_2_entity"
+	construction_entity = "EOE_eye_of_harmony_stage_2_entity"
+	construction_scale = 1.005
+	portrait = "GFX_megastructure_EOE_eye_of_harmony_stage_2_background"
+	place_entity_on_planet_plane = no
+	entity_offset = { x = 0 y = 0 }
+	build_time = 1800
+	victory_score = 5000
+	show_galactic_map_icon = yes
+	show_in_outliner = yes
+
+	upgrade_from = {
+		EOE_eye_of_harmony_1
+	}
+
+	prerequisites = { "tech_EOE_eye_of_harmony" }
+
+	resources = {
+		category = megastructures
+		cost = {
+			alloys = @eoh_stage2_alloys
+			sr_EOE_hardlight = @eoh_stage2_hardlight
+		}
+		upkeep = {
+			energy = 3000
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+
+	on_build_complete = {
+		from = {
+			country_event = { id = EOE_eye_of_harmony.2 }
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# Stage 3：初开口袋宇宙——内星系成型（EOE_eye_of_harmony_stage_3_entity）
+# ----------------------------------------------------------------------------
+EOE_eye_of_harmony_3 = {
+	entity = "EOE_eye_of_harmony_stage_3_entity"
+	construction_entity = "EOE_eye_of_harmony_stage_3_entity"
+	construction_scale = 1.005
+	portrait = "GFX_megastructure_EOE_eye_of_harmony_stage_3_background"
+	place_entity_on_planet_plane = no
+	entity_offset = { x = 0 y = 0 }
+	build_time = 2160
+	victory_score = 10000
+	show_galactic_map_icon = yes
+	show_in_outliner = yes
+
+	upgrade_from = {
+		EOE_eye_of_harmony_2
+	}
+
+	prerequisites = { "tech_EOE_eye_of_harmony" }
+
+	resources = {
+		category = megastructures
+		cost = {
+			alloys = @eoh_stage3_alloys
+			sr_EOE_hardlight = @eoh_stage3_hardlight
+		}
+		upkeep = {
+			energy = 8000
+		}
+
+		# 基础与科研、原版战略资源与先行者硬光
+		produces = {
+			minerals = @eoh_basic_stage3
+			food = @eoh_basic_stage3
+			alloys = @eoh_adv_stage3
+			consumer_goods = @eoh_adv_stage3
+			physics_research = @eoh_research_stage3
+			society_research = @eoh_research_stage3
+			engineering_research = @eoh_research_stage3
+			volatile_motes = @eoh_strat_stage3
+			exotic_gases = @eoh_strat_stage3
+			rare_crystals = @eoh_strat_stage3
+			sr_living_metal = @eoh_rare_stage3
+			sr_zro = @eoh_rare_stage3
+			sr_dark_matter = @eoh_rare_stage3
+			nanites = @eoh_rare_stage3
+			sr_EOE_hardlight = @eoh_rare_stage3
+		}
+
+		# DLC 卓越稀有资源
+		produces = {
+			trigger = {
+				has_ancrel = yes
+			}
+			minor_artifacts = @eoh_exc_stage3
+		}
+		produces = {
+			trigger = {
+				has_astral_planes_dlc = yes
+			}
+			astral_threads = @eoh_exc_stage3
+		}
+		produces = {
+			trigger = {
+				has_infernals = yes
+				owner? = {
+					has_ascension_perk = ap_galactic_hyperthermia
+				}
+			}
+			entropy_crystals = @eoh_exc_stage3
+		}
+
+		# 宇宙创生（Cosmogenesis）天灾飞升专属产出：超然逻辑
+		produces = {
+			trigger = {
+				owner? = {
+					has_ascension_perk = ap_cosmogenesis
+				}
+			}
+			advanced_logic = @eoh_logic_stage3
+		}
+
+		# Universal Resource Patch (URP) 全部第三方模组稀有资源产出
+		inline_script = {
+			script = megastructures/EOE_eye_of_harmony_urp_produces
+			AMOUNT = @eoh_urp_stage3
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+
+	on_build_complete = {
+		from = {
+			country_event = { id = EOE_eye_of_harmony.3 }
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# Stage 4：完全体鸿蒙之眼——八大行星口袋太阳系（EOE_eye_of_harmony_stage_4_entity）
+# ----------------------------------------------------------------------------
+EOE_eye_of_harmony_4 = {
+	entity = "EOE_eye_of_harmony_stage_4_entity"
+	construction_entity = "EOE_eye_of_harmony_stage_4_entity"
+	construction_scale = 1.005
+	portrait = "GFX_megastructure_EOE_eye_of_harmony_stage_4_background"
+	place_entity_on_planet_plane = no
+	entity_offset = { x = 0 y = 0 }
+	build_time = 2700
+	victory_score = 25000
+	show_galactic_map_icon = yes
+	show_in_outliner = no
+
+	upgrade_from = {
+		EOE_eye_of_harmony_3
+	}
+
+	prerequisites = { "tech_EOE_eye_of_harmony" }
+
+	resources = {
+		category = megastructures
+		cost = {
+			alloys = @eoh_stage4_alloys
+			sr_EOE_hardlight = @eoh_stage4_hardlight
+			energy = @eoh_stage4_energy
+		}
+		upkeep = {
+			energy = 20000
+		}
+
+		# 基础与科研、原版战略资源与先行者硬光
+		produces = {
+			minerals = @eoh_basic_stage4
+			food = @eoh_basic_stage4
+			alloys = @eoh_adv_stage4
+			consumer_goods = @eoh_adv_stage4
+			physics_research = @eoh_research_stage4
+			society_research = @eoh_research_stage4
+			engineering_research = @eoh_research_stage4
+			volatile_motes = @eoh_strat_stage4
+			exotic_gases = @eoh_strat_stage4
+			rare_crystals = @eoh_strat_stage4
+			sr_living_metal = @eoh_rare_stage4
+			sr_zro = @eoh_rare_stage4
+			sr_dark_matter = @eoh_rare_stage4
+			nanites = @eoh_rare_stage4
+			sr_EOE_hardlight = @eoh_rare_stage4
+		}
+
+		# DLC 卓越稀有资源
+		produces = {
+			trigger = {
+				has_ancrel = yes
+			}
+			minor_artifacts = @eoh_exc_stage4
+		}
+		produces = {
+			trigger = {
+				has_astral_planes_dlc = yes
+			}
+			astral_threads = @eoh_exc_stage4
+		}
+		produces = {
+			trigger = {
+				has_infernals = yes
+				owner? = {
+					has_ascension_perk = ap_galactic_hyperthermia
+				}
+			}
+			entropy_crystals = @eoh_exc_stage4
+		}
+
+		# 宇宙创生（Cosmogenesis）天灾飞升专属产出：超然逻辑
+		produces = {
+			trigger = {
+				owner? = {
+					has_ascension_perk = ap_cosmogenesis
+				}
+			}
+			advanced_logic = @eoh_logic_stage4
+		}
+
+		# Universal Resource Patch (URP) 全部第三方模组稀有资源产出
+		inline_script = {
+			script = megastructures/EOE_eye_of_harmony_urp_produces
+			AMOUNT = @eoh_urp_stage4
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+
+	on_build_complete = {
+		from = {
+			country_event = { id = EOE_eye_of_harmony.4 }
+		}
+	}
+}

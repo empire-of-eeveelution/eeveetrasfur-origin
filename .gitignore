@@ -1,0 +1,24 @@
+# Local IDE & AI workspace metadata
+.dsh-meow/
+.idea/
+.project-hub/
+.workbuddy-ai/
+
+# 3D modeling raw source & backup files (excluded per user preference)
+*.blend
+*.blend1
+*.glb
+*.gltf
+*.stl
+*.fbx
+*.obj
+gfx/models/素材/
+
+# Temporary, packaging & source design files
+*.zip
+*.psd
+*.bak
+*.tmp
+*.log
+.DS_Store
+Thumbs.db

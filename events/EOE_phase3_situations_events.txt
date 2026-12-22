@@ -1,0 +1,1330 @@
+# ============================================================================
+# Phase 3 Wave A · 双线 Lv3 类演化猎手无限循环进化局势事件（零 DLC 依赖）
+# - EOE_phase3_sit.10：激进线「流态基因吞噬」满 100 触发（3 选 1 掠夺方向）
+# - EOE_phase3_sit.20：温和线「共鸣基因编织」满 100 触发（3 选 1 编织方向）
+# 每次完成均自动更新主物种（无视特质点与槽位上限，自动清理互斥低阶/负面特质），
+# 满池后无缝转入可无限叠加的永久帝国修正 + 资源兜底，随后自动归零重启下一轮循环。
+# ============================================================================
+
+namespace = EOE_phase3_sit
+
+# ----------------------------------------------------------------------------
+# 1. 激进线「流态基因吞噬」循环完成事件
+# ----------------------------------------------------------------------------
+situation_event = {
+	id = EOE_phase3_sit.10
+	title = EOE_phase3_sit.10.name
+	desc = EOE_phase3_sit.10.desc
+	picture = GFX_evt_genetic_modification
+	show_sound = event_laboratory_sound
+	situation = this
+	is_triggered_only = yes
+
+	# 选项 A：战体掠夺（战斗 / 体质 / 繁衍 / 适应 / 寿命向）
+	option = {
+		name = EOE_phase3_sit.10.a
+		owner = {
+			if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_very_strong }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_very_strong_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_strong
+						remove_trait = trait_weak
+						add_trait = trait_very_strong
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_resilient }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_resilient_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_resilient
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOR = {
+							has_trait = trait_adaptive
+							has_trait = trait_extremely_adaptive
+							has_trait = trait_robust
+						}
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_adaptive_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_nonadaptive
+						add_trait = trait_adaptive
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOR = {
+							has_trait = trait_extremely_adaptive
+							has_trait = trait_robust
+						}
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_extremely_adaptive_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_adaptive
+						remove_trait = trait_nonadaptive
+						add_trait = trait_extremely_adaptive
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOR = {
+							has_trait = trait_rapid_breeders
+							has_trait = trait_fertile
+						}
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_rapid_breeders_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_slow_breeders
+						remove_trait = trait_humanoid_existential_iteroparity
+						add_trait = trait_rapid_breeders
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_limited_regeneration }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_limited_regeneration_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_limited_regeneration
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_bioadaptability }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_bioadaptability_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_bioadaptability
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_venerable }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_venerable_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_enduring
+						remove_trait = trait_fleeting
+						add_trait = trait_venerable
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else = {
+				custom_tooltip = EOE_phase3_sit_fp_soma_cap_tt
+				add_resource = {
+					EOE_biomass_tide = 350
+					society_research = 1500
+				}
+				hidden_effect = {
+					change_variable = { which = EOE_fp_soma_stacks value = 1 }
+					if = {
+						limit = { has_modifier = EOE_fp_soma_overdrive }
+						remove_modifier = EOE_fp_soma_overdrive
+					}
+					add_modifier = {
+						modifier = EOE_fp_soma_overdrive
+						days = -1
+						multiplier = EOE_fp_soma_stacks
+					}
+				}
+			}
+		}
+		ai_weight = {
+			factor = 10
+		}
+	}
+
+	# 选项 B：流质代谢（产出 / 经济 / 住房 / 维持向）
+	option = {
+		name = EOE_phase3_sit.10.b
+		owner = {
+			if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_industrious }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_industrious_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_industrious
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_agrarian }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_agrarian_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_agrarian
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_ingenious }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_ingenious_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_ingenious
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_thrifty }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_thrifty_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_thrifty
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_communal }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_communal_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_solitary
+						add_trait = trait_communal
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_gestalt = no
+					owner_main_species = {
+						NOT = { has_trait = trait_conservational }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_conservational_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_wasteful
+						add_trait = trait_conservational
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_nomadic }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_nomadic_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_sedentary
+						add_trait = trait_nomadic
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_social_pheromones }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_social_pheromones_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_social_pheromones
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else = {
+				custom_tooltip = EOE_phase3_sit_fp_metabolism_cap_tt
+				add_resource = {
+					EOE_biomass_tide = 350
+					food = 2000
+					minerals = 2000
+				}
+				hidden_effect = {
+					change_variable = { which = EOE_fp_metabolism_stacks value = 1 }
+					if = {
+						limit = { has_modifier = EOE_fp_metabolism_overdrive }
+						remove_modifier = EOE_fp_metabolism_overdrive
+					}
+					add_modifier = {
+						modifier = EOE_fp_metabolism_overdrive
+						days = -1
+						multiplier = EOE_fp_metabolism_stacks
+					}
+				}
+			}
+		}
+		ai_weight = {
+			factor = 8
+		}
+	}
+
+	# 选项 C：掠食神经（科研 / 思维 / 领袖 / 凝聚向）
+	option = {
+		name = EOE_phase3_sit.10.c
+		owner = {
+			if = {
+				limit = {
+					owner_main_species = {
+						NOR = {
+							has_trait = trait_intelligent
+							has_trait = trait_erudite
+						}
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_intelligent_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_enigmatic_intelligence_poor
+						remove_trait = trait_enigmatic_intelligence_failed
+						add_trait = trait_intelligent
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOR = {
+							has_trait = trait_natural_sociologists
+							has_trait = trait_natural_physicists
+							has_trait = trait_natural_engineers
+						}
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_natural_sociologists_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_natural_sociologists
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_quick_learners }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_quick_learners_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_slow_learners
+						add_trait = trait_quick_learners
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_talented }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_talented_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_talented
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_traditional }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_traditional_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_quarrelsome
+						add_trait = trait_traditional
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_docile }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_docile_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_unruly
+						add_trait = trait_docile
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_charismatic }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_charismatic_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_repugnant
+						add_trait = trait_charismatic
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOR = {
+							has_trait = trait_enigmatic_intelligence
+							has_trait = trait_erudite
+						}
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_enigmatic_intelligence_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_slow_learners
+						add_trait = trait_enigmatic_intelligence
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else = {
+				custom_tooltip = EOE_phase3_sit_fp_neural_cap_tt
+				add_resource = {
+					EOE_biomass_tide = 350
+					society_research = 2500
+					physics_research = 1500
+				}
+				hidden_effect = {
+					change_variable = { which = EOE_fp_neural_stacks value = 1 }
+					if = {
+						limit = { has_modifier = EOE_fp_neural_overdrive }
+						remove_modifier = EOE_fp_neural_overdrive
+					}
+					add_modifier = {
+						modifier = EOE_fp_neural_overdrive
+						days = -1
+						multiplier = EOE_fp_neural_stacks
+					}
+				}
+			}
+		}
+		ai_weight = {
+			factor = 8
+		}
+	}
+
+	after = {
+		hidden_effect = {
+			owner = {
+				if = {
+					limit = {
+						exists = event_target:EOE_evolved_species
+					}
+					change_dominant_species = {
+						species = event_target:EOE_evolved_species
+						change_all = yes
+					}
+					every_owned_pop_group = {
+						limit = {
+							is_same_species = event_target:EOE_evolved_species
+							NOT = { is_exact_same_species = event_target:EOE_evolved_species }
+							is_sapient = yes
+						}
+						change_species = event_target:EOE_evolved_species
+					}
+					every_controlled_ship = {
+						limit = {
+							is_ship_class = shipclass_colonizer
+							is_same_species = event_target:EOE_evolved_species
+						}
+						change_species = event_target:EOE_evolved_species
+					}
+					every_owned_leader = {
+						limit = {
+							is_same_species = event_target:EOE_evolved_species
+						}
+						change_species = event_target:EOE_evolved_species
+						update_leader_after_modification = yes
+					}
+					every_pool_leader = {
+						limit = {
+							is_same_species = event_target:EOE_evolved_species
+						}
+						change_species = event_target:EOE_evolved_species
+						update_leader_after_modification = yes
+					}
+					every_leader_in_training = {
+						limit = {
+							is_same_species = event_target:EOE_evolved_species
+						}
+						change_species = event_target:EOE_evolved_species
+						update_leader_after_modification = yes
+					}
+				}
+				change_variable = {
+					which = EOE_fluid_predation_cycles
+					value = 1
+				}
+				start_situation = {
+					type = situation_EOE_fluid_predation
+					target = this
+				}
+			}
+			destroy_situation = this
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 2. 温和线「共鸣基因编织」循环完成事件
+# ----------------------------------------------------------------------------
+situation_event = {
+	id = EOE_phase3_sit.20
+	title = EOE_phase3_sit.20.name
+	desc = EOE_phase3_sit.20.desc
+	picture = GFX_evt_society_research
+	show_sound = event_mystic_reveal
+	situation = this
+	is_triggered_only = yes
+
+	# 选项 A：先祖智识（科研 / 工程 / 领袖 / 精密产出向）
+	option = {
+		name = EOE_phase3_sit.20.a
+		owner = {
+			if = {
+				limit = {
+					owner_main_species = {
+						NOR = {
+							has_trait = trait_intelligent
+							has_trait = trait_erudite
+						}
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_intelligent_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_enigmatic_intelligence_poor
+						remove_trait = trait_enigmatic_intelligence_failed
+						add_trait = trait_intelligent
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOR = {
+							has_trait = trait_natural_engineers
+							has_trait = trait_natural_physicists
+							has_trait = trait_natural_sociologists
+						}
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_natural_engineers_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_natural_engineers
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_quick_learners }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_quick_learners_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_slow_learners
+						add_trait = trait_quick_learners
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_talented }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_talented_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_talented
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOR = {
+							has_trait = trait_enigmatic_intelligence
+							has_trait = trait_erudite
+						}
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_enigmatic_intelligence_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_slow_learners
+						add_trait = trait_enigmatic_intelligence
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_ingenious }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_ingenious_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_ingenious
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_industrious }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_industrious_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_industrious
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else = {
+				custom_tooltip = EOE_phase3_sit_ms_intellect_cap_tt
+				add_resource = {
+					EOE_mantle_resonance = 350
+					engineering_research = 2000
+					physics_research = 2000
+				}
+				hidden_effect = {
+					change_variable = { which = EOE_ms_intellect_stacks value = 1 }
+					if = {
+						limit = { has_modifier = EOE_ms_intellect_overdrive }
+						remove_modifier = EOE_ms_intellect_overdrive
+					}
+					add_modifier = {
+						modifier = EOE_ms_intellect_overdrive
+						days = -1
+						multiplier = EOE_ms_intellect_stacks
+					}
+				}
+			}
+		}
+		ai_weight = {
+			factor = 10
+		}
+	}
+
+	# 选项 B：归复长生（寿命 / 领袖 / 适应 / 凝聚力向）
+	option = {
+		name = EOE_phase3_sit.20.b
+		owner = {
+			if = {
+				limit = {
+					owner_main_species = {
+						NOR = {
+							has_trait = trait_enduring
+							has_trait = trait_venerable
+						}
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_enduring_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_fleeting
+						add_trait = trait_enduring
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_venerable }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_venerable_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_enduring
+						remove_trait = trait_fleeting
+						add_trait = trait_venerable
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOR = {
+							has_trait = trait_adaptive
+							has_trait = trait_extremely_adaptive
+							has_trait = trait_robust
+						}
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_adaptive_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_nonadaptive
+						add_trait = trait_adaptive
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOR = {
+							has_trait = trait_extremely_adaptive
+							has_trait = trait_robust
+						}
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_extremely_adaptive_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_adaptive
+						remove_trait = trait_nonadaptive
+						add_trait = trait_extremely_adaptive
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_traditional }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_traditional_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_quarrelsome
+						add_trait = trait_traditional
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOR = {
+							has_trait = trait_rapid_breeders
+							has_trait = trait_fertile
+						}
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_rapid_breeders_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_slow_breeders
+						remove_trait = trait_humanoid_existential_iteroparity
+						add_trait = trait_rapid_breeders
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_limited_regeneration }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_limited_regeneration_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_limited_regeneration
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_survivor }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_survivor_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_survivor
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else = {
+				custom_tooltip = EOE_phase3_sit_ms_longevity_cap_tt
+				add_resource = {
+					EOE_mantle_resonance = 350
+					unity = 2500
+				}
+				hidden_effect = {
+					change_variable = { which = EOE_ms_longevity_stacks value = 1 }
+					if = {
+						limit = { has_modifier = EOE_ms_longevity_overdrive }
+						remove_modifier = EOE_ms_longevity_overdrive
+					}
+					add_modifier = {
+						modifier = EOE_ms_longevity_overdrive
+						days = -1
+						multiplier = EOE_ms_longevity_stacks
+					}
+				}
+			}
+		}
+		ai_weight = {
+			factor = 8
+		}
+	}
+
+	# 选项 C：万灵谐和（魅力 / 产出 / 宜居 / 减帝国规模向）
+	option = {
+		name = EOE_phase3_sit.20.c
+		owner = {
+			if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_charismatic }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_charismatic_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_repugnant
+						add_trait = trait_charismatic
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_docile }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_docile_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_unruly
+						add_trait = trait_docile
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_communal }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_communal_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_solitary
+						add_trait = trait_communal
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_gestalt = no
+					owner_main_species = {
+						NOT = { has_trait = trait_conservational }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_conservational_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_wasteful
+						add_trait = trait_conservational
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_thrifty }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_thrifty_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_thrifty
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_agrarian }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_agrarian_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_agrarian
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_bioadaptability }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_bioadaptability_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_bioadaptability
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					owner_main_species = {
+						NOT = { has_trait = trait_social_pheromones }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_social_pheromones_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						add_trait = trait_social_pheromones
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_gestalt = no
+					owner_main_species = {
+						NOT = { has_trait = trait_conformists }
+					}
+				}
+				custom_tooltip = EOE_phase3_sit_gain_trait_conformists_tt
+				hidden_effect = {
+					modify_species = {
+						species = owner_main_species
+						remove_trait = trait_deviants
+						add_trait = trait_conformists
+						add_traits_at_start_of_list = no
+						change_scoped_species = yes
+						effect = {
+							save_event_target_as = EOE_evolved_species
+						}
+					}
+				}
+			}
+			else = {
+				custom_tooltip = EOE_phase3_sit_ms_harmony_cap_tt
+				add_resource = {
+					EOE_mantle_resonance = 350
+					society_research = 1500
+					unity = 1500
+				}
+				hidden_effect = {
+					change_variable = { which = EOE_ms_harmony_stacks value = 1 }
+					if = {
+						limit = { has_modifier = EOE_ms_harmony_overdrive }
+						remove_modifier = EOE_ms_harmony_overdrive
+					}
+					add_modifier = {
+						modifier = EOE_ms_harmony_overdrive
+						days = -1
+						multiplier = EOE_ms_harmony_stacks
+					}
+				}
+			}
+		}
+		ai_weight = {
+			factor = 8
+		}
+	}
+
+	after = {
+		hidden_effect = {
+			owner = {
+				if = {
+					limit = {
+						exists = event_target:EOE_evolved_species
+					}
+					change_dominant_species = {
+						species = event_target:EOE_evolved_species
+						change_all = yes
+					}
+					every_owned_pop_group = {
+						limit = {
+							is_same_species = event_target:EOE_evolved_species
+							NOT = { is_exact_same_species = event_target:EOE_evolved_species }
+							is_sapient = yes
+						}
+						change_species = event_target:EOE_evolved_species
+					}
+					every_controlled_ship = {
+						limit = {
+							is_ship_class = shipclass_colonizer
+							is_same_species = event_target:EOE_evolved_species
+						}
+						change_species = event_target:EOE_evolved_species
+					}
+					every_owned_leader = {
+						limit = {
+							is_same_species = event_target:EOE_evolved_species
+						}
+						change_species = event_target:EOE_evolved_species
+						update_leader_after_modification = yes
+					}
+					every_pool_leader = {
+						limit = {
+							is_same_species = event_target:EOE_evolved_species
+						}
+						change_species = event_target:EOE_evolved_species
+						update_leader_after_modification = yes
+					}
+					every_leader_in_training = {
+						limit = {
+							is_same_species = event_target:EOE_evolved_species
+						}
+						change_species = event_target:EOE_evolved_species
+						update_leader_after_modification = yes
+					}
+				}
+				change_variable = {
+					which = EOE_mantle_symbiosis_cycles
+					value = 1
+				}
+				start_situation = {
+					type = situation_EOE_mantle_symbiosis
+					target = this
+				}
+			}
+			destroy_situation = this
+		}
+	}
+}

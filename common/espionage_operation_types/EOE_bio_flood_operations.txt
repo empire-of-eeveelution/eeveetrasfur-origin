@@ -1,0 +1,190 @@
+# ============================================================================
+# 激进线「生物洪流」Lv2 专属液态无痕谍报行动（Stellaris 4.6.0）
+#   1. operation_EOE_seed_assimilator_cells ：潜伏同化细胞播撒
+#   2. operation_EOE_steal_genetic_codex    ：异星基因图谱窃密
+# ============================================================================
+
+@EOE_op_diff_seed = 6
+@EOE_op_diff_codex = 7
+@EOE_op_targeted_timer = 10800 # 30 years
+
+# ----------------------------------------------------------------------------
+# 1. 潜伏同化细胞播撒（Seed Assimilator Cells）
+# ----------------------------------------------------------------------------
+operation_EOE_seed_assimilator_cells = {
+	target = none
+	categories = { op_cat_sabotage op_cat_government }
+	picture = GFX_evt_disease_outbreak
+	desc = operation_EOE_seed_assimilator_cells_desc
+	stages = 3
+
+	resources = {
+		category = operations
+		cost = {
+			influence = 50
+			food = 250
+		}
+		upkeep = {
+			energy = 6
+			food = 5
+		}
+	}
+
+	spy_power_cost = 35
+
+	potential = {
+		owner = {
+			OR = {
+				has_crisis_level = crisis_EOE_bio_flood_level_2
+				has_country_flag = EOE_bio_flood_crisis_level_2
+			}
+		}
+		target = {
+			NOT = { is_same_value = root.owner }
+			is_country_type = default
+			any_owned_colony = {
+				any_owned_pop_group = {
+					is_organic_species = yes
+				}
+			}
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = operation_EOE_seed_assimilator_cells_cooldown_tt
+			NOT = { has_spynetwork_flag = EOE_op_seed_cells_cooldown }
+		}
+		custom_tooltip = {
+			fail_text = operation_EOE_seed_assimilator_cells_needs_organic_tt
+			target = {
+				any_owned_colony = {
+					any_owned_pop_group = {
+						is_organic_species = yes
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			is_running_espionage_operation = no
+			fail_text = operation_one_at_a_time
+		}
+	}
+
+	stage = { # 阶段 1：潜入管网
+		difficulty = @EOE_op_diff_seed
+		icon = GFX_espionage_chapter_icon_surveillance
+		event = EOE_bf_esp.10
+	}
+	stage = { # 阶段 2：培育胶质囊泡
+		difficulty = @EOE_op_diff_seed
+		icon = GFX_espionage_chapter_icon_motion
+		event = EOE_bf_esp.11
+	}
+	stage = { # 阶段 3：隐秘激活播撒
+		difficulty = @EOE_op_diff_seed
+		icon = GFX_espionage_chapter_icon_target
+		event = EOE_bf_esp.12
+	}
+
+	on_roll_failed = {
+		standard_espionage_operation_on_roll_failed = {
+			RANDOM_EVENTS = operation_random_events_generic
+		}
+	}
+
+	on_create = {
+		# 预先置位防重复计分标记，避免与 EOE_phase3_obj.30 重复发放 crisobj_EOE_fluid_espionage
+		set_espionage_operation_flag = EOE_bf_op_already_scored
+		target = {
+			set_timed_country_flag = {
+				flag = espionage_operation_targeted_by@root.owner
+				days = @EOE_op_targeted_timer
+			}
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 2. 异星基因图谱窃密（Steal Xeno Genetic Codex）
+# ----------------------------------------------------------------------------
+operation_EOE_steal_genetic_codex = {
+	target = none
+	categories = { op_cat_subterfuge op_cat_technology }
+	picture = GFX_evt_genetic_modification
+	desc = operation_EOE_steal_genetic_codex_desc
+	stages = 3
+
+	resources = {
+		category = operations
+		cost = {
+			influence = 60
+		}
+		upkeep = {
+			energy = 7
+		}
+	}
+
+	spy_power_cost = 40
+
+	potential = {
+		owner = {
+			OR = {
+				has_crisis_level = crisis_EOE_bio_flood_level_2
+				has_country_flag = EOE_bio_flood_crisis_level_2
+			}
+		}
+		target = {
+			NOT = { is_same_value = root.owner }
+			OR = {
+				is_country_type = default
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = operation_EOE_steal_genetic_codex_cooldown_tt
+			NOT = { has_spynetwork_flag = EOE_op_steal_codex_cooldown }
+		}
+		custom_tooltip = {
+			is_running_espionage_operation = no
+			fail_text = operation_one_at_a_time
+		}
+	}
+
+	stage = { # 阶段 1：定位基因库
+		difficulty = @EOE_op_diff_codex
+		icon = GFX_espionage_chapter_icon_surveillance
+		event = EOE_bf_esp.20
+	}
+	stage = { # 阶段 2：液化穿过生物锁
+		difficulty = @EOE_op_diff_codex
+		icon = GFX_espionage_chapter_icon_security
+		event = EOE_bf_esp.21
+	}
+	stage = { # 阶段 3：无痕携样撤离
+		difficulty = @EOE_op_diff_codex
+		icon = GFX_espionage_chapter_icon_document
+		event = EOE_bf_esp.22
+	}
+
+	on_roll_failed = {
+		standard_espionage_operation_on_roll_failed = {
+			RANDOM_EVENTS = operation_random_events_generic
+		}
+	}
+
+	on_create = {
+		# 预先置位防重复计分标记，避免与 EOE_phase3_obj.30 重复发放 crisobj_EOE_fluid_espionage
+		set_espionage_operation_flag = EOE_bf_op_already_scored
+		target = {
+			set_timed_country_flag = {
+				flag = espionage_operation_targeted_by@root.owner
+				days = @EOE_op_targeted_timer
+			}
+		}
+	}
+}

@@ -1,0 +1,75 @@
+EOE_cole_protocol_policy = {
+	category = military
+
+	potential = {
+		has_origin = origin_transfur_eevee
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = EOE_cole_protocol_locked_while_occupied_tt
+			NAND = {
+				has_policy_flag = EOE_cole_protocol_enabled
+				OR = {
+					EOE_has_occupied_colony = yes
+					has_modifier = EOE_cole_protocol_breach
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EOE_cole_protocol_disabled"
+
+		valid = {
+			custom_tooltip = {
+				fail_text = EOE_cole_protocol_locked_while_occupied_tt
+				NAND = {
+					has_policy_flag = EOE_cole_protocol_enabled
+					OR = {
+						EOE_has_occupied_colony = yes
+						has_modifier = EOE_cole_protocol_breach
+					}
+				}
+			}
+		}
+
+		policy_flags = {
+			EOE_cole_protocol_disabled
+		}
+
+		on_enabled = {
+			hidden_effect = {
+				EOE_refresh_cole_protocol_state = yes
+			}
+		}
+
+		ai_weight = {
+			factor = 10
+		}
+	}
+
+	option = {
+		name = "EOE_cole_protocol_enabled"
+
+		policy_flags = {
+			EOE_cole_protocol_enabled
+		}
+
+		on_enabled = {
+			hidden_effect = {
+				EOE_refresh_cole_protocol_state = yes
+			}
+		}
+
+		on_disabled = {
+			hidden_effect = {
+				EOE_refresh_cole_protocol_state = yes
+			}
+		}
+
+		ai_weight = {
+			factor = 0
+		}
+	}
+}

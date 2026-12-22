@@ -1,0 +1,47 @@
+forerunner_ship = { #舰船类型 ID
+    entity = EOE_mantles_approach_frame_entity
+	graphical_culture = no
+    formation_priority = 100 #间距，没什么卵用
+    max_speed = 300 #最大速度，为舰船本身基础速度
+    acceleration = 2.0 #加速度
+    rotation_speed = 1.0 #转动速度
+    collision_radius = 1.0
+    max_hitpoints = 500000 #生命值，为舰船本身生命值（结构值）
+    modifier = { #自带修正
+        ship_evasion_add = 1.0
+        starbase_shipyard_capacity_add = 2000
+        starbase_shipyard_build_cost_mult = -1.0
+        starbase_shipyard_build_speed_mult = 10000.0
+    }
+    size_multiplier = 5000 #所占用舰队容量，1 就 1 舰队容量
+    fleet_slot_size = 5000 #所占舰队的舰队组成比的大小
+    section_slots = { "forerunner" = { locator = "root" } } #拥有的区段，名称随意；locator 必须是 entity 所指 frame mesh 里真实存在的挂载点
+    num_target_locators = 0 #最多的点位
+    icon_frame = 5 #图标
+    base_buildtime = 3600 #建造的基础时间
+    can_have_federation_design = no #是否能成为联邦舰船
+    enable_default_design = no #是否是生成一个默认设计
+    combat_disengage_chance = 1.00 #紧急跃迁能跳出的概率修正
+    class = shipclass_military #属于哪个大类的船只
+    default_behavior = carrier
+    is_space_object = yes
+    # prerequisites = { "tech_forerunner_keyship" } #所需科技
+    construction_type = starbase_shipyard #建造方式，是通过工程船还是船坞等方式建造
+    is_designable = yes
+	required_component_set = "power_core"#右侧的部件设定，下同
+	required_component_set = "ftl_components"
+	required_component_set = "thruster_components"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+	# required_component_set = "ship_aura_components"
+    resources = { #资源
+        category = ships #资源类型
+        upkeep = {
+            energy = 1
+            alloys = 1
+        }
+    }
+    min_upgrade_cost = { #最小升级花费,貌似没啥用
+        alloys = 1
+    }
+}

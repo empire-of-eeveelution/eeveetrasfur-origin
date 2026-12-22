@@ -1,0 +1,27 @@
+# ============================================================================
+# Phase 3 Wave B · 生物巨像命中与基因图鉴采集 on_actions 钩子
+# ============================================================================
+
+# W5：生物巨像「生态同化雾弹」命中目标星球
+# This/Root = Target Planet (Carrier), From = Firing Colossus Ship
+on_destroy_planet_with_PLANET_KILLER_EOE_BIO_FLOOD_RAIN = {
+	events = {
+		EOE_bf_colossus.1
+	}
+}
+
+# W6：击败太空生物与利维坦/守护者时提取奇异基因图鉴样本
+# This = Winner Country, From = Loser Country, FromFrom = Winner Fleet, FromFromFrom = Loser Fleet
+on_space_battle_won = {
+	events = {
+		EOE_bf_codex.20
+	}
+}
+
+# W6：攻占/吞并异星殖民地时按新吸收物种类别首次录入基因图鉴
+# This = Colony (Carrier), From = New Owner (Country), FromFrom = Former Owner (Country)
+on_colony_conquer = {
+	events = {
+		EOE_bf_codex.25
+	}
+}

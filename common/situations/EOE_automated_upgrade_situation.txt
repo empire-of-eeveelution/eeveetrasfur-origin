@@ -1,0 +1,244 @@
+situation_EOE_automated_upgrade = {
+	picture = GFX_evt_synth_sabotage
+	category = positive
+	complete_icon = GFX_situation_outcome_ascension
+	complete_icon_frame = GFX_situation_outcome_frame_green
+
+	on_start = {
+		set_situation_flag = EOE_automated_upgrade_flag
+		owner = {
+			EOE_update_eng_research_produce_var = yes
+		}
+		if = {
+			limit = {
+				owner = { has_country_flag = EOE_automated_upgrade_do_nothing_flag }
+			}
+			set_situation_approach = EOE_automated_upgrade_do_nothing
+		}
+		else_if = {
+			limit = {
+				owner = { has_country_flag = EOE_automated_upgrade_do_all_out_flag }
+			}
+			set_situation_approach = EOE_automated_upgrade_do_all_out
+		}
+		else_if = {
+			limit = {
+				owner = { has_country_flag = EOE_automated_upgrade_pause_flag }
+			}
+			set_situation_approach = EOE_automated_upgrade_pause
+		}
+		else = {
+			owner = {
+				set_country_flag = EOE_automated_upgrade_do_nothing_flag
+			}
+			set_situation_approach = EOE_automated_upgrade_do_nothing
+		}
+	}
+
+	on_abort = {
+		hidden_effect = {
+			destroy_situation = this
+			owner = {
+				start_situation = { type = situation_EOE_automated_upgrade target = this }
+				country_event = { id = EOE_situation.10 days = 1 }
+			}
+		}
+	}
+
+	start_value = 0
+	stages = {
+		EOE_automated_upgrade_stage = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_green
+			end = 50000
+		}
+	}
+
+	on_progress_complete = {
+		hidden_effect = {
+			if = {
+				limit = { current_situation_approach = EOE_automated_upgrade_do_all_out }
+				owner = {
+					remove_country_flag = EOE_automated_upgrade_do_nothing_flag
+					remove_country_flag = EOE_automated_upgrade_pause_flag
+					set_country_flag = EOE_automated_upgrade_do_all_out_flag
+				}
+			}
+			else_if = {
+				limit = { current_situation_approach = EOE_automated_upgrade_pause }
+				owner = {
+					remove_country_flag = EOE_automated_upgrade_do_nothing_flag
+					remove_country_flag = EOE_automated_upgrade_do_all_out_flag
+					set_country_flag = EOE_automated_upgrade_pause_flag
+				}
+			}
+			else = {
+				owner = {
+					remove_country_flag = EOE_automated_upgrade_do_all_out_flag
+					remove_country_flag = EOE_automated_upgrade_pause_flag
+					set_country_flag = EOE_automated_upgrade_do_nothing_flag
+				}
+			}
+		}
+		owner = {
+			hidden_effect = {
+				give_technology = { tech = tech_EOE_automated_upgrade message = no }
+				EOE_update_eng_research_produce_var = yes
+				destroy_situation = root
+				start_situation = { type = situation_EOE_automated_upgrade target = this }
+				country_event = { id = EOE_situation.10 days = 1 }
+			}
+			custom_tooltip = EOE_automated_upgrade_complete
+		}
+	}
+
+	on_fail = {
+		hidden_effect = {
+			destroy_situation = this
+			owner = {
+				start_situation = { type = situation_EOE_automated_upgrade target = this }
+				country_event = { id = EOE_situation.10 days = 1 }
+			}
+		}
+	}
+
+	monthly_progress = {
+		base = 1000
+		modifier = {
+			mult = 2
+			owner = {
+				has_country_flag = beat_didact
+			}
+			desc = EOE_automated_upgrade_beat_didact
+		}
+		modifier = {
+			add = owner.value:EOE_eng_research_produce
+			desc = EOE_automated_upgrade_do_all_out
+			current_situation_approach = EOE_automated_upgrade_do_all_out
+		}
+		modifier = {
+			factor = 0
+			desc = EOE_automated_upgrade_pause
+			current_situation_approach = EOE_automated_upgrade_pause
+		}
+	}
+
+	on_monthly = {
+		events = {
+			EOE_situation.11
+		}
+	}
+
+	approach = {
+		name = EOE_automated_upgrade_do_nothing
+		icon = GFX_situation_approach_this_is_fine
+		icon_background = GFX_situation_approach_bg_yellow
+		default = yes
+		on_select = {
+			custom_tooltip = EOE_automated_upgrade_normal
+			owner = {
+				remove_country_flag = EOE_automated_upgrade_do_all_out_flag
+				remove_country_flag = EOE_automated_upgrade_pause_flag
+				set_country_flag = EOE_automated_upgrade_do_nothing_flag
+				hidden_effect = {
+					EOE_update_eng_research_produce_var = yes
+				}
+			}
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				trigger = {
+					owner = {
+						is_gestalt = no
+					}
+				}
+				consumer_goods = 50
+			}
+			upkeep = {
+				trigger = {
+					owner = {
+						is_gestalt = yes
+					}
+				}
+				energy = 100
+			}
+		}
+		ai_weight = {
+			base = 1
+		}
+	}
+
+	approach = {
+		name = EOE_automated_upgrade_do_all_out
+		icon = GFX_situation_approach_this_is_fine
+		icon_background = GFX_situation_approach_bg_green
+		on_select = {
+			custom_tooltip = EOE_automated_upgrade_do_it
+			owner = {
+				remove_country_flag = EOE_automated_upgrade_do_nothing_flag
+				remove_country_flag = EOE_automated_upgrade_pause_flag
+				set_country_flag = EOE_automated_upgrade_do_all_out_flag
+				hidden_effect = {
+					EOE_update_eng_research_produce_var = yes
+				}
+			}
+		}
+		modifier = {
+			country_engineering_research_produces_mult = -0.5
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				trigger = {
+					owner = {
+						is_gestalt = no
+					}
+				}
+				consumer_goods = 50
+			}
+			upkeep = {
+				trigger = {
+					owner = {
+						is_gestalt = yes
+					}
+				}
+				energy = 100
+			}
+		}
+		ai_weight = {
+			base = 0
+		}
+	}
+
+	approach = {
+		name = EOE_automated_upgrade_pause
+		icon = GFX_situation_approach_this_is_fine
+		icon_background = GFX_situation_approach_bg_red
+		on_select = {
+			custom_tooltip = EOE_automated_upgrade_pause_tt
+			owner = {
+				remove_country_flag = EOE_automated_upgrade_do_nothing_flag
+				remove_country_flag = EOE_automated_upgrade_do_all_out_flag
+				set_country_flag = EOE_automated_upgrade_pause_flag
+				hidden_effect = {
+					EOE_update_eng_research_produce_var = yes
+				}
+			}
+		}
+		modifier = {
+			country_engineering_tech_research_speed = 0.1
+			country_alloys_produces_mult = 0.05
+		}
+		resources = {
+			category = situations
+			produces = {
+				energy = 50
+				engineering_research = 50
+			}
+		}
+		ai_weight = {
+			base = 0
+		}
+	}
+}

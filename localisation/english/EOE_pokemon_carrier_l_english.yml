@@ -1,0 +1,37 @@
+﻿l_english:
+ EOE_pokemon_carrier:0 "Pokemon Fleet Carrier"
+ EOE_pokemon_carrier_plural:0 "Pokemon Fleet Carriers"
+ EOE_pokemon_carrier_cap:0 "Pokemon Fleet Carrier"
+ SHIP_GRAPHICS_EOE_POKEMON_CARRIER_DESC:0 "A colossal trimaran supercarrier engineered specifically to house and coordinate psionic biological combat units. Its twin flight decks and dorsal bio-sanctuary can deploy entire wings of Pokemon strike craft."
+ EOE_POKEMON_CARRIER_SECTION:0 "Pokemon Carrier Hangar Core"
+
+ EOE_SC_MEW_SET:0 "Mew Strike Craft"
+ EOE_SC_MEW_SET_DESC:0 "A strike craft squadron modeled after the Mew Construct (4 per hangar), replicating the stats of a fully equipped balanced-loadout Mew with high evasion, psionic penetration fire, and point-defence interception.\n§YCan only be equipped on a Pokemon Fleet Carrier.§!"
+ EOE_SC_MEW:0 "Mew Strike Craft"
+ EOE_SC_MEW_DESC:0 "$EOE_SC_MEW_SET_DESC$"
+
+ EOE_SC_LATIAS_SET:0 "Latias Strike Craft"
+ EOE_SC_LATIAS_SET_DESC:0 "A long-range strike wing modeled after the Latias Construct (2 per hangar), replicating the stats of a fully equipped balanced-loadout Latias armed with Draco Meteor and psionic batteries.\n§YCan only be equipped on a Pokemon Fleet Carrier.§!"
+ EOE_SC_LATIAS:0 "Latias Strike Craft"
+ EOE_SC_LATIAS_DESC:0 "$EOE_SC_LATIAS_SET_DESC$"
+
+ EOE_SC_RESHIRAM_SET:0 "Reshiram Strike Craft"
+ EOE_SC_RESHIRAM_SET_DESC:0 "A heavy flagship strike unit modeled after the Reshiram Construct (1 per hangar), replicating the stats of a fully equipped balanced-loadout Reshiram with massive dual-layer defenses and devastating Blue Flare firepower.\n§YCan only be equipped on a Pokemon Fleet Carrier.§!"
+ EOE_SC_RESHIRAM:0 "Reshiram Strike Craft"
+ EOE_SC_RESHIRAM_DESC:0 "$EOE_SC_RESHIRAM_SET_DESC$"
+
+ EOE_SC_MINIOR_SET:0 "Minior Strike Craft"
+ EOE_SC_MINIOR_SET_DESC:0 "A high-speed assault squadron modeled after the Mutated Minior Construct (4 per hangar), replicating the stats of a fully equipped balanced-loadout Minior that charges in to deliver shield-piercing Explosion blasts against capital ships.\n§YCan only be equipped on a Pokemon Fleet Carrier.§!"
+ EOE_SC_MINIOR:0 "Minior Strike Craft"
+ EOE_SC_MINIOR_DESC:0 "$EOE_SC_MINIOR_SET_DESC$"
+
+ EOE_CARRIER_BIO_REACTOR:0 "Carrier-Grade Bio-Psionic Reactor"
+ EOE_CARRIER_BIO_REACTOR_DESC:0 "A massive psionic bio-reactor powering the Pokemon Fleet Carrier and all of its sanctuary hangar bays."
+ EOE_CARRIER_THRUSTER:0 "Carrier-Grade Psionic Thrusters"
+ EOE_CARRIER_THRUSTER_DESC:0 "A composite thruster array propelling the trimaran supercarrier while stabilizing strike craft launch decks."
+ EOE_CARRIER_COMPUTER:0 "Pokemon Carrier Command Core"
+ EOE_CARRIER_COMPUTER_DESC:0 "Coordinates all deployed Pokemon strike craft through a unified psionic relay, extending engagement range and fire coordination."
+ EOE_CARRIER_JUMP_DRIVE:0 "Carrier-Grade Psionic Jump Drive"
+ EOE_CARRIER_JUMP_DRIVE_DESC:0 "Allows the entire Pokemon Fleet Carrier and its housed squadrons to instantaneously leap across star systems."
+ EOE_CARRIER_COMMAND_AURA:0 "Pokemon Wing Psionic Resonance"
+ EOE_CARRIER_COMMAND_AURA_DESC:0 "Broadcasts a system-wide psionic resonance field that boosts the damage, fire rate, and flight speed of all friendly strike craft."

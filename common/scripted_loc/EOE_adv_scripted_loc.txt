@@ -1,0 +1,111 @@
+# 高级科研系统 · 动态任务状态文本（在事件正文中以 [Root.EOE_AdvTaskStatus] 调用）
+defined_text = {
+	name = EOE_AdvTaskStatus
+	random = no
+
+	text = {
+		localization_key = EOE_adv_task_locate
+		trigger = { has_country_flag = EOE_adv_busy_locate }
+	}
+	text = {
+		localization_key = EOE_adv_task_sentinel_control
+		trigger = { has_country_flag = researching_sentinel_control_system }
+	}
+	text = {
+		localization_key = EOE_adv_task_cannon
+		trigger = { has_country_flag = researching_forerunner_hardlight_cannon }
+	}
+	text = {
+		localization_key = EOE_adv_task_computer
+		trigger = { has_country_flag = researching_forerunner_computer }
+	}
+	text = {
+		localization_key = EOE_adv_task_thruster
+		trigger = { has_country_flag = researching_forerunner_thruster }
+	}
+	text = {
+		localization_key = EOE_adv_task_hardlight_armor
+		trigger = { has_country_flag = researching_EOE_forerunner_hardlight_armor }
+	}
+	text = {
+		localization_key = EOE_adv_task_composer
+		trigger = { has_country_flag = researching_EOE_pk_composer }
+	}
+	text = {
+		localization_key = EOE_adv_task_shieldworld
+		trigger = { has_country_flag = researching_shieldworld_automation }
+	}
+	text = {
+		localization_key = EOE_adv_task_toxifier
+		trigger = { has_country_flag = researching_toxifier_generator }
+	}
+	text = {
+		localization_key = EOE_adv_task_hardlight_industry
+		trigger = { has_country_flag = researching_EOE_hardlight_industry }
+	}
+	text = {
+		localization_key = EOE_adv_task_pokemonfleet
+		trigger = { has_country_flag = researching_pokemonfleet }
+	}
+	text = {
+		localization_key = EOE_adv_task_spartan_program
+		trigger = { has_country_flag = researching_EOE_spartan_program }
+	}
+	text = {
+		localization_key = EOE_adv_task_memory_anchoring
+		trigger = { has_country_flag = researching_EOE_memory_anchoring }
+	}
+	text = {
+		localization_key = EOE_adv_task_liquefaction_clinic
+		trigger = { has_country_flag = researching_EOE_liquefaction_clinic }
+	}
+	text = {
+		localization_key = EOE_adv_task_shroud_insulation
+		trigger = { has_country_flag = researching_EOE_shroud_insulation }
+	}
+	text = {
+		localization_key = EOE_adv_task_fluid_warfare
+		trigger = { has_country_flag = researching_EOE_fluid_warfare }
+	}
+	text = {
+		localization_key = EOE_adv_task_gene_plunder
+		trigger = { has_country_flag = researching_EOE_gene_plunder }
+	}
+	text = {
+		localization_key = EOE_adv_task_adv_point_boost
+		trigger = { has_country_flag = researching_EOE_adv_point_boost }
+	}
+	text = {
+		localization_key = EOE_adv_task_file_away
+		trigger = { has_country_flag = researching_file_away }
+	}
+	text = {
+		localization_key = EOE_adv_task_acot_databank
+		trigger = { has_country_flag = researching_acot_precursor_databank }
+	}
+	default = EOE_adv_task_idle
+}
+
+# 神经矩阵核心运行状态（随机预设文本，由 EOE_leader.10 的 immediate 掷点决定）
+defined_text = {
+	name = EOE_AdvCoreFlavor
+	random = no
+
+	text = {
+		localization_key = EOE_adv_core_flavor_1
+		trigger = { check_variable = { which = adv_core_flavor value = 1 } }
+	}
+	text = {
+		localization_key = EOE_adv_core_flavor_2
+		trigger = { check_variable = { which = adv_core_flavor value = 2 } }
+	}
+	text = {
+		localization_key = EOE_adv_core_flavor_3
+		trigger = { check_variable = { which = adv_core_flavor value = 3 } }
+	}
+	text = {
+		localization_key = EOE_adv_core_flavor_4
+		trigger = { check_variable = { which = adv_core_flavor value = 4 } }
+	}
+	default = EOE_adv_core_flavor_1
+}

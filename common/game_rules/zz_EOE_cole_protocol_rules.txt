@@ -1,0 +1,14 @@
+# Single-rule override blocking reverse-engineerable ship debris while Cole Protocol is active
+# this = ship
+# root = country that kills ship
+can_spawn_debris = {
+	root = {
+		is_country_type = default
+		NOT = { has_policy_flag = debris_destruction }
+	}
+	exists = owner
+	owner = {
+		NOT = { has_ascension_perk = ap_enigmatic_engineering }
+		NOT = { has_policy_flag = EOE_cole_protocol_enabled }
+	}
+}

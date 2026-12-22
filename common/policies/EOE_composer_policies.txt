@@ -1,0 +1,35 @@
+# Policy: Composer Mode (重组方案) - unlocked upon completing the Composer reverse-engineering project
+EOE_composer_policy = {
+	category = military
+
+	potential = {
+		OR = {
+			has_technology = tech_EOE_pk_composer
+			has_country_flag = research_EOE_pk_composer
+		}
+	}
+
+	option = {
+		name = "EOE_composer_policy_pops"
+
+		policy_flags = {
+			EOE_composer_mode_pops
+		}
+
+		ai_weight = {
+			factor = 10
+		}
+	}
+
+	option = {
+		name = "EOE_composer_policy_armies"
+
+		policy_flags = {
+			EOE_composer_mode_armies
+		}
+
+		ai_weight = {
+			factor = 1
+		}
+	}
+}

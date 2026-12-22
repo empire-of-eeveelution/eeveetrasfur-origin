@@ -1,0 +1,77 @@
+situation_crack_the_programmable_hard_light_hull = {
+	picture = GFX_evt_shroudwalker_enclave
+	category = positive
+	fail_icon = GFX_situation_outcome_meh
+	fail_icon_frame = GFX_situation_outcome_frame_green
+	complete_icon = GFX_situation_outcome_bankrupcy
+	complete_icon_frame = GFX_situation_outcome_frame_red
+
+	on_start = {
+		set_situation_flag = cracking_the_programmable_hard_light_hull
+	}
+	on_abort = {
+
+	}
+
+	start_value = 0
+	stages = {
+		crack_the_programmable_hard_light_hull = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_red
+			end = 100
+		}
+	}
+	
+	on_monthly = {
+		random_events = {
+			9 = 0
+			1 = EOE_situation.1
+		}
+	}
+
+	on_progress_complete = {
+		custom_tooltip = cracked_the_programmable_hard_light_hull_tooltip
+		hidden_effect = {
+			destroy_situation = this
+			root.owner = {
+				country_event = { id = EOE_situation.2 }
+			}
+		}
+	}
+	monthly_progress = {
+		base = 0
+		modifier = {
+			add = 10
+			desc = crack_give_energy_desc
+			current_situation_approach = crack_approach_repression
+		}
+	}
+	approach = {
+		name = crack_approach_do_nothing
+		icon = GFX_situation_approach_this_is_fine
+		icon_background = GFX_situation_approach_bg_yellow
+		default = yes
+		on_select = {
+			custom_tooltip = crack_approach_do_nothing_tooltip
+		}
+		ai_weight = {
+			base = 0
+		}
+	}
+	approach = {
+		name = crack_approach_repression
+		icon = GFX_situation_approach_research
+		icon_background = GFX_situation_approach_bg_red
+		modifier = {
+			planet_jobs_energy_produces_mult = -0.65
+		}
+		
+		on_select = {
+			custom_tooltip = crack_approach_repression_tooltip
+		}
+		
+		ai_weight = {
+			base = 100
+		}
+	}
+}

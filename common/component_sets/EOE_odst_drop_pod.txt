@@ -1,0 +1,5 @@
+component_set = {
+	key = "EOE_ODST_DROP_POD"
+	icon = "GFX_ship_part_EOE_odst_drop_pod"
+	icon_frame = 1
+}

@@ -1,0 +1,354 @@
+namespace = EOE_bf_esp
+
+# ============================================================================
+# 激进线「生物洪流」Lv2 液态无痕谍报行动事件链（Stellaris 4.6.0）
+#
+#   行动 1：operation_EOE_seed_assimilator_cells（潜伏同化细胞播撒）
+#     - EOE_bf_esp.10 ：阶段 1 · 潜入管网
+#     - EOE_bf_esp.11 ：阶段 2 · 培育胶质囊泡
+#     - EOE_bf_esp.12 ：阶段 3 · 隐秘激活播撒（选定目标星球并锁定进度）
+#     - EOE_bf_esp.13 ：完工结算（施加 10 年 EOE_latent_gel_outbreak、首都回流 200 主物种与食物、
+#                       发放 crisobj_EOE_fluid_espionage + 50 流态基因吞噬进度、销毁行动）
+#     - EOE_bf_esp.14 ：目标帝国通知（未知流态渗透疫情）
+#
+#   行动 2：operation_EOE_steal_genetic_codex（异星基因图谱窃密）
+#     - EOE_bf_esp.20 ：阶段 1 · 定位基因库
+#     - EOE_bf_esp.21 ：阶段 2 · 液化穿过生物锁
+#     - EOE_bf_esp.22 ：阶段 3 · 无痕携样撤离（锁定进度）
+#     - EOE_bf_esp.23 ：完工结算（社会学科研爆发、crisobj_EOE_fluid_espionage + 85 流态基因吞噬进度、
+#                       EOE_gene_codex_samples +1 并触发 EOE_bf_codex.10 刷新图鉴修正、销毁行动）
+# ============================================================================
+
+@EOE_op_cooldown_days = 1800 # 5 years cooldown on same spy network
+
+# ----------------------------------------------------------------------------
+# 行动 1：潜伏同化细胞播撒（Seed Assimilator Cells）
+# This = espionage_operation
+# ----------------------------------------------------------------------------
+
+# Stage 1: 潜入管网
+espionage_operation_event = {
+	id = EOE_bf_esp.10
+	title = EOE_bf_esp.10.name
+	desc = EOE_bf_esp.10.desc
+	espionage_operation = yes
+	picture = GFX_evt_spy_network
+	show_sound = event_default
+	is_triggered_only = yes
+
+	option = {
+		name = ACKNOWLEDGED
+	}
+}
+
+# Stage 2: 培育胶质囊泡
+espionage_operation_event = {
+	id = EOE_bf_esp.11
+	title = EOE_bf_esp.11.name
+	desc = EOE_bf_esp.11.desc
+	espionage_operation = yes
+	picture = GFX_evt_microscopic_life
+	show_sound = event_laboratory_sound
+	is_triggered_only = yes
+
+	option = {
+		name = GOOD
+	}
+}
+
+# Stage 3: 隐秘激活播撒（选定目标有机殖民地，等待下令激活）
+espionage_operation_event = {
+	id = EOE_bf_esp.12
+	title = EOE_bf_esp.12.name
+	desc = EOE_bf_esp.12.desc
+	espionage_operation = yes
+	picture = GFX_evt_disease_outbreak
+	show_sound = event_default
+	is_triggered_only = yes
+
+	immediate = {
+		set_espionage_operation_progress_locked = yes
+		set_espionage_operation_flag = EOE_bf_op_already_scored
+		target = {
+			if = {
+				limit = {
+					any_owned_colony = {
+						any_owned_pop_group = {
+							is_organic_species = yes
+						}
+						NOT = { has_modifier = EOE_latent_gel_outbreak }
+					}
+				}
+				random_owned_colony = {
+					limit = {
+						any_owned_pop_group = {
+							is_organic_species = yes
+						}
+						NOT = { has_modifier = EOE_latent_gel_outbreak }
+					}
+					save_event_target_as = EOE_gel_outbreak_planet
+				}
+			}
+			else_if = {
+				limit = {
+					any_owned_colony = {
+						any_owned_pop_group = {
+							is_organic_species = yes
+						}
+					}
+				}
+				random_owned_colony = {
+					limit = {
+						any_owned_pop_group = {
+							is_organic_species = yes
+						}
+					}
+					save_event_target_as = EOE_gel_outbreak_planet
+				}
+			}
+		}
+	}
+
+	option = {
+		name = LAUNCH_OPERATION
+		hidden_effect = {
+			espionage_operation_event = { id = EOE_bf_esp.13 days = 1 }
+		}
+	}
+
+	after = {
+		set_espionage_operation_progress_locked = no
+	}
+}
+
+# Finale: 潜伏同化细胞激活结算
+espionage_operation_event = {
+	id = EOE_bf_esp.13
+	title = EOE_bf_esp.13.name
+	desc = EOE_bf_esp.13.desc
+	picture = GFX_evt_disease_outbreak
+	location = event_target:EOE_gel_outbreak_planet
+	show_sound = event_mystic_reveal
+	is_triggered_only = yes
+
+	immediate = {
+		set_espionage_operation_flag = EOE_bf_op_already_scored
+		if = {
+			limit = {
+				OR = {
+					NOT = { exists = event_target:EOE_gel_outbreak_planet }
+					event_target:EOE_gel_outbreak_planet = {
+						OR = {
+							NOT = { exists = owner }
+							owner = { NOT = { is_same_value = root.target } }
+						}
+					}
+				}
+			}
+			target = {
+				random_owned_colony = {
+					limit = {
+						any_owned_pop_group = {
+							is_organic_species = yes
+						}
+					}
+					save_event_target_as = EOE_gel_outbreak_planet
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EOE_bf_esp.13.a
+		if = {
+			limit = {
+				exists = event_target:EOE_gel_outbreak_planet
+			}
+			event_target:EOE_gel_outbreak_planet = {
+				add_modifier = {
+					modifier = EOE_latent_gel_outbreak
+					years = 10
+					clear_on_owner_change = yes
+				}
+			}
+		}
+		owner = {
+			if = {
+				limit = {
+					exists = capital_scope
+				}
+				capital_scope = {
+					create_pop_group = {
+						species = owner_main_species
+						size = 200
+					}
+				}
+			}
+			add_resource = {
+				food = 600
+			}
+			complete_crisis_objective = crisobj_EOE_fluid_espionage
+			custom_tooltip = EOE_bf_esp.13.a.tt
+			hidden_effect = {
+				EOE_add_fluid_predation_progress = { AMOUNT = 50 }
+			}
+		}
+		spynetwork = {
+			add_spy_network_level_on_success_effect = { VALUE = -15 }
+			hidden_effect = {
+				set_timed_spynetwork_flag = {
+					flag = EOE_op_seed_cells_cooldown
+					days = @EOE_op_cooldown_days
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					exists = target
+					exists = event_target:EOE_gel_outbreak_planet
+				}
+				target = {
+					country_event = { id = EOE_bf_esp.14 days = 3 }
+				}
+			}
+		}
+	}
+
+	after = {
+		destroy_espionage_operation = this
+	}
+}
+
+# Victim Notification: 目标帝国收到未知流态渗透疫情警报（无痕不暴露幕后黑手）
+country_event = {
+	id = EOE_bf_esp.14
+	title = EOE_bf_esp.14.name
+	desc = EOE_bf_esp.14.desc
+	picture = GFX_evt_disease_outbreak
+	location = event_target:EOE_gel_outbreak_planet
+	show_sound = event_red_alert
+	is_triggered_only = yes
+
+	trigger = {
+		exists = event_target:EOE_gel_outbreak_planet
+	}
+
+	option = {
+		name = EOE_bf_esp.14.a
+		custom_tooltip = EOE_bf_esp.14.a.tt
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 行动 2：异星基因图谱窃密（Steal Xeno Genetic Codex）
+# This = espionage_operation
+# ----------------------------------------------------------------------------
+
+# Stage 1: 定位基因库
+espionage_operation_event = {
+	id = EOE_bf_esp.20
+	title = EOE_bf_esp.20.name
+	desc = EOE_bf_esp.20.desc
+	espionage_operation = yes
+	picture = GFX_evt_spymaster
+	show_sound = event_default
+	is_triggered_only = yes
+
+	option = {
+		name = ACKNOWLEDGED
+	}
+}
+
+# Stage 2: 液化穿过生物锁
+espionage_operation_event = {
+	id = EOE_bf_esp.21
+	title = EOE_bf_esp.21.name
+	desc = EOE_bf_esp.21.desc
+	espionage_operation = yes
+	picture = GFX_evt_clones
+	show_sound = event_laboratory_sound
+	is_triggered_only = yes
+
+	option = {
+		name = GOOD
+	}
+}
+
+# Stage 3: 无痕携样撤离（锁定进度，等待收网）
+espionage_operation_event = {
+	id = EOE_bf_esp.22
+	title = EOE_bf_esp.22.name
+	desc = EOE_bf_esp.22.desc
+	espionage_operation = yes
+	picture = GFX_evt_genetic_modification
+	show_sound = event_default
+	is_triggered_only = yes
+
+	immediate = {
+		set_espionage_operation_progress_locked = yes
+		set_espionage_operation_flag = EOE_bf_op_already_scored
+	}
+
+	option = {
+		name = LAUNCH_OPERATION
+		hidden_effect = {
+			espionage_operation_event = { id = EOE_bf_esp.23 days = 1 }
+		}
+	}
+
+	after = {
+		set_espionage_operation_progress_locked = no
+	}
+}
+
+# Finale: 异星基因图谱窃密结算（含 W6 跨模块基因图鉴联动）
+espionage_operation_event = {
+	id = EOE_bf_esp.23
+	title = EOE_bf_esp.23.name
+	desc = EOE_bf_esp.23.desc
+	picture = GFX_evt_genetic_modification
+	location = target.capital_scope
+	show_sound = event_mystic_reveal
+	is_triggered_only = yes
+
+	immediate = {
+		set_espionage_operation_flag = EOE_bf_op_already_scored
+	}
+
+	option = {
+		name = EOE_bf_esp.23.a
+		owner = {
+			add_monthly_resource_mult = {
+				resource = society_research
+				value = 12
+				min = 800
+				max = 12000
+			}
+			complete_crisis_objective = crisobj_EOE_fluid_espionage
+			custom_tooltip = EOE_bf_esp.23.a.tt
+			hidden_effect = {
+				EOE_add_fluid_predation_progress = { AMOUNT = 85 }
+				set_country_flag = EOE_has_stolen_genetic_codex
+				change_variable = {
+					which = EOE_gene_codex_samples
+					value = 1
+				}
+				country_event = { id = EOE_bf_codex.10 days = 1 }
+			}
+		}
+		spynetwork = {
+			add_spy_network_level_on_success_effect = { VALUE = -15 }
+			hidden_effect = {
+				set_timed_spynetwork_flag = {
+					flag = EOE_op_steal_codex_cooldown
+					days = @EOE_op_cooldown_days
+				}
+			}
+		}
+	}
+
+	after = {
+		destroy_espionage_operation = this
+	}
+}

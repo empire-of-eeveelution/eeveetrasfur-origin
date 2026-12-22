@@ -1,0 +1,30 @@
+utility_component_template = {
+	key = "FORERUNNER_SHIP_THRUSTER"
+	size = small
+	icon = "GFX_ship_forerunner_thrusters"
+	icon_frame = 1
+	power = -40
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 35
+			sr_EOE_hardlight = 8
+		}
+	}
+
+	ship_modifier = {
+		ship_base_speed_mult = 5.625
+		ship_evasion_add = 62.5
+	}
+
+	prerequisites = { "tech_research_forerunner_thruster" }
+	component_set = "thruster_components"
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = { RESOURCE = sr_EOE_hardlight }
+		}
+	}
+}
